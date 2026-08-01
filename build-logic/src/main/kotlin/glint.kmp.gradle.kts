@@ -19,6 +19,12 @@ fun catalogInt(alias: String): Int =
 kotlin {
     explicitApi()                       // DESIGN §2.1 — no accidental public API
 
+    // Pin the compiler JDK. Without this the build silently uses whatever JDK is on
+    // PATH — 21 locally, 17 in CI — so `sourceCompatibility = 11` was being compiled
+    // against a different platform API on each. The 11 bytecode target below is
+    // unaffected; this only fixes *which* JDK produces it.
+    jvmToolchain(21)
+
     androidTarget {
         compilerOptions { jvmTarget.set(JvmTarget.JVM_11) }
         publishLibraryVariants("release")

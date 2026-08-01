@@ -58,8 +58,8 @@ final object dev.glint.compose.loading/ShimmerDefaults { // dev.glint.compose.lo
 }
 
 final object dev.glint.compose.loading/SkeletonDefaults { // dev.glint.compose.loading/SkeletonDefaults|null[0]
-    final val color // dev.glint.compose.loading/SkeletonDefaults.color|{}color[0]
-        final fun <get-color>(): androidx.compose.ui.graphics/Color // dev.glint.compose.loading/SkeletonDefaults.color.<get-color>|<get-color>(){}[0]
+    final val PlaceholderColor // dev.glint.compose.loading/SkeletonDefaults.PlaceholderColor|{}PlaceholderColor[0]
+        final fun <get-PlaceholderColor>(): androidx.compose.ui.graphics/Color // dev.glint.compose.loading/SkeletonDefaults.PlaceholderColor.<get-PlaceholderColor>|<get-PlaceholderColor>(){}[0]
 }
 
 final val dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop|#static{}dev_glint_compose_loading_ShimmerDefaults$stableprop[0]
@@ -67,7 +67,7 @@ final val dev.glint.compose.loading/dev_glint_compose_loading_ShimmerSpec$stable
 final val dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop|#static{}dev_glint_compose_loading_SkeletonDefaults$stableprop[0]
 
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/breathing(kotlin/Float = ..., kotlin.time/Duration = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/breathing|breathing@androidx.compose.ui.Modifier(kotlin.Float;kotlin.time.Duration;kotlin.Boolean){}[0]
-final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/floating(kotlin/Float = ..., kotlin.time/Duration = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/floating|floating@androidx.compose.ui.Modifier(kotlin.Float;kotlin.time.Duration;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/floating(androidx.compose.ui.unit/Dp = ..., kotlin.time/Duration = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/floating|floating@androidx.compose.ui.Modifier(androidx.compose.ui.unit.Dp;kotlin.time.Duration;kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/pulse(kotlin/Float = ..., kotlin.time/Duration = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/pulse|pulse@androidx.compose.ui.Modifier(kotlin.Float;kotlin.time.Duration;kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/shimmer(dev.glint.compose.loading/ShimmerSpec, kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/shimmer|shimmer@androidx.compose.ui.Modifier(dev.glint.compose.loading.ShimmerSpec;kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/shimmer(kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/shimmer|shimmer@androidx.compose.ui.Modifier(kotlin.Boolean){}[0]

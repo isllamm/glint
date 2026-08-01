@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.loading
 
 import androidx.compose.ui.Modifier
@@ -9,6 +24,8 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.invalidatePlacement
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import dev.glint.compose.core.AnimatedEffectNode
 import dev.glint.compose.core.ExperimentalGlintApi
 import dev.glint.compose.core.MotionDefaults
@@ -35,13 +52,20 @@ public fun Modifier.pulse(
     enabled: Boolean = true,
 ): Modifier = this then AmbientElement(AmbientKind.Pulse, minAlpha, period, enabled)
 
-/** Gentle vertical drift, as if the element were floating. */
+/**
+ * Gentle vertical drift, as if the element were floating.
+ *
+ * [amplitude] is a [Dp], not raw pixels: a fixed pixel drift is a different visible
+ * distance on every screen density, and every other spatial value in Compose is `Dp`.
+ * The conversion happens in `measure`, where a [androidx.compose.ui.unit.Density] is
+ * already in scope.
+ */
 @ExperimentalGlintApi
 public fun Modifier.floating(
-    amplitudePx: Float = 8f,
+    amplitude: Dp = 8.dp,
     period: Duration = MotionDefaults.AmbientPeriod,
     enabled: Boolean = true,
-): Modifier = this then AmbientElement(AmbientKind.Floating, amplitudePx, period, enabled)
+): Modifier = this then AmbientElement(AmbientKind.Floating, amplitude.value, period, enabled)
 
 private class AmbientElement(
     private val kind: AmbientKind,
@@ -49,7 +73,6 @@ private class AmbientElement(
     private val period: Duration,
     private val enabled: Boolean,
 ) : ModifierNodeElement<AmbientNode>() {
-
     override fun create() = AmbientNode(kind, magnitude, period, enabled)
 
     override fun update(node: AmbientNode) = node.update(kind, magnitude, period, enabled)
@@ -92,9 +115,9 @@ private class AmbientNode(
     private var magnitude: Float,
     private var period: Duration,
     private var enabled: Boolean,
-) : AnimatedEffectNode(), LayoutModifierNode {
-
-    private var wave: Float = 0f   // -1f..1f, plain var by design
+) : AnimatedEffectNode(),
+    LayoutModifierNode {
+    private var wave: Float = 0f // -1f..1f, plain var by design
 
     override val effectEnabled: Boolean get() = enabled
 
@@ -104,7 +127,7 @@ private class AmbientNode(
     }
 
     override fun onStaticState() {
-        wave = 0f   // mid-cycle: full opacity, natural scale, no offset
+        wave = 0f // mid-cycle: full opacity, natural scale, no offset
         invalidatePlacement()
     }
 
@@ -122,10 +145,7 @@ private class AmbientNode(
         if (needsRestart) restart() else invalidatePlacement()
     }
 
-    override fun MeasureScope.measure(
-        measurable: Measurable,
-        constraints: Constraints,
-    ): MeasureResult {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         return layout(placeable.width, placeable.height) {
             placeable.placeWithLayer(0, 0) {
@@ -135,13 +155,17 @@ private class AmbientNode(
                         scaleX = s
                         scaleY = s
                     }
+
                     AmbientKind.Pulse -> {
                         val mid = (1f + magnitude) / 2f
                         val half = (1f - magnitude) / 2f
                         alpha = mid + half * wave
                     }
+
                     AmbientKind.Floating -> {
-                        translationY = magnitude * wave
+                        // `magnitude` carries Dp for this kind; MeasureScope is a
+                        // Density, so the conversion is free and correct per-device.
+                        translationY = magnitude.dp.toPx() * wave
                     }
                 }
             }

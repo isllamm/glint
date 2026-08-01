@@ -14,10 +14,21 @@ Android SDK 36:
 | `:glint-core` / `:glint-loading` / `:glint-interaction` / `:glint` common + Android | ✅ |
 | iOS (`iosArm64`, `iosSimulatorArm64`) | ✅ |
 | `demo:android:assembleDebug` | ✅ |
-| iOS simulator tests — 15/15, incl. `ShimmerRecompositionTest` | ✅ |
+| iOS simulator tests — 26/26, incl. `ShimmerRecompositionTest` | ✅ |
 | Android unit tests | ✅ (see "Known gaps") |
-| `detekt` | ✅ |
+| `detekt`, `spotlessCheck` | ✅ |
 | `apiDump` / `apiCheck`, incl. klib ABI | ✅ |
+| `publishToMavenLocal` | ✅ |
+
+A second pass then hardened the v0.1 surface — see
+[`ai-plans/best-practice-hardening-of-the-v0-1-surface.md`](ai-plans/best-practice-hardening-of-the-v0-1-surface.md)
+for the reasoning. The headline fix: **OS reduced motion was ignored mid-session**.
+Both platform `actual`s and `GlintProvider` were correct, but `LocalMotionPreference`
+was a `staticCompositionLocalOf` sampled once in `restart()`, and modifier `equals`
+returns true when only the preference changed — so `update()` never fired and a running
+effect ignored the setting for the rest of the session. It is now an observable local
+read inside `ObserverModifierNode.observeReads`, with
+`MotionPreferenceTest` as the regression gate.
 
 ## What had to change to get here
 
@@ -64,22 +75,32 @@ accessor, `invalidatePlacement()` in `Ambient.kt`, and
 
 ## Known gaps
 
-- **`ShimmerRecompositionTest` does not run on Android.** `runComposeUiTest` needs a
-  UI host; the Android unit-test variant has none and throws NPE rather than skipping.
-  It is excluded there (see `glint-loading/build.gradle.kts`) and runs on the iOS
-  simulator, where all three assertions pass. Robolectric wiring lands with the
-  screenshot harness in v0.2 (DESIGN §11.2).
-- **`compose.foundation` / `compose.animation` accessors are deprecated** in CMP 1.11
-  in favour of version-catalog entries. They still work; migrating is a tidy v0.2 task.
+- **The UI-host tests do not run on Android.** `runComposeUiTest` needs a UI host; the
+  Android unit-test variant has none and throws NPE rather than skipping.
+  `ShimmerRecompositionTest`, `MotionPreferenceTest` and `OffscreenSuspensionTest` are
+  excluded there (see each module's `build.gradle.kts`) and run on the iOS simulator,
+  where they pass. Android is ~90% of installs per DESIGN §0.2, so this genuinely
+  matters — Robolectric wiring lands with the screenshot harness in v0.2 (DESIGN §11.2).
+  `PhaseOfTest`, `ShimmerSpecEqualityTest` and `ShimmerRtlTest` are pure and run
+  everywhere.
 - **Android Lint prints Kotlin metadata errors** (`binary version 2.4.0, expected
   2.2.0`). AGP 8.13's bundled lint embeds an older Kotlin than 2.4.10. Noisy, not
   fatal — it clears on the AGP 9 upgrade.
-- **The `:glint` aggregator is in `apiValidation.ignoredProjects`** even though it is
-  published and has a public `Glint` object. Either give it an ABI dump or drop the
-  public object.
+- **`compose.material3` in `demo/shared` still uses the deprecated DSL accessor.** Its
+  direct coordinate is not on Maven Central at 1.11.1, so only the Compose plugin can
+  resolve it. The published modules are all migrated to catalog entries.
 - **The shimmer sweep geometry in `Shimmer.kt` is compiled but not visually
   verified.** The rotate/translate inset arithmetic is where to look if the highlight
-  is clipped or off-centre — not the brush-caching strategy, which is sound.
+  is clipped or off-centre — not the brush-caching strategy, which is sound. The RTL
+  *mirroring* is now tested (`ShimmerRtlTest`); the inset arithmetic is not.
+- **`EffectCapability` registry does not exist.** A DESIGN Milestone 1 checkbox and the
+  source of truth for USP #3 (the generated degradation matrix). Nothing to describe
+  until shader effects land in v0.2, so building it now means guessing its shape.
+- **`ShimmerGroup` discovers its clock via CompositionLocal, not `TraversableNode`** —
+  a documented `TODO(v0.5)`. Works; grouping through arbitrary layout boundaries does
+  not.
+- **`gradle.properties` POM/SCM URLs point at `glint-compose/glint`**, but the repo is
+  `isllamm/glint`. Reconcile before any release.
 
 ## Naming
 

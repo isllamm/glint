@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.core
 
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
@@ -6,7 +21,9 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
+import androidx.compose.ui.node.ObserverModifierNode
 import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.node.observeReads
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -25,7 +42,9 @@ import kotlinx.coroutines.launch
  *    and it is fully deterministic under `mainClock.autoAdvance = false`. This is
  *    exactly why `delay()` loops and `System.nanoTime()` are banned (DESIGN §5.5).
  *  - **Reduced-motion handling.** [onStaticState] runs instead of a loop. Effects
- *    hold a mid-cycle state; they never vanish. (DESIGN §2.5)
+ *    hold a mid-cycle state; they never vanish. (DESIGN §2.5) The preference is
+ *    *observed*, not sampled once, so toggling the OS setting mid-session takes
+ *    effect immediately — and still without recomposing.
  *  - **Off-screen suspension.** The job is cancelled while out of view. On mobile
  *    that is arguably a headline feature, not an optimisation. (DESIGN §5.11)
  *
@@ -37,8 +56,8 @@ import kotlinx.coroutines.launch
 public abstract class AnimatedEffectNode :
     Modifier.Node(),
     CompositionLocalConsumerModifierNode,
-    LayoutAwareModifierNode {
-
+    LayoutAwareModifierNode,
+    ObserverModifierNode {
     private var job: Job? = null
     private var onScreen: Boolean = true
     private var sharedClock: SharedEffectClock? = null
@@ -76,11 +95,16 @@ public abstract class AnimatedEffectNode :
     protected fun restart() {
         stop()
 
-        // TODO(v0.2): composition locals read here do not auto-update. Once the
-        //   motion preference can change mid-session we need ObserverModifierNode
-        //   + observeReads to re-evaluate without a full node recreate.
-        val reduced = respectMotionPreference &&
-            currentValueOf(LocalMotionPreference).reduceMotion
+        // Read inside observeReads so a later change to LocalMotionPreference calls
+        // onObservedReadsChanged() rather than being silently missed. Sampling the
+        // value directly is the bug this replaces: modifier `equals` returns true when
+        // only the preference changed, so `update()` never fires and a running effect
+        // would ignore the OS setting for the rest of the session.
+        var reduced = false
+        observeReads {
+            reduced = respectMotionPreference &&
+                currentValueOf(LocalMotionPreference).reduceMotion
+        }
 
         val suspendedOffscreen = pauseWhenOffscreen && !onScreen
         if (!effectEnabled || reduced || suspendedOffscreen) {
@@ -97,11 +121,12 @@ public abstract class AnimatedEffectNode :
             return
         }
 
-        job = coroutineScope.launch {
-            while (isActive) {
-                withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+        job =
+            coroutineScope.launch {
+                while (isActive) {
+                    withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+                }
             }
-        }
     }
 
     private fun stop() {
@@ -110,6 +135,15 @@ public abstract class AnimatedEffectNode :
         sharedListener?.let { listener -> sharedClock?.removeListener(listener) }
         sharedListener = null
         sharedClock = null
+    }
+
+    /**
+     * The OS reduced-motion setting changed. Re-resolve and either start or stop the
+     * loop — no recomposition, no node recreation, no restart stutter for effects
+     * that were already in the right state.
+     */
+    override fun onObservedReadsChanged() {
+        restart()
     }
 
     override fun onPlaced(coordinates: LayoutCoordinates) {

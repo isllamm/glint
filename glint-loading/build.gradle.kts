@@ -9,12 +9,11 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.glintCore)
-            implementation(compose.foundation)
+            implementation(libs.compose.foundation)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
-            implementation(compose.uiTest)
+            implementation(libs.compose.ui.test)
         }
     }
 }

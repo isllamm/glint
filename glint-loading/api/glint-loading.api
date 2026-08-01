@@ -1,8 +1,8 @@
 public final class dev/glint/compose/loading/AmbientKt {
 	public static final fun breathing-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
 	public static synthetic fun breathing-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
-	public static final fun floating-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
-	public static synthetic fun floating-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun floating-dAlUQis (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
+	public static synthetic fun floating-dAlUQis$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun pulse-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
 	public static synthetic fun pulse-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
@@ -52,7 +52,7 @@ public final class dev/glint/compose/loading/ShimmerSpec$Companion {
 public final class dev/glint/compose/loading/SkeletonDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Ldev/glint/compose/loading/SkeletonDefaults;
-	public final fun getColor-0d7_KjU ()J
+	public final fun getPlaceholderColor-0d7_KjU ()J
 }
 
 public final class dev/glint/compose/loading/SkeletonKt {

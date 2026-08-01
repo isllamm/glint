@@ -20,11 +20,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          # Must match jvmToolchain(21) in build-logic, or Gradle tries to provision a
+          # second JDK and there is no toolchain resolver configured.
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew spotlessCheck --stacktrace
       - run: ./gradlew detekt --stacktrace
       - run: ./gradlew apiCheck --stacktrace
       - run: ./gradlew assembleDebug allTests --stacktrace
+      # Publication is its own failure surface: the POM was missing the <name> and
+      # <description> that Maven Central requires, and every other gate passed anyway.
+      # Cheap here, permanent if discovered at upload time.
+      - run: ./gradlew publishToMavenLocal --stacktrace
       - name: Compose stability report
         run: ./gradlew :glint-core:assembleDebug :glint-loading:assembleDebug
       - uses: actions/upload-artifact@v4
@@ -43,7 +50,9 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          # Must match jvmToolchain(21) in build-logic, or Gradle tries to provision a
+          # second JDK and there is no toolchain resolver configured.
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - name: Compile iOS targets
         run: ./gradlew compileKotlinIosSimulatorArm64 compileKotlinIosArm64 --stacktrace

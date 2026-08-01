@@ -7,6 +7,8 @@ composeMultiplatform = "1.11.1"
 agp = "8.13.0"
 coroutines = "1.10.2"
 detekt = "1.23.8"
+spotless = "8.9.0"
+ktlint = "1.8.0"
 bcv = "0.18.1"
 dokka = "2.2.0"
 mavenPublish = "0.37.0"
@@ -19,6 +21,14 @@ androidMinSdk = "23"
 androidCompileSdk = "36"
 
 [libraries]
+# Compose Multiplatform deprecated the `compose.runtime` / `compose.foundation` DSL
+# accessors in 1.11 in favour of declaring these directly. Same artifacts, no warnings.
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "composeMultiplatform" }
+
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 # Needed so build-logic convention plugins can apply these:
@@ -28,6 +38,7 @@ compose-gradlePlugin = { module = "org.jetbrains.compose:compose-gradle-plugin",
 android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 detekt-gradlePlugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 mavenPublish-gradlePlugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublish" }
+spotless-gradlePlugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 
 [plugins]
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

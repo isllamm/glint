@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.core
 
 import kotlin.math.floor
@@ -40,21 +55,47 @@ public fun phaseOf(
 public class SharedEffectClock {
     private val listeners = mutableListOf<(Long) -> Unit>()
 
+    /** True while [onFrame] is walking [listeners]; see the re-entrancy note there. */
+    private var dispatching: Boolean = false
+    private var listenersChangedDuringDispatch: Boolean = false
+
     public var frameTimeNanos: Long = 0L
         private set
 
     public fun addListener(listener: (Long) -> Unit) {
+        if (dispatching) listenersChangedDuringDispatch = true
         listeners += listener
         if (frameTimeNanos != 0L) listener(frameTimeNanos)
     }
 
     public fun removeListener(listener: (Long) -> Unit) {
+        if (dispatching) listenersChangedDuringDispatch = true
         listeners -= listener
     }
 
     internal fun onFrame(nanos: Long) {
         frameTimeNanos = nanos
-        // Indexed loop: avoids an iterator allocation 60-120x per second.
-        for (i in listeners.indices) listeners[i](nanos)
+        dispatching = true
+        try {
+            // Indexed loop: avoids an iterator allocation 60-120x per second, which is
+            // the whole point of this class. But `addListener`/`removeListener` are
+            // public, so a listener may legally detach itself or a sibling from inside
+            // this callback — re-read `size` every step and bail out if the list moved
+            // under us, rather than indexing past the end.
+            //
+            // Bailing costs the remaining listeners one frame on a structural change
+            // the caller is already causing (imperceptible in a 1200 ms sweep) and
+            // keeps the steady state allocation-free. Copying the list instead would
+            // deliver every listener but allocate on every frame — the opposite trade.
+            var i = 0
+            while (i < listeners.size) {
+                listeners[i](nanos)
+                if (listenersChangedDuringDispatch) return
+                i++
+            }
+        } finally {
+            dispatching = false
+            listenersChangedDuringDispatch = false
+        }
     }
 }

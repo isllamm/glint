@@ -6,4 +6,4 @@
 // - Show declarations: true
 
 // Library unique name: <glint-root:glint-interaction>
-final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/pressScale(androidx.compose.foundation.interaction/InteractionSource, kotlin/Float = ..., androidx.compose.animation.core/AnimationSpec<kotlin/Float> = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/pressScale|pressScale@androidx.compose.ui.Modifier(androidx.compose.foundation.interaction.InteractionSource;kotlin.Float;androidx.compose.animation.core.AnimationSpec<kotlin.Float>){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/pressScale(androidx.compose.foundation.interaction/InteractionSource, kotlin/Float = ..., androidx.compose.animation.core/AnimationSpec<kotlin/Float> = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/pressScale|pressScale@androidx.compose.ui.Modifier(androidx.compose.foundation.interaction.InteractionSource;kotlin.Float;androidx.compose.animation.core.AnimationSpec<kotlin.Float>;kotlin.Boolean){}[0]

@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.loading
 
 import androidx.compose.ui.graphics.BlendMode
@@ -20,18 +35,18 @@ import kotlin.time.Duration.Companion.milliseconds
  * below makes that a one-line change.
  */
 class ShimmerSpecEqualityTest {
-
     private val base = ShimmerSpec()
 
-    private val mutations: List<Pair<String, ShimmerSpec>> = listOf(
-        "period" to base.copy(period = 999.milliseconds),
-        "angle" to base.copy(angle = 45f),
-        "colors" to base.copy(colors = listOf(Color.Red, Color.Blue)),
-        "bandWidthFraction" to base.copy(bandWidthFraction = 0.9f),
-        "phaseOffset" to base.copy(phaseOffset = 0.25f),
-        "direction" to base.copy(direction = SweepDirection.Reverse),
-        "blendMode" to base.copy(blendMode = BlendMode.Overlay),
-    )
+    private val mutations: List<Pair<String, ShimmerSpec>> =
+        listOf(
+            "period" to base.copy(period = 999.milliseconds),
+            "angle" to base.copy(angle = 45f),
+            "colors" to base.copy(colors = listOf(Color.Red, Color.Blue)),
+            "bandWidthFraction" to base.copy(bandWidthFraction = 0.9f),
+            "phaseOffset" to base.copy(phaseOffset = 0.25f),
+            "direction" to base.copy(direction = SweepDirection.Reverse),
+            "blendMode" to base.copy(blendMode = BlendMode.Overlay),
+        )
 
     @Test
     fun everyFieldParticipatesInEquals() {

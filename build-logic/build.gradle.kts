@@ -7,4 +7,5 @@ dependencies {
     implementation(libs.android.gradlePlugin)
     implementation(libs.detekt.gradlePlugin)
     implementation(libs.mavenPublish.gradlePlugin)
+    implementation(libs.spotless.gradlePlugin)
 }

@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.loading
 
 import androidx.compose.ui.Modifier
@@ -44,14 +59,11 @@ import kotlin.math.sqrt
  * tint when the OS reduced-motion setting is on.
  */
 @ExperimentalGlintApi
-public fun Modifier.shimmer(enabled: Boolean = true): Modifier =
-    shimmer(ShimmerDefaults.Spec, enabled)
+public fun Modifier.shimmer(enabled: Boolean = true): Modifier = shimmer(ShimmerDefaults.Spec, enabled)
 
 @ExperimentalGlintApi
-public fun Modifier.shimmer(
-    spec: ShimmerSpec,
-    enabled: Boolean = true,
-): Modifier = this then ShimmerElement(spec, enabled)
+public fun Modifier.shimmer(spec: ShimmerSpec, enabled: Boolean = true): Modifier =
+    this then ShimmerElement(spec, enabled)
 
 /**
  * The immutable descriptor. Compose diffs modifier chains by element equality, so
@@ -62,11 +74,10 @@ private class ShimmerElement(
     private val spec: ShimmerSpec,
     private val enabled: Boolean,
 ) : ModifierNodeElement<ShimmerNode>() {
-
     override fun create(): ShimmerNode = ShimmerNode(spec, enabled)
 
     override fun update(node: ShimmerNode) {
-        node.update(spec, enabled)   // mutate in place; never recreate
+        node.update(spec, enabled) // mutate in place; never recreate
     }
 
     override fun equals(other: Any?): Boolean {
@@ -87,8 +98,8 @@ private class ShimmerElement(
 private class ShimmerNode(
     private var spec: ShimmerSpec,
     private var enabled: Boolean,
-) : AnimatedEffectNode(), DrawModifierNode {
-
+) : AnimatedEffectNode(),
+    DrawModifierNode {
     /**
      * Plain `var`, deliberately not a `MutableState`. A state read would be
      * observed by whichever scope read it and would recompose on every frame,
@@ -106,7 +117,7 @@ private class ShimmerNode(
 
     override fun onFrame(frameTimeNanos: Long) {
         phase = phaseOf(frameTimeNanos, spec.period, spec.phaseOffset)
-        invalidateDraw()   // draw phase only — never invalidateMeasurement()
+        invalidateDraw() // draw phase only — never invalidateMeasurement()
     }
 
     override fun onStaticState() {
@@ -115,12 +126,15 @@ private class ShimmerNode(
     }
 
     fun update(newSpec: ShimmerSpec, newEnabled: Boolean) {
-        val needsRestart = newEnabled != enabled ||
-            newSpec.period != spec.period ||
-            newSpec.phaseOffset != spec.phaseOffset
+        val needsRestart =
+            newEnabled != enabled ||
+                newSpec.period != spec.period ||
+                newSpec.phaseOffset != spec.phaseOffset
         spec = newSpec
         enabled = newEnabled
-        cache.invalidate()
+        // No cache.invalidate() here: ShimmerBrushCache already keys on band width and
+        // colors, so it rebuilds exactly when it must. Clearing unconditionally threw
+        // away a still-valid brush after every unrelated update.
         if (needsRestart) restart() else invalidateDraw()
     }
 
@@ -137,14 +151,10 @@ private class ShimmerNode(
         val band = (diagonal * spec.bandWidthFraction).coerceAtLeast(1f)
         val brush = cache.brush(spec, band)
 
-        // Mirror both the sweep angle and its travel under RTL, so an Arabic or
-        // Hebrew layout reads as intended rather than as a mirrored afterthought
-        // (DESIGN §1.5 item 5).
-        val forward = (spec.direction == SweepDirection.Forward) != rtl
-        val progress = if (forward) phase else 1f - phase
+        val progress = sweepProgress(phase, spec.direction, rtl)
         val travel = diagonal + band
         val x = -band + progress * travel
-        val angle = if (rtl) -spec.angle else spec.angle
+        val angle = sweepAngle(spec.angle, rtl)
 
         // Zero-allocation sweep: the brush is cached and never rebuilt, so instead
         // of moving the gradient we move the *coordinate system* and compensate the
@@ -163,6 +173,26 @@ private class ShimmerNode(
         }
     }
 }
+
+/**
+ * How far along its travel the highlight sits, in `0f..1f`.
+ *
+ * Mirrors under RTL so an Arabic or Hebrew layout reads as intended rather than as a
+ * mirrored afterthought (DESIGN §1.5 item 5). Split out of `draw()` deliberately: RTL
+ * correctness is DESIGN §11.1 test material, and as a pure function it can be asserted
+ * on every target without a UI host or a screenshot.
+ */
+internal fun sweepProgress(
+    phase: Float,
+    direction: SweepDirection,
+    rtl: Boolean,
+): Float {
+    val forward = (direction == SweepDirection.Forward) != rtl
+    return if (forward) phase else 1f - phase
+}
+
+/** The sweep angle, mirrored under RTL. See [sweepProgress]. */
+internal fun sweepAngle(angle: Float, rtl: Boolean): Float = if (rtl) -angle else angle
 
 /**
  * Caches the highlight [Brush] so nothing is allocated inside `draw()`.
@@ -187,12 +217,13 @@ private class ShimmerBrushCache {
     fun brush(spec: ShimmerSpec, band: Float): Brush {
         val hit = cached
         if (hit != null && band == cachedBand && spec.colors == cachedColors) return hit
-        val created = Brush.linearGradient(
-            colors = spec.colors,
-            start = Offset.Zero,
-            end = Offset(band, 0f),
-            tileMode = TileMode.Clamp,
-        )
+        val created =
+            Brush.linearGradient(
+                colors = spec.colors,
+                start = Offset.Zero,
+                end = Offset(band, 0f),
+                tileMode = TileMode.Clamp,
+            )
         cached = created
         cachedBand = band
         cachedColors = spec.colors

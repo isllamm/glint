@@ -1,3 +1,18 @@
+/*
+ * Copyright 2026 The Glint Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package dev.glint.compose.interaction
 
 import androidx.compose.animation.core.Animatable
@@ -8,11 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Constraints
 import dev.glint.compose.core.ExperimentalGlintApi
+import dev.glint.compose.core.LocalMotionPreference
 import dev.glint.compose.core.MotionDefaults
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -36,43 +54,50 @@ import kotlinx.coroutines.launch
  * and interruptible: `animateTo` carries velocity across interruption, which is
  * exactly why hand-rolled press effects feel worse than system ones
  * (DESIGN §5.5).
+ *
+ * Under OS reduced motion the scale **snaps** instead of springing. It does not stop
+ * responding: removing the animation is the accessibility request, removing the
+ * feedback would just be a broken-feeling button (DESIGN §2.5).
  */
 @ExperimentalGlintApi
 public fun Modifier.pressScale(
     interactionSource: InteractionSource,
     pressedScale: Float = 0.96f,
     animationSpec: AnimationSpec<Float> = MotionDefaults.PressSpring,
-): Modifier = this then PressScaleElement(interactionSource, pressedScale, animationSpec)
+    enabled: Boolean = true,
+): Modifier = this then PressScaleElement(interactionSource, pressedScale, animationSpec, enabled)
 
 private class PressScaleElement(
     private val interactionSource: InteractionSource,
     private val pressedScale: Float,
     private val animationSpec: AnimationSpec<Float>,
+    private val enabled: Boolean,
 ) : ModifierNodeElement<PressScaleNode>() {
+    override fun create() = PressScaleNode(interactionSource, pressedScale, animationSpec, enabled)
 
-    override fun create() = PressScaleNode(interactionSource, pressedScale, animationSpec)
-
-    override fun update(node: PressScaleNode) =
-        node.update(interactionSource, pressedScale, animationSpec)
+    override fun update(node: PressScaleNode) = node.update(interactionSource, pressedScale, animationSpec, enabled)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is PressScaleElement) return false
         return interactionSource == other.interactionSource &&
             pressedScale == other.pressedScale &&
-            animationSpec == other.animationSpec
+            animationSpec == other.animationSpec &&
+            enabled == other.enabled
     }
 
     override fun hashCode(): Int {
         var result = interactionSource.hashCode()
         result = 31 * result + pressedScale.hashCode()
         result = 31 * result + animationSpec.hashCode()
+        result = 31 * result + enabled.hashCode()
         return result
     }
 
     override fun InspectorInfo.inspectableProperties() {
         name = "pressScale"
         properties["pressedScale"] = pressedScale
+        properties["enabled"] = enabled
     }
 }
 
@@ -80,8 +105,10 @@ private class PressScaleNode(
     private var interactionSource: InteractionSource,
     private var pressedScale: Float,
     private var animationSpec: AnimationSpec<Float>,
-) : Modifier.Node(), LayoutModifierNode {
-
+    private var enabled: Boolean,
+) : Modifier.Node(),
+    LayoutModifierNode,
+    CompositionLocalConsumerModifierNode {
     private val scale = Animatable(1f)
     private var collectJob: Job? = null
 
@@ -96,17 +123,37 @@ private class PressScaleNode(
 
     private fun observe() {
         collectJob?.cancel()
-        collectJob = coroutineScope.launch {
-            interactionSource.interactions.collect { interaction ->
-                val target = when (interaction) {
-                    is PressInteraction.Press -> pressedScale
-                    is PressInteraction.Release, is PressInteraction.Cancel -> 1f
-                    else -> return@collect
+        collectJob = null
+        if (!enabled) return
+        collectJob =
+            coroutineScope.launch {
+                interactionSource.interactions.collect { interaction ->
+                    val target =
+                        when (interaction) {
+                            is PressInteraction.Press -> pressedScale
+                            is PressInteraction.Release, is PressInteraction.Cancel -> 1f
+                            else -> return@collect
+                        }
+                    // Nested launch so a new press interrupts the previous animation
+                    // instead of queueing behind it.
+                    launch { animateOrSnapTo(target) }
                 }
-                // Nested launch so a new press interrupts the previous animation
-                // instead of queueing behind it.
-                launch { scale.animateTo(target, animationSpec) }
             }
+    }
+
+    /**
+     * Reduced motion removes the *animation*, not the response. Unlike a continuous
+     * effect there is no mid-cycle state to hold here: the press still has to move the
+     * element, it just gets there instantly.
+     *
+     * Read per interaction rather than cached, so a mid-session toggle is picked up on
+     * the very next press without any node bookkeeping.
+     */
+    private suspend fun animateOrSnapTo(target: Float) {
+        if (currentValueOf(LocalMotionPreference).reduceMotion) {
+            scale.snapTo(target)
+        } else {
+            scale.animateTo(target, animationSpec)
         }
     }
 
@@ -114,19 +161,22 @@ private class PressScaleNode(
         newSource: InteractionSource,
         newPressedScale: Float,
         newSpec: AnimationSpec<Float>,
+        newEnabled: Boolean,
     ) {
         pressedScale = newPressedScale
         animationSpec = newSpec
-        if (newSource != interactionSource) {
-            interactionSource = newSource
+        val sourceChanged = newSource != interactionSource
+        val enabledChanged = newEnabled != enabled
+        interactionSource = newSource
+        enabled = newEnabled
+        if (sourceChanged || enabledChanged) {
             observe()
+            // Disabling mid-press would otherwise strand the element scaled down.
+            if (!enabled) coroutineScope.launch { scale.snapTo(1f) }
         }
     }
 
-    override fun MeasureScope.measure(
-        measurable: Measurable,
-        constraints: Constraints,
-    ): MeasureResult {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         return layout(placeable.width, placeable.height) {
             // scale.value is read inside the layer block, so the read is deferred

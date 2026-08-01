@@ -35,8 +35,12 @@ arrive complete rather than needing a rewrite — please don't open a PR without
 ## Before you push
 
 ```bash
+./gradlew spotlessApply          # license headers + formatting, auto-fixable
 ./gradlew build detekt apiCheck
 ```
+
+`spotlessApply` fixes everything `spotlessCheck` reports, including the Apache header
+every source file must carry. CI runs the check, so it is faster to apply first.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). PRs are
 squash-merged, so the PR title becomes the commit message. Sign off your commits

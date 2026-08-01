@@ -27,6 +27,7 @@ android {
 // Must match `compileOptions` above — Kotlin otherwise defaults to the toolchain JDK
 // and AGP fails the build on the mismatch.
 kotlin {
+    jvmToolchain(21)
     compilerOptions { jvmTarget.set(JvmTarget.JVM_11) }
 }
 
