@@ -1,0 +1,87 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-core>
+open annotation class dev.glint.compose.core/ExperimentalGlintApi : kotlin/Annotation { // dev.glint.compose.core/ExperimentalGlintApi|null[0]
+    constructor <init>() // dev.glint.compose.core/ExperimentalGlintApi.<init>|<init>(){}[0]
+}
+
+abstract class dev.glint.compose.core/AnimatedEffectNode : androidx.compose.ui.node/CompositionLocalConsumerModifierNode, androidx.compose.ui.node/LayoutAwareModifierNode, androidx.compose.ui/Modifier.Node { // dev.glint.compose.core/AnimatedEffectNode|null[0]
+    constructor <init>() // dev.glint.compose.core/AnimatedEffectNode.<init>|<init>(){}[0]
+
+    abstract val effectEnabled // dev.glint.compose.core/AnimatedEffectNode.effectEnabled|{}effectEnabled[0]
+        abstract fun <get-effectEnabled>(): kotlin/Boolean // dev.glint.compose.core/AnimatedEffectNode.effectEnabled.<get-effectEnabled>|<get-effectEnabled>(){}[0]
+    open val clock // dev.glint.compose.core/AnimatedEffectNode.clock|{}clock[0]
+        open fun <get-clock>(): dev.glint.compose.core/SharedEffectClock? // dev.glint.compose.core/AnimatedEffectNode.clock.<get-clock>|<get-clock>(){}[0]
+    open val pauseWhenOffscreen // dev.glint.compose.core/AnimatedEffectNode.pauseWhenOffscreen|{}pauseWhenOffscreen[0]
+        open fun <get-pauseWhenOffscreen>(): kotlin/Boolean // dev.glint.compose.core/AnimatedEffectNode.pauseWhenOffscreen.<get-pauseWhenOffscreen>|<get-pauseWhenOffscreen>(){}[0]
+    open val respectMotionPreference // dev.glint.compose.core/AnimatedEffectNode.respectMotionPreference|{}respectMotionPreference[0]
+        open fun <get-respectMotionPreference>(): kotlin/Boolean // dev.glint.compose.core/AnimatedEffectNode.respectMotionPreference.<get-respectMotionPreference>|<get-respectMotionPreference>(){}[0]
+
+    abstract fun onFrame(kotlin/Long) // dev.glint.compose.core/AnimatedEffectNode.onFrame|onFrame(kotlin.Long){}[0]
+    abstract fun onStaticState() // dev.glint.compose.core/AnimatedEffectNode.onStaticState|onStaticState(){}[0]
+    final fun restart() // dev.glint.compose.core/AnimatedEffectNode.restart|restart(){}[0]
+    open fun onAttach() // dev.glint.compose.core/AnimatedEffectNode.onAttach|onAttach(){}[0]
+    open fun onDetach() // dev.glint.compose.core/AnimatedEffectNode.onDetach|onDetach(){}[0]
+    open fun onPlaced(androidx.compose.ui.layout/LayoutCoordinates) // dev.glint.compose.core/AnimatedEffectNode.onPlaced|onPlaced(androidx.compose.ui.layout.LayoutCoordinates){}[0]
+}
+
+final class dev.glint.compose.core/MotionPreference { // dev.glint.compose.core/MotionPreference|null[0]
+    constructor <init>(kotlin/Boolean) // dev.glint.compose.core/MotionPreference.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val reduceMotion // dev.glint.compose.core/MotionPreference.reduceMotion|{}reduceMotion[0]
+        final fun <get-reduceMotion>(): kotlin/Boolean // dev.glint.compose.core/MotionPreference.reduceMotion.<get-reduceMotion>|<get-reduceMotion>(){}[0]
+    final val scale // dev.glint.compose.core/MotionPreference.scale|{}scale[0]
+        final fun <get-scale>(): kotlin/Float // dev.glint.compose.core/MotionPreference.scale.<get-scale>|<get-scale>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.core/MotionPreference.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.core/MotionPreference.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.core/MotionPreference.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.core/MotionPreference.Companion|null[0]
+        final val Default // dev.glint.compose.core/MotionPreference.Companion.Default|{}Default[0]
+            final fun <get-Default>(): dev.glint.compose.core/MotionPreference // dev.glint.compose.core/MotionPreference.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class dev.glint.compose.core/SharedEffectClock { // dev.glint.compose.core/SharedEffectClock|null[0]
+    constructor <init>() // dev.glint.compose.core/SharedEffectClock.<init>|<init>(){}[0]
+
+    final var frameTimeNanos // dev.glint.compose.core/SharedEffectClock.frameTimeNanos|{}frameTimeNanos[0]
+        final fun <get-frameTimeNanos>(): kotlin/Long // dev.glint.compose.core/SharedEffectClock.frameTimeNanos.<get-frameTimeNanos>|<get-frameTimeNanos>(){}[0]
+
+    final fun addListener(kotlin/Function1<kotlin/Long, kotlin/Unit>) // dev.glint.compose.core/SharedEffectClock.addListener|addListener(kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
+    final fun removeListener(kotlin/Function1<kotlin/Long, kotlin/Unit>) // dev.glint.compose.core/SharedEffectClock.removeListener|removeListener(kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
+}
+
+final object dev.glint.compose.core/MotionDefaults { // dev.glint.compose.core/MotionDefaults|null[0]
+    final val AmbientPeriod // dev.glint.compose.core/MotionDefaults.AmbientPeriod|{}AmbientPeriod[0]
+        final fun <get-AmbientPeriod>(): kotlin.time/Duration // dev.glint.compose.core/MotionDefaults.AmbientPeriod.<get-AmbientPeriod>|<get-AmbientPeriod>(){}[0]
+    final val BounceSpring // dev.glint.compose.core/MotionDefaults.BounceSpring|{}BounceSpring[0]
+        final fun <get-BounceSpring>(): androidx.compose.animation.core/AnimationSpec<kotlin/Float> // dev.glint.compose.core/MotionDefaults.BounceSpring.<get-BounceSpring>|<get-BounceSpring>(){}[0]
+    final val LoadingPeriod // dev.glint.compose.core/MotionDefaults.LoadingPeriod|{}LoadingPeriod[0]
+        final fun <get-LoadingPeriod>(): kotlin.time/Duration // dev.glint.compose.core/MotionDefaults.LoadingPeriod.<get-LoadingPeriod>|<get-LoadingPeriod>(){}[0]
+    final val PressSpring // dev.glint.compose.core/MotionDefaults.PressSpring|{}PressSpring[0]
+        final fun <get-PressSpring>(): androidx.compose.animation.core/AnimationSpec<kotlin/Float> // dev.glint.compose.core/MotionDefaults.PressSpring.<get-PressSpring>|<get-PressSpring>(){}[0]
+}
+
+final val dev.glint.compose.core/LocalMotionPreference // dev.glint.compose.core/LocalMotionPreference|{}LocalMotionPreference[0]
+    final fun <get-LocalMotionPreference>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.glint.compose.core/MotionPreference> // dev.glint.compose.core/LocalMotionPreference.<get-LocalMotionPreference>|<get-LocalMotionPreference>(){}[0]
+final val dev.glint.compose.core/LocalSharedEffectClock // dev.glint.compose.core/LocalSharedEffectClock|{}LocalSharedEffectClock[0]
+    final fun <get-LocalSharedEffectClock>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.glint.compose.core/SharedEffectClock?> // dev.glint.compose.core/LocalSharedEffectClock.<get-LocalSharedEffectClock>|<get-LocalSharedEffectClock>(){}[0]
+final val dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop // dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop|#static{}dev_glint_compose_core_AnimatedEffectNode$stableprop[0]
+final val dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop // dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop|#static{}dev_glint_compose_core_MotionDefaults$stableprop[0]
+final val dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop // dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop|#static{}dev_glint_compose_core_MotionPreference$stableprop[0]
+final val dev.glint.compose.core/dev_glint_compose_core_SharedEffectClock$stableprop // dev.glint.compose.core/dev_glint_compose_core_SharedEffectClock$stableprop|#static{}dev_glint_compose_core_SharedEffectClock$stableprop[0]
+
+final fun dev.glint.compose.core/GlintProvider(dev.glint.compose.core/MotionPreference?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.core/GlintProvider|GlintProvider(dev.glint.compose.core.MotionPreference?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop_getter|dev_glint_compose_core_AnimatedEffectNode$stableprop_getter(){}[0]
+final fun dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop_getter|dev_glint_compose_core_MotionDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop_getter|dev_glint_compose_core_MotionPreference$stableprop_getter(){}[0]
+final fun dev.glint.compose.core/dev_glint_compose_core_SharedEffectClock$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_SharedEffectClock$stableprop_getter|dev_glint_compose_core_SharedEffectClock$stableprop_getter(){}[0]
+final fun dev.glint.compose.core/phaseOf(kotlin/Long, kotlin.time/Duration, kotlin/Float = ...): kotlin/Float // dev.glint.compose.core/phaseOf|phaseOf(kotlin.Long;kotlin.time.Duration;kotlin.Float){}[0]
+final fun dev.glint.compose.core/rememberSharedEffectClock(androidx.compose.runtime/Composer?, kotlin/Int): dev.glint.compose.core/SharedEffectClock // dev.glint.compose.core/rememberSharedEffectClock|rememberSharedEffectClock(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

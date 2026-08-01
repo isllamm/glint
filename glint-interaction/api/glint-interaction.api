@@ -1,0 +1,5 @@
+public final class dev/glint/compose/interaction/PressScaleKt {
+	public static final fun pressScale (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FLandroidx/compose/animation/core/AnimationSpec;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun pressScale$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FLandroidx/compose/animation/core/AnimationSpec;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
