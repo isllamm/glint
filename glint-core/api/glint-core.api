@@ -1,0 +1,66 @@
+public abstract class dev/glint/compose/core/AnimatedEffectNode : androidx/compose/ui/Modifier$Node, androidx/compose/ui/node/CompositionLocalConsumerModifierNode, androidx/compose/ui/node/LayoutAwareModifierNode {
+	public static final field $stable I
+	public fun <init> ()V
+	protected fun getClock ()Ldev/glint/compose/core/SharedEffectClock;
+	protected abstract fun getEffectEnabled ()Z
+	protected fun getPauseWhenOffscreen ()Z
+	protected fun getRespectMotionPreference ()Z
+	public fun onAttach ()V
+	public fun onDetach ()V
+	protected abstract fun onFrame (J)V
+	public fun onPlaced (Landroidx/compose/ui/layout/LayoutCoordinates;)V
+	public fun onRemeasured-ozmzZPI (J)V
+	protected abstract fun onStaticState ()V
+	protected final fun restart ()V
+}
+
+public final class dev/glint/compose/core/EffectClockKt {
+	public static final fun phaseOf-8Mi8wO0 (JJF)F
+	public static synthetic fun phaseOf-8Mi8wO0$default (JJFILjava/lang/Object;)F
+}
+
+public abstract interface annotation class dev/glint/compose/core/ExperimentalGlintApi : java/lang/annotation/Annotation {
+}
+
+public final class dev/glint/compose/core/MotionDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/core/MotionDefaults;
+	public final fun getAmbientPeriod-UwyO8pc ()J
+	public final fun getBounceSpring ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getLoadingPeriod-UwyO8pc ()J
+	public final fun getPressSpring ()Landroidx/compose/animation/core/AnimationSpec;
+}
+
+public final class dev/glint/compose/core/MotionPreference {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/core/MotionPreference$Companion;
+	public fun <init> (Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReduceMotion ()Z
+	public final fun getScale ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/core/MotionPreference$Companion {
+	public final fun getDefault ()Ldev/glint/compose/core/MotionPreference;
+}
+
+public final class dev/glint/compose/core/MotionPreferenceKt {
+	public static final fun GlintProvider (Ldev/glint/compose/core/MotionPreference;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalMotionPreference ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/glint/compose/core/SharedClockHostKt {
+	public static final fun getLocalSharedEffectClock ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberSharedEffectClock (Landroidx/compose/runtime/Composer;I)Ldev/glint/compose/core/SharedEffectClock;
+}
+
+public final class dev/glint/compose/core/SharedEffectClock {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun addListener (Lkotlin/jvm/functions/Function1;)V
+	public final fun getFrameTimeNanos ()J
+	public final fun removeListener (Lkotlin/jvm/functions/Function1;)V
+}
+
