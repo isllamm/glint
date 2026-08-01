@@ -64,7 +64,6 @@ Roadmap, effect catalogue, and the reasoning behind every decision above live in
 ## Build
 
 ```bash
-gradle wrapper                     # once, if gradlew is missing
 ./gradlew build                    # Android + iOS compile, unit tests
 ./gradlew apiDump                  # refresh public ABI snapshots
 ./gradlew detekt

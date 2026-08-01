@@ -1,0 +1,70 @@
+public final class dev/glint/compose/loading/AmbientKt {
+	public static final fun breathing-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
+	public static synthetic fun breathing-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun floating-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
+	public static synthetic fun floating-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun pulse-exY8QGI (Landroidx/compose/ui/Modifier;FJZ)Landroidx/compose/ui/Modifier;
+	public static synthetic fun pulse-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/loading/ShimmerDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/loading/ShimmerDefaults;
+	public static final field StaticPhase F
+	public final fun getSpec ()Ldev/glint/compose/loading/ShimmerSpec;
+}
+
+public final class dev/glint/compose/loading/ShimmerGroupKt {
+	public static final fun ShimmerGroup (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/glint/compose/loading/ShimmerKt {
+	public static final fun shimmer (Landroidx/compose/ui/Modifier;Ldev/glint/compose/loading/ShimmerSpec;Z)Landroidx/compose/ui/Modifier;
+	public static final fun shimmer (Landroidx/compose/ui/Modifier;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shimmer$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/loading/ShimmerSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shimmer$default (Landroidx/compose/ui/Modifier;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/loading/ShimmerSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/loading/ShimmerSpec$Companion;
+	public static final field DefaultAngle F
+	public synthetic fun <init> (JFLjava/util/List;FFLdev/glint/compose/loading/SweepDirection;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JFLjava/util/List;FFLdev/glint/compose/loading/SweepDirection;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-DGtfHfc (JFLjava/util/List;FFLdev/glint/compose/loading/SweepDirection;I)Ldev/glint/compose/loading/ShimmerSpec;
+	public static synthetic fun copy-DGtfHfc$default (Ldev/glint/compose/loading/ShimmerSpec;JFLjava/util/List;FFLdev/glint/compose/loading/SweepDirection;IILjava/lang/Object;)Ldev/glint/compose/loading/ShimmerSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAngle ()F
+	public final fun getBandWidthFraction ()F
+	public final fun getBlendMode-0nO6VwU ()I
+	public final fun getColors ()Ljava/util/List;
+	public final fun getDirection ()Ldev/glint/compose/loading/SweepDirection;
+	public final fun getPeriod-UwyO8pc ()J
+	public final fun getPhaseOffset ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/loading/ShimmerSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/loading/SkeletonDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/loading/SkeletonDefaults;
+	public final fun getColor-0d7_KjU ()J
+}
+
+public final class dev/glint/compose/loading/SkeletonKt {
+	public static final fun skeleton-mxwnekA (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;J)Landroidx/compose/ui/Modifier;
+	public static synthetic fun skeleton-mxwnekA$default (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;JILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/loading/SweepDirection : java/lang/Enum {
+	public static final field Forward Ldev/glint/compose/loading/SweepDirection;
+	public static final field Reverse Ldev/glint/compose/loading/SweepDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/glint/compose/loading/SweepDirection;
+	public static fun values ()[Ldev/glint/compose/loading/SweepDirection;
+}
+
