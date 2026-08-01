@@ -1,0 +1,59 @@
+package dev.glint.compose.core
+
+import android.content.Context
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+
+/**
+ * Android reads `ANIMATOR_DURATION_SCALE`, which is what the "Remove animations"
+ * accessibility toggle and Developer Options both drive. A value of 0 means the
+ * user wants no animation.
+ *
+ * Observed rather than read once, because the user can change it while the app is
+ * in the foreground.
+ */
+@Composable
+internal actual fun rememberPlatformMotionPreference(): MotionPreference {
+    val context = LocalContext.current
+    var preference by remember(context) { mutableStateOf(readMotionPreference(context)) }
+
+    DisposableEffect(context) {
+        val resolver = context.contentResolver
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                preference = readMotionPreference(context)
+            }
+        }
+        runCatching {
+            resolver.registerContentObserver(
+                Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
+                /* notifyForDescendants = */ false,
+                observer,
+            )
+        }
+        onDispose { runCatching { resolver.unregisterContentObserver(observer) } }
+    }
+
+    return preference
+}
+
+private fun readMotionPreference(context: Context): MotionPreference {
+    // getFloat can throw on some OEM builds; a missing setting means "animate".
+    val scale = runCatching {
+        Settings.Global.getFloat(
+            context.contentResolver,
+            Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        )
+    }.getOrDefault(1f)
+    return MotionPreference(reduceMotion = scale == 0f)
+}

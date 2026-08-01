@@ -1,0 +1,22 @@
+.gradle/
+build/
+local.properties
+captures/
+.cxx/
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# Xcode / iOS
+xcuserdata/
+*.xcuserstate
+DerivedData/
+Pods/
+demo/ios/*.xcodeproj
+demo/ios/*.xcworkspace
+
+# macOS
+.DS_Store

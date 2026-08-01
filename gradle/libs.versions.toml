@@ -1,0 +1,42 @@
+[versions]
+# Verified against upstream GitHub releases on 2026-08-02.
+kotlin = "2.4.10"
+composeMultiplatform = "1.11.1"
+# ⚠ VERIFY THIS ONE: AGP is not published on GitHub, so this is the single version
+#   I could not confirm. Let Android Studio's AGP Upgrade Assistant correct it.
+agp = "8.13.0"
+coroutines = "1.10.2"
+detekt = "1.23.8"
+bcv = "0.18.1"
+dokka = "2.2.0"
+mavenPublish = "0.37.0"
+roborazzi = "1.70.0"
+
+# DESIGN says minSdk 21, but that is no longer reachable: androidx.compose
+# animation-core (pulled in by Compose Multiplatform 1.11) declares minSdk 23, and the
+# manifest merger refuses anything lower. 23 is the real floor for this stack.
+androidMinSdk = "23"
+androidCompileSdk = "36"
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+# Needed so build-logic convention plugins can apply these:
+kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-composeCompilerGradlePlugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+compose-gradlePlugin = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "composeMultiplatform" }
+android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+detekt-gradlePlugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+mavenPublish-gradlePlugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublish" }
+
+[plugins]
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+bcv = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "bcv" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }

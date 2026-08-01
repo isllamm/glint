@@ -1,0 +1,24 @@
+# Minimal starting config; tighten as the codebase grows (DESIGN §10.4).
+build:
+  maxIssues: 0
+
+complexity:
+  LongParameterList:
+    # Effect spec constructors are legitimately wide (DESIGN §2.2).
+    active: true
+    functionThreshold: 8
+    constructorThreshold: 12
+  TooManyFunctions:
+    thresholdInClasses: 25
+
+style:
+  MagicNumber:
+    # Animation/geometry constants are everywhere in an effects library.
+    active: false
+  MaxLineLength:
+    maxLineLength: 120
+
+naming:
+  FunctionNaming:
+    # @Composable functions are PascalCase by convention.
+    ignoreAnnotated: ['Composable']

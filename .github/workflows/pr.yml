@@ -1,0 +1,52 @@
+name: PR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Cheap Linux job carries lint, ABI checks, Android build and unit tests.
+  # Never put lint or docs work on the macOS job (DESIGN §10.3).
+  jvm:
+    name: Android / lint / ABI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew detekt --stacktrace
+      - run: ./gradlew apiCheck --stacktrace
+      - run: ./gradlew assembleDebug allTests --stacktrace
+      - name: Compose stability report
+        run: ./gradlew :glint-core:assembleDebug :glint-loading:assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-reports
+          path: '**/build/compose-reports/**'
+
+  # macOS minutes bill at roughly 10x Linux and iOS is now half the matrix, so
+  # drafts get compile-only and full simulator tests wait for ready-for-review.
+  ios:
+    name: iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile iOS targets
+        run: ./gradlew compileKotlinIosSimulatorArm64 compileKotlinIosArm64 --stacktrace
+      - name: Simulator tests
+        if: github.event.pull_request.draft == false
+        run: ./gradlew iosSimulatorArm64Test --stacktrace

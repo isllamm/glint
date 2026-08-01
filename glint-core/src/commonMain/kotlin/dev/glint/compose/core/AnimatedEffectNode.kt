@@ -1,0 +1,126 @@
+package dev.glint.compose.core
+
+import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.LayoutAwareModifierNode
+import androidx.compose.ui.node.currentValueOf
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+
+/**
+ * Base class for every continuously-animating Glint effect.
+ *
+ * This class exists so correct behaviour is the *default* rather than a matter of
+ * per-effect discipline (DESIGN §12 Milestone 1). Subclasses get, for free:
+ *
+ *  - **Zero recomposition.** The frame loop lives in the node's own coroutine
+ *    scope and hands you a plain `Long`. Store derived values in plain `var`s and
+ *    call `invalidateDraw()`. Never a `MutableState`. (DESIGN §5.1, §5.2)
+ *  - **A pausable, testable clock.** `withInfiniteAnimationFrameNanos` is driven by
+ *    the host `MonotonicFrameClock`, so it stops when the window is backgrounded,
+ *    and it is fully deterministic under `mainClock.autoAdvance = false`. This is
+ *    exactly why `delay()` loops and `System.nanoTime()` are banned (DESIGN §5.5).
+ *  - **Reduced-motion handling.** [onStaticState] runs instead of a loop. Effects
+ *    hold a mid-cycle state; they never vanish. (DESIGN §2.5)
+ *  - **Off-screen suspension.** The job is cancelled while out of view. On mobile
+ *    that is arguably a headline feature, not an optimisation. (DESIGN §5.11)
+ *
+ * Frame budget: `withInfiniteAnimationFrameNanos` fires at up to 120 fps on
+ * ProMotion hardware, so [onFrame] has ~8.3 ms, not 16.7 ms. Never assume 60 Hz.
+ * (DESIGN §5.7)
+ */
+@ExperimentalGlintApi
+public abstract class AnimatedEffectNode :
+    Modifier.Node(),
+    CompositionLocalConsumerModifierNode,
+    LayoutAwareModifierNode {
+
+    private var job: Job? = null
+    private var onScreen: Boolean = true
+    private var sharedClock: SharedEffectClock? = null
+    private var sharedListener: ((Long) -> Unit)? = null
+
+    /** When false the effect holds [onStaticState] and burns no frames. */
+    protected abstract val effectEnabled: Boolean
+
+    /** Set false only when the motion itself carries information. */
+    protected open val respectMotionPreference: Boolean get() = true
+
+    protected open val pauseWhenOffscreen: Boolean get() = true
+
+    /**
+     * An external clock to follow instead of driving one, so a group of effects
+     * shares a single continuous sweep. See `ShimmerGroup`.
+     */
+    protected open val clock: SharedEffectClock? get() = null
+
+    /** Called once per frame. Do the cheapest possible work, then invalidate. */
+    protected abstract fun onFrame(frameTimeNanos: Long)
+
+    /** Called instead of animating: reduced motion, disabled, or off-screen. */
+    protected abstract fun onStaticState()
+
+    override fun onAttach() {
+        restart()
+    }
+
+    override fun onDetach() {
+        stop()
+    }
+
+    /** Call from `update()` whenever a change affects the animation. */
+    protected fun restart() {
+        stop()
+
+        // TODO(v0.2): composition locals read here do not auto-update. Once the
+        //   motion preference can change mid-session we need ObserverModifierNode
+        //   + observeReads to re-evaluate without a full node recreate.
+        val reduced = respectMotionPreference &&
+            currentValueOf(LocalMotionPreference).reduceMotion
+
+        val suspendedOffscreen = pauseWhenOffscreen && !onScreen
+        if (!effectEnabled || reduced || suspendedOffscreen) {
+            onStaticState()
+            return
+        }
+
+        val shared = clock
+        if (shared != null) {
+            val listener: (Long) -> Unit = { onFrame(it) }
+            shared.addListener(listener)
+            sharedClock = shared
+            sharedListener = listener
+            return
+        }
+
+        job = coroutineScope.launch {
+            while (isActive) {
+                withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+            }
+        }
+    }
+
+    private fun stop() {
+        job?.cancel()
+        job = null
+        sharedListener?.let { listener -> sharedClock?.removeListener(listener) }
+        sharedListener = null
+        sharedClock = null
+    }
+
+    override fun onPlaced(coordinates: LayoutCoordinates) {
+        if (!pauseWhenOffscreen) return
+        // boundsInWindow() returns *clipped* bounds, so a node scrolled fully out
+        // of view collapses to zero area.
+        val bounds = coordinates.boundsInWindow()
+        val visible = bounds.width > 0f && bounds.height > 0f
+        if (visible != onScreen) {
+            onScreen = visible
+            restart()
+        }
+    }
+}

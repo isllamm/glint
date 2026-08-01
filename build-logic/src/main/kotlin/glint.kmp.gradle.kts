@@ -1,0 +1,73 @@
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.library")
+}
+
+// Precompiled script plugins get no generated `libs` accessor — that only exists in
+// the consuming build's own scripts. Resolve the catalog explicitly instead.
+val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
+
+fun catalogInt(alias: String): Int =
+    libs.findVersion(alias).orElseThrow {
+        IllegalStateException("Version catalog is missing a '$alias' version.")
+    }.requiredVersion.toInt()
+
+kotlin {
+    explicitApi()                       // DESIGN §2.1 — no accidental public API
+
+    androidTarget {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_11) }
+        publishLibraryVariants("release")
+    }
+    // No iosX64: Compose Multiplatform stopped publishing the Intel-simulator
+    // artifacts after 1.11.0-alpha01, so the target cannot resolve `compose.runtime`.
+    // Apple-silicon simulators use iosSimulatorArm64; real devices use iosArm64.
+    iosArm64()
+    iosSimulatorArm64()
+
+    // DESIGN §11.3 — gated, NEVER-PUBLISHED JVM target used only for Skia golden
+    // tests. Enable with -Pglint.golden. Keep it out of publishing (see below).
+    if (providers.gradleProperty("glint.golden").isPresent) {
+        jvm("golden")
+    }
+
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate()
+
+    sourceSets {
+        // DESIGN §0.4 — keep skikoMain even though iOS is currently its only real
+        // child. Skia code is not iOS code; adding desktop later is one line here.
+        val commonMain by getting
+        val skikoMain by creating { dependsOn(commonMain) }
+        getByName("iosMain").dependsOn(skikoMain)
+        findByName("goldenMain")?.dependsOn(skikoMain)
+        // androidMain deliberately NOT in skikoMain — it uses AGSL, not SkSL.
+
+        all {
+            languageSettings.optIn("kotlin.RequiresOptIn")
+        }
+    }
+}
+
+android {
+    compileSdk = catalogInt("androidCompileSdk")
+    defaultConfig { minSdk = catalogInt("androidMinSdk") }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+// Safety net for DESIGN §10.5: an accidentally published golden artifact is
+// permanent. Fail loudly instead of silently uploading one.
+tasks.matching { it.name.startsWith("publish") }.configureEach {
+    doFirst {
+        require(!providers.gradleProperty("glint.golden").isPresent) {
+            "Refusing to publish with -Pglint.golden enabled (unpublished test target)."
+        }
+    }
+}

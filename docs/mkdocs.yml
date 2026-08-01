@@ -1,0 +1,24 @@
+site_name: Glint
+site_description: Beautiful, 60fps effects for Compose on Android and iOS.
+repo_url: https://github.com/glint-compose/glint
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+  features: [content.code.copy, navigation.sections]
+
+nav:
+  - Getting started: index.md
+  - Effects:
+      - Loading: effects/loading.md
+      - Interaction: effects/interaction.md
+  - Guides:
+      - Performance: guides/performance.md
+      - Accessibility & reduced motion: guides/accessibility.md
+      - RTL: guides/rtl.md
+      - Degradation & fallbacks: guides/degradation.md
+      - Testing your effects: guides/testing.md
+  - API reference: api/index.html
+  - Contributing: contributing.md

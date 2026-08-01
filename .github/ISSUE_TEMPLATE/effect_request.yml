@@ -1,0 +1,24 @@
+name: Effect request
+description: Suggest a new effect
+labels: [effect-request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed API
+      placeholder: Modifier.aurora(...)
+    validations: { required: true }
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: A link or video showing the effect. Words alone are rarely enough.
+    validations: { required: true }
+  - type: textarea
+    id: feasibility
+    attributes:
+      label: Platform feasibility
+      description: >
+        Does this need a runtime shader (Android 13+), blur (Android 12+), or a
+        sensor? What should the fallback look like on older Android?
+    validations: { required: true }
