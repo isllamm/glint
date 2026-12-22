@@ -77,30 +77,27 @@ accessor, `invalidatePlacement()` in `Ambient.kt`, and
 
 - **The UI-host tests do not run on Android.** `runComposeUiTest` needs a UI host; the
   Android unit-test variant has none and throws NPE rather than skipping.
-  `ShimmerRecompositionTest`, `MotionPreferenceTest` and `OffscreenSuspensionTest` are
-  excluded there (see each module's `build.gradle.kts`) and run on the iOS simulator,
-  where they pass. Android is ~90% of installs per DESIGN §0.2, so this genuinely
-  matters — Robolectric wiring lands with the screenshot harness in v0.2 (DESIGN §11.2).
-  `PhaseOfTest`, `ShimmerSpecEqualityTest` and `ShimmerRtlTest` are pure and run
-  everywhere.
+  `ShimmerRecompositionTest`, `ShimmerDrawingTest`, `ShimmerGroupClockTest`,
+  `PressScaleTest`, `MotionPreferenceTest` and `OffscreenSuspensionTest` are excluded
+  there (see each module's `build.gradle.kts`) and run on the iOS simulator, where they
+  pass. Android is ~90% of installs per DESIGN §0.2, so this genuinely matters —
+  Robolectric wiring lands with the screenshot harness in v0.2 (DESIGN §11.2). The other
+  tests are pure and run everywhere.
 - **Android Lint prints Kotlin metadata errors** (`binary version 2.4.0, expected
   2.2.0`). AGP 8.13's bundled lint embeds an older Kotlin than 2.4.10. Noisy, not
   fatal — it clears on the AGP 9 upgrade.
 - **`compose.material3` in `demo/shared` still uses the deprecated DSL accessor.** Its
   direct coordinate is not on Maven Central at 1.11.1, so only the Compose plugin can
   resolve it. The published modules are all migrated to catalog entries.
-- **The shimmer sweep geometry in `Shimmer.kt` is compiled but not visually
-  verified.** The rotate/translate inset arithmetic is where to look if the highlight
-  is clipped or off-centre — not the brush-caching strategy, which is sound. The RTL
-  *mirroring* is now tested (`ShimmerRtlTest`); the inset arithmetic is not.
+- **The gated golden-test target does not compile.** `-Pglint.golden` fails because
+  `rememberPlatformMotionPreference` has no JVM `actual`. Nothing uses the target yet; fix
+  it with the v0.2 screenshot harness.
 - **`EffectCapability` registry does not exist.** A DESIGN Milestone 1 checkbox and the
   source of truth for USP #3 (the generated degradation matrix). Nothing to describe
   until shader effects land in v0.2, so building it now means guessing its shape.
 - **`ShimmerGroup` discovers its clock via CompositionLocal, not `TraversableNode`** —
   a documented `TODO(v0.5)`. Works; grouping through arbitrary layout boundaries does
   not.
-- **`gradle.properties` POM/SCM URLs point at `glint-compose/glint`**, but the repo is
-  `isllamm/glint`. Reconcile before any release.
 
 ## Naming
 

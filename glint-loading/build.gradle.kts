@@ -25,5 +25,9 @@ android { namespace = "dev.glint.compose.loading" }
 // framework, so it NPEs instead of skipping. Robolectric wiring lands with the
 // screenshot harness in v0.2 — until then the assertion is gated on iOS, not lost.
 tasks.withType<Test>().configureEach {
-    exclude("**/ShimmerRecompositionTest*")
+    exclude(
+        "**/ShimmerRecompositionTest*",
+        "**/ShimmerDrawingTest*",
+        "**/ShimmerGroupClockTest*",
+    )
 }

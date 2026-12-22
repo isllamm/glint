@@ -17,6 +17,7 @@ package dev.glint.compose.loading
 
 import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -28,12 +29,19 @@ import dev.glint.compose.core.ExperimentalGlintApi
  * Intentionally trivial — it exists so call sites read declaratively and so the
  * placeholder colour has one obvious place to be themed, not because drawing a
  * rounded rectangle is hard.
+ *
+ * Clips to [shape], so a [shimmer] placed after it follows the same rounded corners.
+ * Anything else inside the element is clipped too.
  */
 @ExperimentalGlintApi
 public fun Modifier.skeleton(
     shape: Shape = RectangleShape,
     color: Color = SkeletonDefaults.PlaceholderColor,
-): Modifier = this.background(color = color, shape = shape)
+): Modifier {
+    // A rectangle needs no clip layer: shimmer already keeps itself inside its bounds.
+    val clipped = if (shape == RectangleShape) this else this.clip(shape)
+    return clipped.background(color = color, shape = shape)
+}
 
 public object SkeletonDefaults {
     /**

@@ -36,21 +36,37 @@ import kotlin.time.Duration
 
 private enum class AmbientKind { Breathing, Pulse, Floating }
 
-/** Slow scale in and out, as if the element were breathing. */
+/**
+ * Slow scale in and out, as if the element were breathing.
+ *
+ * @param amplitude how far the scale moves from its natural size, in `0f..1f`.
+ */
 @ExperimentalGlintApi
 public fun Modifier.breathing(
     amplitude: Float = 0.03f,
     period: Duration = MotionDefaults.AmbientPeriod,
     enabled: Boolean = true,
-): Modifier = this then AmbientElement(AmbientKind.Breathing, amplitude, period, enabled)
+): Modifier {
+    require(amplitude in 0f..1f) { "amplitude must be in 0f..1f, was $amplitude" }
+    requireValidPeriod(period)
+    return this then AmbientElement(AmbientKind.Breathing, amplitude, period, enabled)
+}
 
-/** Rhythmic fade in and out. Good for "live" or "recording" indicators. */
+/**
+ * Rhythmic fade in and out. Good for "live" or "recording" indicators.
+ *
+ * @param minAlpha the faintest point of the fade, in `0f..1f`.
+ */
 @ExperimentalGlintApi
 public fun Modifier.pulse(
     minAlpha: Float = 0.4f,
     period: Duration = MotionDefaults.LoadingPeriod,
     enabled: Boolean = true,
-): Modifier = this then AmbientElement(AmbientKind.Pulse, minAlpha, period, enabled)
+): Modifier {
+    require(minAlpha in 0f..1f) { "minAlpha must be in 0f..1f, was $minAlpha" }
+    requireValidPeriod(period)
+    return this then AmbientElement(AmbientKind.Pulse, minAlpha, period, enabled)
+}
 
 /**
  * Gentle vertical drift, as if the element were floating.
@@ -65,7 +81,11 @@ public fun Modifier.floating(
     amplitude: Dp = 8.dp,
     period: Duration = MotionDefaults.AmbientPeriod,
     enabled: Boolean = true,
-): Modifier = this then AmbientElement(AmbientKind.Floating, amplitude.value, period, enabled)
+): Modifier {
+    require(amplitude.value.isFinite()) { "amplitude must be a finite Dp, was $amplitude" }
+    requireValidPeriod(period)
+    return this then AmbientElement(AmbientKind.Floating, amplitude.value, period, enabled)
+}
 
 private class AmbientElement(
     private val kind: AmbientKind,

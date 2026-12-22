@@ -9,8 +9,23 @@ machine-specific paths.
 1. In Android Studio, install the **Kotlin Multiplatform** plugin, then use
    *File → New → Project → Kotlin Multiplatform App* to generate an `iosApp`
    wrapper here. Alternatively create a plain SwiftUI app in Xcode.
-2. Point the app at the shared framework produced by `:demo:shared`.
-3. In `ContentView.swift`, bridge to Compose:
+2. Add a **Run Script** build phase *above* "Compile Sources", so Xcode builds the
+   `shared` framework from `:demo:shared`. These paths assume the `.xcodeproj` sits
+   directly in this folder:
+
+   ```bash
+   cd "$SRCROOT/../.." && ./gradlew :demo:shared:embedAndSignAppleFrameworkForXcode
+   ```
+
+   In Build Settings, turn **User Script Sandboxing** off and add this to **Framework
+   Search Paths**:
+
+   ```
+   $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+   ```
+3. In `Info.plist`, set `CADisableMinimumFrameDurationOnPhone` to `YES`. Compose refuses
+   to start without it, because iPhones would otherwise be capped at 60 fps.
+4. In `ContentView.swift`, bridge to Compose:
 
 ```swift
 import SwiftUI

@@ -1,5 +1,8 @@
 package dev.glint.demo
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,10 +27,12 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.glint.compose.core.ExperimentalGlintApi
 import dev.glint.compose.core.GlintProvider
+import dev.glint.compose.interaction.pressScale
 import dev.glint.compose.loading.ShimmerGroup
 import dev.glint.compose.loading.ShimmerSpec
 import dev.glint.compose.loading.breathing
@@ -67,6 +73,7 @@ fun GlintGallery() {
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
+                        .safeDrawingPadding()
                         .padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
@@ -135,11 +142,44 @@ fun GlintGallery() {
                             .floating(),
                     )
 
+                    PressScaleSection()
+
                     Spacer(Modifier.height(48.dp))
                 }
             }
         }
     }
+}
+
+@OptIn(ExperimentalGlintApi::class)
+@Composable
+private fun PressScaleSection() {
+    var pressedScale by remember { mutableFloatStateOf(0.96f) }
+    var enabled by remember { mutableStateOf(true) }
+    val interactions = remember { MutableInteractionSource() }
+
+    Label("Press scale — press and hold")
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(72.dp)
+            .pressScale(interactions, pressedScale = pressedScale, enabled = enabled)
+            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(16.dp))
+            .clickable(interactionSource = interactions, indication = null) {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("Press me", color = MaterialTheme.colorScheme.onPrimary)
+    }
+
+    Label("Pressed scale  ${(pressedScale * 100).toInt()}%")
+    Slider(
+        value = pressedScale,
+        onValueChange = { pressedScale = it },
+        valueRange = 0.8f..1.1f,
+    )
+
+    Label("Press scale enabled")
+    Switch(checked = enabled, onCheckedChange = { enabled = it })
 }
 
 @Composable

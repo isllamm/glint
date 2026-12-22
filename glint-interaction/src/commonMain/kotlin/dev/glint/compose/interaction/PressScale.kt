@@ -58,6 +58,9 @@ import kotlinx.coroutines.launch
  * Under OS reduced motion the scale **snaps** instead of springing. It does not stop
  * responding: removing the animation is the accessibility request, removing the
  * feedback would just be a broken-feeling button (DESIGN §2.5).
+ *
+ * @param pressedScale the scale while pressed. Must be positive and finite; values above
+ *   `1f` grow the element instead.
  */
 @ExperimentalGlintApi
 public fun Modifier.pressScale(
@@ -65,7 +68,12 @@ public fun Modifier.pressScale(
     pressedScale: Float = 0.96f,
     animationSpec: AnimationSpec<Float> = MotionDefaults.PressSpring,
     enabled: Boolean = true,
-): Modifier = this then PressScaleElement(interactionSource, pressedScale, animationSpec, enabled)
+): Modifier {
+    require(pressedScale.isFinite() && pressedScale > 0f) {
+        "pressedScale must be positive and finite, was $pressedScale"
+    }
+    return this then PressScaleElement(interactionSource, pressedScale, animationSpec, enabled)
+}
 
 private class PressScaleElement(
     private val interactionSource: InteractionSource,
@@ -114,6 +122,9 @@ private class PressScaleNode(
 
     override fun onAttach() {
         observe()
+        // A node can be detached mid-press and attached again (lazy list reuse, movable
+        // content). The release went unseen, so start from rest.
+        if (scale.value != 1f) coroutineScope.launch { scale.snapTo(1f) }
     }
 
     override fun onDetach() {
@@ -127,16 +138,22 @@ private class PressScaleNode(
         if (!enabled) return
         collectJob =
             coroutineScope.launch {
+                // Two fingers can hold the same element, so track every open press and let
+                // go only when the last one ends.
+                val held = mutableListOf<PressInteraction.Press>()
                 interactionSource.interactions.collect { interaction ->
-                    val target =
-                        when (interaction) {
-                            is PressInteraction.Press -> pressedScale
-                            is PressInteraction.Release, is PressInteraction.Cancel -> 1f
-                            else -> return@collect
-                        }
+                    val wasPressed = held.isNotEmpty()
+                    when (interaction) {
+                        is PressInteraction.Press -> held += interaction
+                        is PressInteraction.Release -> held -= interaction.press
+                        is PressInteraction.Cancel -> held -= interaction.press
+                        else -> return@collect
+                    }
+                    val isPressed = held.isNotEmpty()
+                    if (isPressed == wasPressed) return@collect
                     // Nested launch so a new press interrupts the previous animation
                     // instead of queueing behind it.
-                    launch { animateOrSnapTo(target) }
+                    launch { animateOrSnapTo(if (isPressed) pressedScale else 1f) }
                 }
             }
     }
@@ -171,8 +188,9 @@ private class PressScaleNode(
         enabled = newEnabled
         if (sourceChanged || enabledChanged) {
             observe()
-            // Disabling mid-press would otherwise strand the element scaled down.
-            if (!enabled) coroutineScope.launch { scale.snapTo(1f) }
+            // The matching release will never arrive once we stop listening mid-press, so
+            // both cases would otherwise strand the element scaled down.
+            coroutineScope.launch { if (enabled) animateOrSnapTo(1f) else scale.snapTo(1f) }
         }
     }
 

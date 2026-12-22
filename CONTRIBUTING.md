@@ -29,6 +29,11 @@ arrive complete rather than needing a rewrite — please don't open a PR without
   neither pausable nor testable.
 - No `compose.material3` dependency in any published module except `glint-material3`.
 - Directional effects must read `LocalLayoutDirection` and mirror.
+- Never draw outside the element. Compose does not clip for you, so use `clipRect`.
+- Never request frames while nothing is animating.
+- Check inputs with `require` where the caller passes them, not inside `draw()`. Start the
+  message with the parameter name.
+- Every bug fix comes with a test that fails without it.
 - Everything new ships behind `@ExperimentalGlintApi`.
 - `./gradlew apiDump` after any public API change; commit the result.
 
@@ -45,3 +50,12 @@ every source file must carry. CI runs the check, so it is faster to apply first.
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). PRs are
 squash-merged, so the PR title becomes the commit message. Sign off your commits
 (`git commit -s`) — we use DCO, not a CLA.
+
+## Releasing
+
+1. Set `VERSION_NAME` in `gradle.properties` to the release version, without `-SNAPSHOT`,
+   and merge that to `main`.
+2. Tag that commit `v<version>`, for example `v0.1.0`, and push the tag.
+
+`publish.yml` then runs every check and stops if one fails or if the tag and
+`VERSION_NAME` disagree. A version on Maven Central can never be changed or removed.

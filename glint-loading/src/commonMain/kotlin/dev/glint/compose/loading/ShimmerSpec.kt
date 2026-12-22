@@ -37,6 +37,14 @@ public enum class SweepDirection { Forward, Reverse }
  * equality, so a field missing from `equals` means the node is recreated on every
  * recomposition, the animation restarts, and the effect visibly stutters. It is
  * invisible in code review, which is why `ShimmerSpecEqualityTest` exists.
+ *
+ * Bad values throw [IllegalArgumentException] here rather than later. A gradient needs two
+ * colors, for example, and finding that out inside `draw()` crashes the app with a stack
+ * trace that never mentions the call site.
+ *
+ * @param period one full sweep. Must be positive and finite.
+ * @param colors the highlight gradient, at least two colors. Do not mutate this list.
+ * @param bandWidthFraction highlight width as a fraction of the diagonal. Must be positive.
  */
 @Immutable
 public class ShimmerSpec(
@@ -48,6 +56,16 @@ public class ShimmerSpec(
     public val direction: SweepDirection = SweepDirection.Forward,
     public val blendMode: BlendMode = BlendMode.SrcAtop,
 ) {
+    init {
+        requireValidPeriod(period)
+        require(angle.isFinite()) { "angle must be a finite number of degrees, was $angle" }
+        require(colors.size >= 2) { "colors needs at least 2 entries to form a gradient, had ${colors.size}" }
+        require(bandWidthFraction.isFinite() && bandWidthFraction > 0f) {
+            "bandWidthFraction must be positive and finite, was $bandWidthFraction"
+        }
+        require(phaseOffset.isFinite()) { "phaseOffset must be finite, was $phaseOffset" }
+    }
+
     public fun copy(
         period: Duration = this.period,
         angle: Float = this.angle,
