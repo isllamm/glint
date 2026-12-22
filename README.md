@@ -6,7 +6,7 @@
 
 <p align="center">
   Beautiful effects for Compose on <b>Android</b> and <b>iOS</b>.<br>
-  One line each. Finished with no settings at all.
+  Most take one line of code. All of them look finished with no settings at all.
 </p>
 
 <p align="center">
@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#ai-screens">AI screens</a> ·
+  <a href="#liquid-glass">Liquid glass</a> ·
   <a href="#cards-and-paywalls">Cards and paywalls</a> ·
   <a href="#moments">Moments</a> ·
   <a href="#loading">Loading</a> ·
@@ -74,6 +75,25 @@ their color. You mark nothing, and when the design changes, the skeleton changes
     </td>
   </tr>
 </table>
+
+## Liquid glass
+
+<p align="center">
+  <img src="docs/media/liquid-glass.gif" width="400" alt="A drop of glass and a glass bar bend a colorful page that scrolls behind them">
+</p>
+
+```kotlin
+val glass = rememberGlassState()
+
+Box {
+    PhotoFeed(Modifier.behindGlass(glass))
+    TabBar(Modifier.align(Alignment.BottomCenter).liquidGlass(glass, CircleShape))
+}
+```
+
+Glass that bends, blurs and lights up what is behind it, also while that scrolls. Clear, frosted, smoked, or a lens that
+enlarges. Android 12 and older get a very similar look without shaders.
+[How to use it](docs/effects/surface.md#liquid-glass)
 
 ## Cards and paywalls
 

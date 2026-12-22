@@ -89,6 +89,7 @@ private val Shots =
         Shot(3.2f) { Opening() },
         Shot(3.8f) { SkeletonShot() },
         Shot(3.6f) { FoilShot() },
+        Shot(3.8f) { GlassShot() },
         Shot(4.6f) { AssistantShot() },
         Shot(3.0f) { DustShot() },
         Shot(3.2f) { PartyShot() },
@@ -113,7 +114,7 @@ val ReelScenes: List<Scene> =
             scale = 3f,
             touches =
                 drag(Starts[2] + 0.5f, 2.6f, 130f to 170f, 236f to 190f, 228f to 330f, 124f to 300f, 150f to 180f) +
-                    tap(Starts[5] + 0.7f, 180f, 214f),
+                    tap(Starts[6] + 0.7f, 180f, 214f),
             video = true,
             kept = false,
         ) { Reel() },
@@ -157,6 +158,8 @@ private fun BoxScope.Titled(title: String, code: String, content: @Composable Bo
         letterSpacing = (-0.5).sp,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,
+        // A second line would end up behind the effect.
+        maxLines = 1,
     )
     Box(Modifier.fillMaxSize().padding(top = 76.dp, bottom = 66.dp), Alignment.Center, content = content)
     Text(
@@ -186,7 +189,7 @@ private fun Opening() =
 @OptIn(ExperimentalGlintApi::class)
 @Composable
 private fun BoxScope.SkeletonShot() =
-    Titled("Your screen is its own skeleton", "AutoSkeleton(loading) { Screen() }") {
+    Titled("Skeletons, made for you", "AutoSkeleton(loading) { Screen() }") {
         var loading by remember { mutableStateOf(true) }
         At(1.9f) { loading = false }
         Box(Modifier.size(300.dp, 296.dp).clip(RoundedCornerShape(26.dp)).background(Look.Ink)) { TravelScreen(loading) }
@@ -195,9 +198,15 @@ private fun BoxScope.SkeletonShot() =
 @OptIn(ExperimentalGlintApi::class)
 @Composable
 private fun BoxScope.FoilShot() =
-    Titled("Cards people want to touch", "Modifier.tilt(t).foil(t)") {
+    Titled("Cards you want to touch", "Modifier.tilt(t).foil(t)") {
         val tilt = rememberTiltState()
         MothCard(204.dp, Modifier.tilt(tilt).foil(tilt))
+    }
+
+@Composable
+private fun BoxScope.GlassShot() =
+    Titled("Glass that bends light", "Modifier.liquidGlass(glass)") {
+        Box(Modifier.size(312.dp, 296.dp).clip(RoundedCornerShape(26.dp))) { DropOverAPage(312.dp, seconds = 5f) }
     }
 
 private const val Answer = "Sure! Start at the Citadel before the crowds, then walk down to the old market for lunch."
@@ -298,8 +307,8 @@ private fun BoxScope.ArabicShot() =
 private fun Closing() =
     Box(Modifier.fillMaxSize().meshGradient(MeshGradientDefaults.Spec), Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("One line each.", color = Color.White, fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1.2).sp)
-            Text("20+ effects for Android and iOS", Modifier.padding(top = 8.dp), color = Color.White.copy(alpha = 0.92f), fontSize = 18.sp)
+            Text("20+ effects.", color = Color.White, fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1.2).sp)
+            Text("For Compose on Android and iOS", Modifier.padding(top = 8.dp), color = Color.White.copy(alpha = 0.92f), fontSize = 18.sp)
             Text(
                 "github.com/isllamm/glint",
                 Modifier

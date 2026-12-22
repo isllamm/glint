@@ -109,6 +109,12 @@ val tilt = rememberTiltState()
 TradingCard(Modifier.tilt(tilt).foil(tilt))                                 // 3D lean plus holographic light
 PromptField(Modifier.glowBorder(RoundedCornerShape(28.dp), enabled = isThinking))
 
+val glass = rememberGlassState()
+Box {
+    PhotoFeed(Modifier.behindGlass(glass))                                  // before .background(...)
+    TabBar(Modifier.align(Alignment.BottomCenter).liquidGlass(glass, CircleShape))   // next to it, never inside of it
+}
+
 val gone by animateFloatAsState(if (deleted) 1f else 0f, DisintegrateDefaults.Timing)
 MessageBubble(Modifier.disintegrate { gone })                               // turns to dust
 ```
@@ -119,6 +125,8 @@ TiltSpec(maxAngle: Float = 14f, perspective: Float = 0.6f, liftedScale: Float = 
 // TiltDefaults: Spec, Subtle, Playful
 FoilSpec(pattern: FoilPattern = Rainbow, intensity: Float = 0.8f, scale: Float = 1f, glare: Float = 0.6f)   // Rainbow, Glitter, Prism
 // FoilDefaults: Spec, Glitter, Prism
+LiquidGlassSpec(blur: Dp = 3.dp, rim: Dp = 18.dp, bend: Dp = 26.dp, fringe: Float = 0.2f, zoom: Float = 1f, shine: Float = 0.8f, tint: Color)
+// LiquidGlassDefaults: Spec, Frosted, Smoked (safest under white text), Lens. The state is a GlassState.
 DisintegrateSpec(particleSize: Dp = 1.6.dp, spread: Dp = 72.dp, windAngle: Float = 128f, seed: Int = 0)
 // DisintegrateDefaults: Spec, Ash, Timing (the AnimationSpec it was made for)
 ```

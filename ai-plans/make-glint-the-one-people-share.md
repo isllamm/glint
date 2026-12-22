@@ -13,7 +13,7 @@ app looks better on Android and iOS the same day.
 | Phase | State |
 |---|---|
 | 0. Foundation | Done |
-| 1. The effects | All 16 are built and tested. Every page of the demo works on an Android 15 emulator, also in the shrunk release app, with both looks and with animations turned off in the phone settings |
+| 1. The effects | All 17 are built and tested. Every page of the demo works on an Android 15 emulator, also in the shrunk release app, with both looks and with animations turned off in the phone settings |
 | 2. The README that sells it | Done. The video for the post is ready too |
 | 3. Open the doors | **Waits for the maintainer.** Making the repo public and publishing need decisions and keys, see [section 7](#7-decisions-only-the-maintainer-can-make) |
 | 4. Launch | After phase 3 |
@@ -83,11 +83,11 @@ Shader effects need Android 13. That is now **80.3%** of devices, and Android 12
 | talks to an AI | **glowBorder**, **textShine**, **StreamingText**, **orb** |
 | celebrates | **confetti**, **pop** |
 | is touched | **tilt**, **shockwave**, **shake**, pressScale |
-| wants to look premium | **aurora**, **meshGradient**, **foil**, floating |
+| wants to look premium | **liquidGlass**, **aurora**, **meshGradient**, **foil**, floating |
 | removes something | **disintegrate** |
 | shows a number or a sentence | **RollingNumber**, **TypewriterText** |
 
-16 new effects, 23 in total. The AI group is there because most apps are adding an AI screen now and
+17 new effects, 24 in total. The AI group is there because most apps are adding an AI screen now and
 Compose has no ready-made look for it.
 
 ## 4. The phases
@@ -101,7 +101,7 @@ Compose has no ready-made look for it.
 **Done when** one command makes all the GIFs and every existing test passes on desktop.
 
 ### Phase 1: The effects
-- The 16 effects above, each with its own settings, input checks, tests and Android fallback.
+- The 17 effects above, each with its own settings, input checks, tests and Android fallback.
 - One shared quality test that every effect must pass: it moves, it holds still under Reduce Motion,
   it stays inside the area it promises, and it asks for no frames when it is idle.
 
@@ -162,15 +162,15 @@ Compose has no ready-made look for it.
 5. We say what we have not tested.
 6. An effect that is not good enough is left out. Twelve great ones beat forty average ones.
 
-**What we leave to others:** liquid glass and blur (AndroidLiquidGlass, Haze, Cloudy), Lottie files
-(Compottie), and full component kits.
+**What we leave to others:** blur on its own (Haze, Cloudy), Lottie files (Compottie), and full
+component kits.
 
 ## 6. What this changes in DESIGN.md
 
 | DESIGN.md says | This plan says | Why |
 |---|---|---|
 | About half of Android phones lack shaders | About 1 in 5 | October 2026 data |
-| 7 effects first, then breadth over 5 releases | 23 effects before the first public release | The README has to impress on day one, and nothing is published yet, so nothing can break |
+| 7 effects first, then breadth over 5 releases | 24 effects before the first public release | The README has to impress on day one, and nothing is published yet, so nothing can break |
 | Web and desktop wait for v2 | Phase 6, **if the maintainer agrees** | A live page is the best thing to link from a post |
 
 ## 7. Decisions only the maintainer can make
@@ -181,9 +181,9 @@ Compose has no ready-made look for it.
    It cannot be changed after people start using it.
 3. **Add web and desktop?** (Phase 6)
 4. **Which real phones can we test on?** Everything so far runs on simulators and emulators.
-5. **Add liquid glass?** Many people want it, and the shader engine covers part of the work. Other libraries
-   already do it well, so it would complete the set and not make Glint special. If yes, it comes after the
-   effects above.
+
+Answered: **liquid glass** is in, on the maintainer's yes. Other libraries already do
+it well, so it completes the set and is not what makes Glint special.
 
 ## 8. How we will know it is working
 

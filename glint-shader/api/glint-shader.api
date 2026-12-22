@@ -1,8 +1,18 @@
+public final class dev/glint/compose/shader/BlurredPicture {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun record-jw68sR4 (Landroidx/compose/ui/graphics/drawscope/DrawScope;Landroidx/compose/ui/graphics/GraphicsContext;JFLkotlin/jvm/functions/Function1;)Landroidx/compose/ui/graphics/layer/GraphicsLayer;
+	public final fun release ()V
+}
+
 public final class dev/glint/compose/shader/ContentShaderPainter {
 	public static final field $stable I
 	public static final field ContentName Ljava/lang/String;
 	public fun <init> (Ldev/glint/compose/shader/ShaderSource;)V
 	public final fun draw (Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;Landroidx/compose/ui/graphics/GraphicsContext;F)V
+	public final fun draw (Landroidx/compose/ui/graphics/drawscope/DrawScope;Landroidx/compose/ui/graphics/GraphicsContext;FLkotlin/jvm/functions/Function1;)V
 	public static synthetic fun draw$default (Ldev/glint/compose/shader/ContentShaderPainter;Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;Landroidx/compose/ui/graphics/GraphicsContext;FILjava/lang/Object;)V
 	public final fun getUniforms ()Ldev/glint/compose/shader/ShaderUniforms;
 	public final fun release ()V

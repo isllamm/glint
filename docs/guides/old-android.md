@@ -17,6 +17,7 @@ Top: iOS and Android 13 or newer. Bottom: Android 6 to 12.
 | Orb | Glass that ripples with the voice | The same ball from soft gradients. It stretches with the voice |
 | Glow border | A light that swells and thins as it runs | Soft strokes in the same colors |
 | Foil | Splits light into its colors, the way real foil does | Color gradients, flakes and facets that shift with the light |
+| Liquid glass | Bends and blurs the picture behind it, with a hint of color at the edge | Blurs it too, and bends the edge in small rings, without the color |
 | Shockwave | Bends the content, pulls its colors apart and lights the edge | The content in thin rings, each a little larger, under a soft ring of light |
 | Disintegrate | Every grain flies on a path of its own | Dissolves along a soft edge, and larger grains in its colors leave from there |
 

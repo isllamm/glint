@@ -44,6 +44,7 @@ import dev.glint.compose.core.MotionPreference
 import dev.glint.compose.shader.LocalShaderSupport
 import dev.glint.compose.shader.ShaderSupport
 import dev.glint.demo.pages.BackgroundPages
+import dev.glint.demo.pages.GlassPage
 import dev.glint.demo.pages.InteractionPages
 import dev.glint.demo.pages.LoadingPages
 import dev.glint.demo.pages.ParticlePages
@@ -51,7 +52,7 @@ import dev.glint.demo.pages.SurfacePages
 import dev.glint.demo.pages.TextPages
 
 private val Pages: List<DemoPage> =
-    LoadingPages + SurfacePages + BackgroundPages + InteractionPages + TextPages + ParticlePages
+    LoadingPages + SurfacePages + GlassPage + BackgroundPages + InteractionPages + TextPages + ParticlePages
 
 /**
  * The demo app: every effect running, and a page for each with a control for every setting.

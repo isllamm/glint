@@ -94,6 +94,40 @@ left corner and `1, 1` the bottom right one:
 TradingCard(Modifier.foil(light = { Offset(pager.currentPageOffsetFraction * 2f, -0.4f) }))
 ```
 
+## Liquid glass
+
+![Liquid glass](../media/liquid-glass.gif)
+
+Glass that bends what is behind it. The edge is curved like the edge of a drop, so the picture is squeezed together
+there, and light catches on it.
+
+It takes two lines, because Compose does not let an element see what is behind it. One marks the picture, the other one
+is the glass:
+
+```kotlin
+val glass = rememberGlassState()
+
+Box {
+    PhotoFeed(Modifier.behindGlass(glass))
+    TabBar(Modifier.align(Alignment.BottomCenter).liquidGlass(glass, CircleShape))
+}
+```
+
+- Put the glass **next to** the marked element, not inside of it. Inside, it tells you so with an error.
+- Put `behindGlass` before `background`, so that the background is part of the picture.
+- One picture can have many panes in front of it. Without any, marking it costs nothing.
+- The glass follows whatever scrolls, plays or moves behind it. It asks for no frames itself.
+- It stays inside its shape. For a soft shadow, put `shadow` before it.
+
+`LiquidGlassDefaults` has `Spec` for buttons and bars over photos, `Frosted` and `Smoked` for a card with text on it, and
+`Lens` for a drop that enlarges what is under it. `LiquidGlassSpec` sets the blur, how wide the curved edge is, how far
+it bends, the color fringe, the zoom, the light on the edge and the tint.
+
+**Text on glass:** what is behind it can be any color, so check that your text can still be read. `Smoked` with white
+text is the safest. More `blur` and more `tint` help too.
+
+This is our own drawing of glass on both platforms. It is not Apple's Liquid Glass, and it does not use it on iOS.
+
 ## Disintegrate
 
 ![Disintegrate](../media/disintegrate.gif)

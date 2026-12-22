@@ -66,6 +66,16 @@ public final class dev/glint/compose/surface/FoilSpec {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/glint/compose/surface/GlassState {
+	public static final field $stable I
+	public fun <init> ()V
+}
+
+public final class dev/glint/compose/surface/GlassStateKt {
+	public static final fun behindGlass (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/GlassState;)Landroidx/compose/ui/Modifier;
+	public static final fun rememberGlassState (Landroidx/compose/runtime/Composer;I)Ldev/glint/compose/surface/GlassState;
+}
+
 public final class dev/glint/compose/surface/GlowBorderKt {
 	public static final fun glowBorder (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/GlowSpec;Z)Landroidx/compose/ui/Modifier;
 	public static synthetic fun glowBorder$default (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/GlowSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
@@ -97,6 +107,38 @@ public final class dev/glint/compose/surface/GlowSpec {
 
 public final class dev/glint/compose/surface/GlowSpec$Companion {
 	public final fun getDefaultColors ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/surface/LiquidGlassDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/surface/LiquidGlassDefaults;
+	public final fun getFrosted ()Ldev/glint/compose/surface/LiquidGlassSpec;
+	public final fun getLens ()Ldev/glint/compose/surface/LiquidGlassSpec;
+	public final fun getSmoked ()Ldev/glint/compose/surface/LiquidGlassSpec;
+	public final fun getSpec ()Ldev/glint/compose/surface/LiquidGlassSpec;
+}
+
+public final class dev/glint/compose/surface/LiquidGlassKt {
+	public static final fun liquidGlass (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/GlassState;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/LiquidGlassSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun liquidGlass$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/GlassState;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/LiquidGlassSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/surface/LiquidGlassSpec {
+	public static final field $stable I
+	public synthetic fun <init> (FFFFFFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFFFFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-zr9Wpuw (FFFFFFJ)Ldev/glint/compose/surface/LiquidGlassSpec;
+	public static synthetic fun copy-zr9Wpuw$default (Ldev/glint/compose/surface/LiquidGlassSpec;FFFFFFJILjava/lang/Object;)Ldev/glint/compose/surface/LiquidGlassSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBend-D9Ej5fM ()F
+	public final fun getBlur-D9Ej5fM ()F
+	public final fun getFringe ()F
+	public final fun getRim-D9Ej5fM ()F
+	public final fun getShine ()F
+	public final fun getTint-0d7_KjU ()J
+	public final fun getZoom ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class dev/glint/compose/surface/TiltDefaults {

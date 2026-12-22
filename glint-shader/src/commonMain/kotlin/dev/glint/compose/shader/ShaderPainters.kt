@@ -148,6 +148,14 @@ public class ContentShaderPainter(
         scope: ContentDrawScope,
         context: GraphicsContext,
         bleed: Float = 0f,
+    ): Unit = draw(scope, context, bleed) { scope.drawContent() }
+
+    /** The same for any [picture]. Its `0, 0` is the top left corner of the element. */
+    public fun draw(
+        scope: DrawScope,
+        context: GraphicsContext,
+        bleed: Float,
+        picture: DrawScope.() -> Unit,
     ) {
         val target =
             layer ?: context.createGraphicsLayer().also {
@@ -157,7 +165,7 @@ public class ContentShaderPainter(
         with(scope) {
             val layerSize = IntSize(ceil(size.width + 2f * bleed).toInt(), ceil(size.height + 2f * bleed).toInt())
             target.record(layerSize) {
-                translate(bleed, bleed) { this@with.drawContent() }
+                translate(bleed, bleed, picture)
             }
             target.renderEffect = program.contentEffect(ContentName)
             translate(-bleed, -bleed) {

@@ -16,6 +16,7 @@
 package dev.glint.previews
 
 import dev.glint.previews.scenes.BackgroundScenes
+import dev.glint.previews.scenes.GlassScenes
 import dev.glint.previews.scenes.HeroScenes
 import dev.glint.previews.scenes.InteractionScenes
 import dev.glint.previews.scenes.LoadingScenes
@@ -28,5 +29,5 @@ import dev.glint.previews.scenes.TextScenes
 
 /** Every picture in the README. Scenes whose name ends in `-old-android` are only for checking the fallback. */
 val Scenes: List<Scene> =
-    LoadingScenes + PressScenes + InteractionScenes + SurfaceScenes + BackgroundScenes + TextScenes +
+    LoadingScenes + PressScenes + InteractionScenes + SurfaceScenes + GlassScenes + BackgroundScenes + TextScenes +
         ParticleScenes + OldAndroidScenes + HeroScenes + ReelScenes

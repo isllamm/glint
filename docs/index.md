@@ -1,6 +1,6 @@
 # Getting started
 
-Glint is a set of ready-made effects for Compose on Android and iOS. Each one is a single line, and
+Glint is a set of ready-made effects for Compose on Android and iOS. Most take a single line, and
 each one looks finished with no settings at all.
 
 ## Install
@@ -71,7 +71,7 @@ kotlin {
 | Library | What is inside |
 |---|---|
 | `glint-loading` | AutoSkeleton, shimmer, skeleton, breathing, pulse, floating |
-| `glint-surface` | Glow border, tilt, foil, disintegrate |
+| `glint-surface` | Glow border, tilt, foil, liquid glass, disintegrate |
 | `glint-background` | Aurora, mesh gradient, orb |
 | `glint-text` | Shine, streaming text, typewriter, rolling number |
 | `glint-interaction` | Press scale, pop, shockwave, shake |

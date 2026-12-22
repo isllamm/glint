@@ -25,6 +25,13 @@ sealed interface dev.glint.compose.shader/ShaderSupport { // dev.glint.compose.s
     }
 }
 
+final class dev.glint.compose.shader/BlurredPicture { // dev.glint.compose.shader/BlurredPicture|null[0]
+    constructor <init>(kotlin/Boolean = ...) // dev.glint.compose.shader/BlurredPicture.<init>|<init>(kotlin.Boolean){}[0]
+
+    final fun record(androidx.compose.ui.graphics.drawscope/DrawScope, androidx.compose.ui.graphics/GraphicsContext, androidx.compose.ui.unit/IntSize, kotlin/Float, kotlin/Function1<androidx.compose.ui.graphics.drawscope/DrawScope, kotlin/Unit>): androidx.compose.ui.graphics.layer/GraphicsLayer // dev.glint.compose.shader/BlurredPicture.record|record(androidx.compose.ui.graphics.drawscope.DrawScope;androidx.compose.ui.graphics.GraphicsContext;androidx.compose.ui.unit.IntSize;kotlin.Float;kotlin.Function1<androidx.compose.ui.graphics.drawscope.DrawScope,kotlin.Unit>){}[0]
+    final fun release() // dev.glint.compose.shader/BlurredPicture.release|release(){}[0]
+}
+
 final class dev.glint.compose.shader/ContentShaderPainter { // dev.glint.compose.shader/ContentShaderPainter|null[0]
     constructor <init>(dev.glint.compose.shader/ShaderSource) // dev.glint.compose.shader/ContentShaderPainter.<init>|<init>(dev.glint.compose.shader.ShaderSource){}[0]
 
@@ -32,6 +39,7 @@ final class dev.glint.compose.shader/ContentShaderPainter { // dev.glint.compose
         final fun <get-uniforms>(): dev.glint.compose.shader/ShaderUniforms // dev.glint.compose.shader/ContentShaderPainter.uniforms.<get-uniforms>|<get-uniforms>(){}[0]
 
     final fun draw(androidx.compose.ui.graphics.drawscope/ContentDrawScope, androidx.compose.ui.graphics/GraphicsContext, kotlin/Float = ...) // dev.glint.compose.shader/ContentShaderPainter.draw|draw(androidx.compose.ui.graphics.drawscope.ContentDrawScope;androidx.compose.ui.graphics.GraphicsContext;kotlin.Float){}[0]
+    final fun draw(androidx.compose.ui.graphics.drawscope/DrawScope, androidx.compose.ui.graphics/GraphicsContext, kotlin/Float, kotlin/Function1<androidx.compose.ui.graphics.drawscope/DrawScope, kotlin/Unit>) // dev.glint.compose.shader/ContentShaderPainter.draw|draw(androidx.compose.ui.graphics.drawscope.DrawScope;androidx.compose.ui.graphics.GraphicsContext;kotlin.Float;kotlin.Function1<androidx.compose.ui.graphics.drawscope.DrawScope,kotlin.Unit>){}[0]
     final fun release() // dev.glint.compose.shader/ContentShaderPainter.release|release(){}[0]
 }
 
@@ -72,6 +80,7 @@ final class dev.glint.compose.shader/ShaderUniforms { // dev.glint.compose.shade
 
 final val dev.glint.compose.shader/LocalShaderSupport // dev.glint.compose.shader/LocalShaderSupport|{}LocalShaderSupport[0]
     final fun <get-LocalShaderSupport>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.glint.compose.shader/ShaderSupport> // dev.glint.compose.shader/LocalShaderSupport.<get-LocalShaderSupport>|<get-LocalShaderSupport>(){}[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_BlurredPicture$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_BlurredPicture$stableprop|#static{}dev_glint_compose_shader_BlurredPicture$stableprop[0]
 final val dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop|#static{}dev_glint_compose_shader_ContentShaderPainter$stableprop[0]
 final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop|#static{}dev_glint_compose_shader_ShaderPainter$stableprop[0]
 final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop|#static{}dev_glint_compose_shader_ShaderSource$stableprop[0]
@@ -81,6 +90,7 @@ final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderUniforms$stabl
 
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.shader/shaderBackground(dev.glint.compose.shader/ShaderSource, androidx.compose.ui.graphics/Brush, kotlin.time/Duration = ..., kotlin/Boolean = ..., kotlin/Function1<dev.glint.compose.shader/ShaderUniforms, kotlin/Unit> = ...): androidx.compose.ui/Modifier // dev.glint.compose.shader/shaderBackground|shaderBackground@androidx.compose.ui.Modifier(dev.glint.compose.shader.ShaderSource;androidx.compose.ui.graphics.Brush;kotlin.time.Duration;kotlin.Boolean;kotlin.Function1<dev.glint.compose.shader.ShaderUniforms,kotlin.Unit>){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.shader/shaderEffect(dev.glint.compose.shader/ShaderSource, androidx.compose.ui.unit/Dp = ..., kotlin.time/Duration = ..., kotlin/Boolean = ..., kotlin/Function1<dev.glint.compose.shader/ShaderUniforms, kotlin/Unit> = ...): androidx.compose.ui/Modifier // dev.glint.compose.shader/shaderEffect|shaderEffect@androidx.compose.ui.Modifier(dev.glint.compose.shader.ShaderSource;androidx.compose.ui.unit.Dp;kotlin.time.Duration;kotlin.Boolean;kotlin.Function1<dev.glint.compose.shader.ShaderUniforms,kotlin.Unit>){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_BlurredPicture$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_BlurredPicture$stableprop_getter|dev_glint_compose_shader_BlurredPicture$stableprop_getter(){}[0]
 final fun dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop_getter|dev_glint_compose_shader_ContentShaderPainter$stableprop_getter(){}[0]
 final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop_getter|dev_glint_compose_shader_ShaderPainter$stableprop_getter(){}[0]
 final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop_getter|dev_glint_compose_shader_ShaderSource$stableprop_getter(){}[0]
