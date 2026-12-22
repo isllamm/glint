@@ -15,6 +15,8 @@ plugins {
 // Non-published modules must never contribute to the public ABI dump.
 apiValidation {
     ignoredProjects.addAll(listOf("demo", "shared", "android", "glint"))
+    // These two are only there with -Pglint.golden, and naming a project that is not there stops the build.
+    if (providers.gradleProperty("glint.golden").isPresent) ignoredProjects.addAll(listOf("checks", "previews"))
     @OptIn(kotlinx.validation.ExperimentalBCVApi::class)
     klib { enabled = true }   // covers the iOS ABI, not just the JVM
 }

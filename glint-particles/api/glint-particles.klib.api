@@ -1,0 +1,83 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-particles>
+final enum class dev.glint.compose.particles/ConfettiShape : kotlin/Enum<dev.glint.compose.particles/ConfettiShape> { // dev.glint.compose.particles/ConfettiShape|null[0]
+    enum entry Circle // dev.glint.compose.particles/ConfettiShape.Circle|null[0]
+    enum entry Rectangle // dev.glint.compose.particles/ConfettiShape.Rectangle|null[0]
+    enum entry Ribbon // dev.glint.compose.particles/ConfettiShape.Ribbon|null[0]
+    enum entry Square // dev.glint.compose.particles/ConfettiShape.Square|null[0]
+    enum entry Star // dev.glint.compose.particles/ConfettiShape.Star|null[0]
+
+    final val entries // dev.glint.compose.particles/ConfettiShape.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.glint.compose.particles/ConfettiShape> // dev.glint.compose.particles/ConfettiShape.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.glint.compose.particles/ConfettiShape // dev.glint.compose.particles/ConfettiShape.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.glint.compose.particles/ConfettiShape> // dev.glint.compose.particles/ConfettiShape.values|values#static(){}[0]
+}
+
+final class dev.glint.compose.particles/ConfettiSpec { // dev.glint.compose.particles/ConfettiSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin.collections/List<dev.glint.compose.particles/ConfettiShape> = ..., kotlin/Int = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin/Float = ...) // dev.glint.compose.particles/ConfettiSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.collections.List<dev.glint.compose.particles.ConfettiShape>;kotlin.Int;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.Float;kotlin.time.Duration;kotlin.Float){}[0]
+
+    final val colors // dev.glint.compose.particles/ConfettiSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.particles/ConfettiSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val count // dev.glint.compose.particles/ConfettiSpec.count|{}count[0]
+        final fun <get-count>(): kotlin/Int // dev.glint.compose.particles/ConfettiSpec.count.<get-count>|<get-count>(){}[0]
+    final val gravity // dev.glint.compose.particles/ConfettiSpec.gravity|{}gravity[0]
+        final fun <get-gravity>(): kotlin/Float // dev.glint.compose.particles/ConfettiSpec.gravity.<get-gravity>|<get-gravity>(){}[0]
+    final val lifetime // dev.glint.compose.particles/ConfettiSpec.lifetime|{}lifetime[0]
+        final fun <get-lifetime>(): kotlin.time/Duration // dev.glint.compose.particles/ConfettiSpec.lifetime.<get-lifetime>|<get-lifetime>(){}[0]
+    final val power // dev.glint.compose.particles/ConfettiSpec.power|{}power[0]
+        final fun <get-power>(): kotlin/Float // dev.glint.compose.particles/ConfettiSpec.power.<get-power>|<get-power>(){}[0]
+    final val shapes // dev.glint.compose.particles/ConfettiSpec.shapes|{}shapes[0]
+        final fun <get-shapes>(): kotlin.collections/List<dev.glint.compose.particles/ConfettiShape> // dev.glint.compose.particles/ConfettiSpec.shapes.<get-shapes>|<get-shapes>(){}[0]
+    final val shine // dev.glint.compose.particles/ConfettiSpec.shine|{}shine[0]
+        final fun <get-shine>(): kotlin/Float // dev.glint.compose.particles/ConfettiSpec.shine.<get-shine>|<get-shine>(){}[0]
+    final val size // dev.glint.compose.particles/ConfettiSpec.size|{}size[0]
+        final fun <get-size>(): androidx.compose.ui.unit/Dp // dev.glint.compose.particles/ConfettiSpec.size.<get-size>|<get-size>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin.collections/List<dev.glint.compose.particles/ConfettiShape> = ..., kotlin/Int = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin/Float = ...): dev.glint.compose.particles/ConfettiSpec // dev.glint.compose.particles/ConfettiSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.collections.List<dev.glint.compose.particles.ConfettiShape>;kotlin.Int;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.Float;kotlin.time.Duration;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.particles/ConfettiSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.particles/ConfettiSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.particles/ConfettiSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.particles/ConfettiSpec.Companion|null[0]
+        final const val MaxCount // dev.glint.compose.particles/ConfettiSpec.Companion.MaxCount|{}MaxCount[0]
+            final fun <get-MaxCount>(): kotlin/Int // dev.glint.compose.particles/ConfettiSpec.Companion.MaxCount.<get-MaxCount>|<get-MaxCount>(){}[0]
+
+        final val DefaultColors // dev.glint.compose.particles/ConfettiSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.particles/ConfettiSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+        final val DefaultShapes // dev.glint.compose.particles/ConfettiSpec.Companion.DefaultShapes|{}DefaultShapes[0]
+            final fun <get-DefaultShapes>(): kotlin.collections/List<dev.glint.compose.particles/ConfettiShape> // dev.glint.compose.particles/ConfettiSpec.Companion.DefaultShapes.<get-DefaultShapes>|<get-DefaultShapes>(){}[0]
+    }
+}
+
+final class dev.glint.compose.particles/ConfettiState { // dev.glint.compose.particles/ConfettiState|null[0]
+    constructor <init>() // dev.glint.compose.particles/ConfettiState.<init>|<init>(){}[0]
+
+    final fun burst(androidx.compose.ui.geometry/Offset = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Int? = ..., kotlin/Float = ...) // dev.glint.compose.particles/ConfettiState.burst|burst(androidx.compose.ui.geometry.Offset;kotlin.Float;kotlin.Float;kotlin.Int?;kotlin.Float){}[0]
+    final fun celebrate(kotlin/Int? = ...) // dev.glint.compose.particles/ConfettiState.celebrate|celebrate(kotlin.Int?){}[0]
+}
+
+final object dev.glint.compose.particles/ConfettiDefaults { // dev.glint.compose.particles/ConfettiDefaults|null[0]
+    final val Gold // dev.glint.compose.particles/ConfettiDefaults.Gold|{}Gold[0]
+        final fun <get-Gold>(): dev.glint.compose.particles/ConfettiSpec // dev.glint.compose.particles/ConfettiDefaults.Gold.<get-Gold>|<get-Gold>(){}[0]
+    final val Pastel // dev.glint.compose.particles/ConfettiDefaults.Pastel|{}Pastel[0]
+        final fun <get-Pastel>(): dev.glint.compose.particles/ConfettiSpec // dev.glint.compose.particles/ConfettiDefaults.Pastel.<get-Pastel>|<get-Pastel>(){}[0]
+    final val Spec // dev.glint.compose.particles/ConfettiDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.particles/ConfettiSpec // dev.glint.compose.particles/ConfettiDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final val dev.glint.compose.particles/dev_glint_compose_particles_ConfettiDefaults$stableprop // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiDefaults$stableprop|#static{}dev_glint_compose_particles_ConfettiDefaults$stableprop[0]
+final val dev.glint.compose.particles/dev_glint_compose_particles_ConfettiSpec$stableprop // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiSpec$stableprop|#static{}dev_glint_compose_particles_ConfettiSpec$stableprop[0]
+final val dev.glint.compose.particles/dev_glint_compose_particles_ConfettiState$stableprop // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiState$stableprop|#static{}dev_glint_compose_particles_ConfettiState$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.particles/confetti(dev.glint.compose.particles/ConfettiState, dev.glint.compose.particles/ConfettiSpec = ...): androidx.compose.ui/Modifier // dev.glint.compose.particles/confetti|confetti@androidx.compose.ui.Modifier(dev.glint.compose.particles.ConfettiState;dev.glint.compose.particles.ConfettiSpec){}[0]
+final fun dev.glint.compose.particles/dev_glint_compose_particles_ConfettiDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiDefaults$stableprop_getter|dev_glint_compose_particles_ConfettiDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.particles/dev_glint_compose_particles_ConfettiSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiSpec$stableprop_getter|dev_glint_compose_particles_ConfettiSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.particles/dev_glint_compose_particles_ConfettiState$stableprop_getter(): kotlin/Int // dev.glint.compose.particles/dev_glint_compose_particles_ConfettiState$stableprop_getter|dev_glint_compose_particles_ConfettiState$stableprop_getter(){}[0]
+final fun dev.glint.compose.particles/rememberConfettiState(androidx.compose.runtime/Composer?, kotlin/Int): dev.glint.compose.particles/ConfettiState // dev.glint.compose.particles/rememberConfettiState|rememberConfettiState(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

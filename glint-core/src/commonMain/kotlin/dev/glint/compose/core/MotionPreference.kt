@@ -20,37 +20,47 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.currentValueOf
+import kotlinx.coroutines.CoroutineScope
 
 /**
- * Whether the user has asked the operating system to reduce motion.
+ * Whether effects should hold still.
  *
- * DESIGN §1.5 item 2 — a headline feature, not a nicety. Because Android and iOS
- * both expose a real API for this, Glint's implementation is complete and correct
- * on 100% of supported platforms.
+ * You rarely need this: every effect follows the phone's own setting by itself. Pass one to
+ * [GlintProvider] when your app has its own switch, or to freeze effects in screenshot tests.
  */
 @Immutable
-public class MotionPreference(
+public class MotionPreference private constructor(
     public val reduceMotion: Boolean,
+    // Two of these can allow motion, but only one of them still listens to the phone.
+    internal val followsPhone: Boolean,
 ) {
+    public constructor(reduceMotion: Boolean) : this(reduceMotion, followsPhone = false)
+
     /** Multiplier for animation durations. `0f` means "hold a static state". */
     public val scale: Float get() = if (reduceMotion) 0f else 1f
 
-    override fun equals(other: Any?): Boolean = other is MotionPreference && other.reduceMotion == reduceMotion
+    override fun equals(other: Any?): Boolean =
+        other is MotionPreference && other.reduceMotion == reduceMotion && other.followsPhone == followsPhone
 
-    override fun hashCode(): Int = reduceMotion.hashCode()
+    override fun hashCode(): Int = 31 * reduceMotion.hashCode() + followsPhone.hashCode()
 
-    override fun toString(): String = "MotionPreference(reduceMotion=$reduceMotion)"
+    override fun toString(): String =
+        if (followsPhone) "MotionPreference.Default" else "MotionPreference(reduceMotion=$reduceMotion)"
 
     public companion object {
-        /** Motion allowed. Used when no platform value has been resolved. */
-        public val Default: MotionPreference = MotionPreference(reduceMotion = false)
+        /** Nobody has decided. Effects then ask the phone. */
+        public val Default: MotionPreference = MotionPreference(reduceMotion = false, followsPhone = true)
     }
 }
 
 /**
- * The active motion preference. Defaults to [MotionPreference.Default] (motion
- * allowed); wrap content in [GlintProvider] to resolve and observe the real OS
- * setting.
+ * What the app decided about motion. [MotionPreference.Default] means that it did not, and effects
+ * ask the phone.
  *
  * Deliberately **not** `staticCompositionLocalOf`. Effect nodes observe this value
  * through `ObserverModifierNode.observeReads`, which needs a real snapshot read; a
@@ -68,23 +78,48 @@ public val LocalMotionPreference: ProvidableCompositionLocal<MotionPreference> =
 @Composable
 internal expect fun rememberPlatformMotionPreference(): MotionPreference
 
+/** The phone's own answer, for a platform where Compose hears about a change too late. */
+internal expect fun systemReducesMotion(): Boolean
+
 /**
- * Resolves the OS reduced-motion setting and provides it to every Glint effect
- * beneath it. Wrap your app content once:
+ * Whether this element should hold still. The nearest [GlintProvider] decides, and without one the
+ * phone's own setting does, so an effect obeys it even in an app that never heard of [GlintProvider].
+ *
+ * Read it inside `observeReads` to hear about changes.
+ */
+@InternalGlintApi
+public fun <T> T.prefersReducedMotion(): Boolean
+    where T : Modifier.Node, T : CompositionLocalConsumerModifierNode {
+    val preference = currentValueOf(LocalMotionPreference)
+    return if (preference.followsPhone) coroutineScope.phoneReducesMotion() else preference.reduceMotion
+}
+
+/** The same for a composable, which recomposes when the answer changes. */
+@InternalGlintApi
+@Composable
+public fun isMotionReduced(): Boolean {
+    val preference = LocalMotionPreference.current
+    val scope = rememberCoroutineScope()
+    return if (preference.followsPhone) scope.phoneReducesMotion() else preference.reduceMotion
+}
+
+// Compose runs animations at speed zero under "Remove animations" on Android and Reduce Motion on
+// iOS. On iOS it looks only when the app comes to the front, so ask the system as well.
+// Both are snapshot state.
+private fun CoroutineScope.phoneReducesMotion(): Boolean =
+    coroutineContext[MotionDurationScale]?.scaleFactor == 0f || systemReducesMotion()
+
+/**
+ * Decides about motion for every Glint effect inside it.
+ *
+ * Optional: without it, effects follow the phone's Reduce Motion or "Remove animations" setting by
+ * themselves. Use it when your app has a switch of its own:
  *
  * ```
- * GlintProvider {
+ * GlintProvider(MotionPreference(reduceMotion = settings.calm)) {
  *     App()
  * }
  * ```
- *
- * Effects work without this — they simply cannot know about the setting, so they
- * will animate. Pass [motionPreference] explicitly to override, for apps that
- * ship their own in-app motion toggle.
- *
- * TODO(v0.2): auto-initialise on Android via an androidx.startup Initializer so
- *   wrapping becomes optional. Deliberately explicit for now: no hidden manifest
- *   entries in a library this young.
  */
 @Composable
 public fun GlintProvider(

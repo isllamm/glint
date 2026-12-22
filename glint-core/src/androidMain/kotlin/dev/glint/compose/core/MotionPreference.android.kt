@@ -63,6 +63,9 @@ internal actual fun rememberPlatformMotionPreference(): MotionPreference {
     return preference
 }
 
+/** Nothing to add: on Android, Compose follows the setting all the time. */
+internal actual fun systemReducesMotion(): Boolean = false
+
 private fun readMotionPreference(context: Context): MotionPreference {
     // getFloat can throw on some OEM builds; a missing setting means "animate".
     val scale =

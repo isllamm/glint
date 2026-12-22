@@ -1,0 +1,146 @@
+public final class dev/glint/compose/surface/DisintegrateDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/surface/DisintegrateDefaults;
+	public final fun getAsh ()Ldev/glint/compose/surface/DisintegrateSpec;
+	public final fun getSpec ()Ldev/glint/compose/surface/DisintegrateSpec;
+	public final fun getTiming ()Landroidx/compose/animation/core/AnimationSpec;
+}
+
+public final class dev/glint/compose/surface/DisintegrateKt {
+	public static final fun disintegrate (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/DisintegrateSpec;Lkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun disintegrate$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/DisintegrateSpec;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/surface/DisintegrateSpec {
+	public static final field $stable I
+	public synthetic fun <init> (FFFIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-i1RSzL4 (FFFI)Ldev/glint/compose/surface/DisintegrateSpec;
+	public static synthetic fun copy-i1RSzL4$default (Ldev/glint/compose/surface/DisintegrateSpec;FFFIILjava/lang/Object;)Ldev/glint/compose/surface/DisintegrateSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getParticleSize-D9Ej5fM ()F
+	public final fun getSeed ()I
+	public final fun getSpread-D9Ej5fM ()F
+	public final fun getWindAngle ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/surface/FoilDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/surface/FoilDefaults;
+	public final fun getGlitter ()Ldev/glint/compose/surface/FoilSpec;
+	public final fun getPrism ()Ldev/glint/compose/surface/FoilSpec;
+	public final fun getSpec ()Ldev/glint/compose/surface/FoilSpec;
+}
+
+public final class dev/glint/compose/surface/FoilKt {
+	public static final fun foil (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/surface/FoilSpec;Z)Landroidx/compose/ui/Modifier;
+	public static final fun foil (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/glint/compose/surface/FoilSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun foil$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/surface/FoilSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun foil$default (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/glint/compose/surface/FoilSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/surface/FoilPattern : java/lang/Enum {
+	public static final field Glitter Ldev/glint/compose/surface/FoilPattern;
+	public static final field Prism Ldev/glint/compose/surface/FoilPattern;
+	public static final field Rainbow Ldev/glint/compose/surface/FoilPattern;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/glint/compose/surface/FoilPattern;
+	public static fun values ()[Ldev/glint/compose/surface/FoilPattern;
+}
+
+public final class dev/glint/compose/surface/FoilSpec {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ldev/glint/compose/surface/FoilPattern;FFF)V
+	public synthetic fun <init> (Ldev/glint/compose/surface/FoilPattern;FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Ldev/glint/compose/surface/FoilPattern;FFF)Ldev/glint/compose/surface/FoilSpec;
+	public static synthetic fun copy$default (Ldev/glint/compose/surface/FoilSpec;Ldev/glint/compose/surface/FoilPattern;FFFILjava/lang/Object;)Ldev/glint/compose/surface/FoilSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGlare ()F
+	public final fun getIntensity ()F
+	public final fun getPattern ()Ldev/glint/compose/surface/FoilPattern;
+	public final fun getScale ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/surface/GlowBorderKt {
+	public static final fun glowBorder (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/GlowSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun glowBorder$default (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Ldev/glint/compose/surface/GlowSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/surface/GlowDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/surface/GlowDefaults;
+	public final fun getSpec ()Ldev/glint/compose/surface/GlowSpec;
+}
+
+public final class dev/glint/compose/surface/GlowSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/surface/GlowSpec$Companion;
+	public static final field MaxColors I
+	public synthetic fun <init> (Ljava/util/List;FFFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;FFFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-bPJrZoY (Ljava/util/List;FFFJ)Ldev/glint/compose/surface/GlowSpec;
+	public static synthetic fun copy-bPJrZoY$default (Ldev/glint/compose/surface/GlowSpec;Ljava/util/List;FFFJILjava/lang/Object;)Ldev/glint/compose/surface/GlowSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getIntensity ()F
+	public final fun getPeriod-UwyO8pc ()J
+	public final fun getRadius-D9Ej5fM ()F
+	public final fun getStrokeWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/surface/GlowSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/surface/TiltDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/surface/TiltDefaults;
+	public final fun getPlayful ()Ldev/glint/compose/surface/TiltSpec;
+	public final fun getSpec ()Ldev/glint/compose/surface/TiltSpec;
+	public final fun getSubtle ()Ldev/glint/compose/surface/TiltSpec;
+}
+
+public final class dev/glint/compose/surface/TiltKt {
+	public static final fun tilt (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/surface/TiltSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun tilt$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/surface/TiltSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/surface/TiltSpec {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (FFF)V
+	public synthetic fun <init> (FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (FFF)Ldev/glint/compose/surface/TiltSpec;
+	public static synthetic fun copy$default (Ldev/glint/compose/surface/TiltSpec;FFFILjava/lang/Object;)Ldev/glint/compose/surface/TiltSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLiftedScale ()F
+	public final fun getMaxAngle ()F
+	public final fun getPerspective ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/surface/TiltState {
+	public static final field $stable I
+	public static final field FirstStepNanos J
+	public static final field NanosPerMilli J
+	public static final field NotStarted J
+	public final fun getLift ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun release ()V
+	public final fun restAt (FF)V
+	public final fun tiltTo (FF)V
+}
+
+public final class dev/glint/compose/surface/TiltStateKt {
+	public static final fun rememberTiltState (Landroidx/compose/runtime/Composer;I)Ldev/glint/compose/surface/TiltState;
+}
+

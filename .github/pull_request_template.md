@@ -10,8 +10,9 @@
 - [ ] Capability + Android API-level floor declared
 - [ ] Android fallback designed, and it looks intentional
 - [ ] Spec-equality test case added
-- [ ] Recomposition-count test (if the effect animates)
-- [ ] Docs page + demo page with live sliders
+- [ ] `checkLoopingEffect` or `checkOneShotEffect` passes
+- [ ] Docs entry, a line in `llms.txt`, and a demo page with live sliders
+- [ ] A scene in `tools/previews`, and its GIF in the README
 - [ ] RTL verified
 - [ ] Reduced motion verified on a real device
 

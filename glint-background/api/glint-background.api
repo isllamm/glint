@@ -1,0 +1,106 @@
+public final class dev/glint/compose/background/AuroraDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/background/AuroraDefaults;
+	public final fun getArctic ()Ldev/glint/compose/background/AuroraSpec;
+	public final fun getDaylight ()Ldev/glint/compose/background/AuroraSpec;
+	public final fun getSpec ()Ldev/glint/compose/background/AuroraSpec;
+	public final fun getSunset ()Ldev/glint/compose/background/AuroraSpec;
+}
+
+public final class dev/glint/compose/background/AuroraKt {
+	public static final fun aurora (Landroidx/compose/ui/Modifier;Ldev/glint/compose/background/AuroraSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun aurora$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/background/AuroraSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/background/AuroraSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/background/AuroraSpec$Companion;
+	public static final field MaxColors I
+	public synthetic fun <init> (Ljava/util/List;JFFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;JFFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-ycviW7Q (Ljava/util/List;JFFJ)Ldev/glint/compose/background/AuroraSpec;
+	public static synthetic fun copy-ycviW7Q$default (Ldev/glint/compose/background/AuroraSpec;Ljava/util/List;JFFJILjava/lang/Object;)Ldev/glint/compose/background/AuroraSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getColors ()Ljava/util/List;
+	public final fun getIntensity ()F
+	public final fun getPeriod-UwyO8pc ()J
+	public final fun getSoftness ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/background/AuroraSpec$Companion {
+	public final fun getDefaultBackground-0d7_KjU ()J
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/background/MeshGradientDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/background/MeshGradientDefaults;
+	public final fun getOcean ()Ldev/glint/compose/background/MeshGradientSpec;
+	public final fun getPeach ()Ldev/glint/compose/background/MeshGradientSpec;
+	public final fun getPearl ()Ldev/glint/compose/background/MeshGradientSpec;
+	public final fun getSpec ()Ldev/glint/compose/background/MeshGradientSpec;
+}
+
+public final class dev/glint/compose/background/MeshGradientKt {
+	public static final fun meshGradient (Landroidx/compose/ui/Modifier;Ldev/glint/compose/background/MeshGradientSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun meshGradient$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/background/MeshGradientSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/background/MeshGradientSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/background/MeshGradientSpec$Companion;
+	public static final field MaxColors I
+	public synthetic fun <init> (Ljava/util/List;FFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;FFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-Wn2Vu4Y (Ljava/util/List;FFJ)Ldev/glint/compose/background/MeshGradientSpec;
+	public static synthetic fun copy-Wn2Vu4Y$default (Ldev/glint/compose/background/MeshGradientSpec;Ljava/util/List;FFJILjava/lang/Object;)Ldev/glint/compose/background/MeshGradientSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getGrain ()F
+	public final fun getPeriod-UwyO8pc ()J
+	public final fun getWarp ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/background/MeshGradientSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/background/OrbDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/background/OrbDefaults;
+	public final fun getEmber ()Ldev/glint/compose/background/OrbSpec;
+	public final fun getMint ()Ldev/glint/compose/background/OrbSpec;
+	public final fun getSilver ()Ldev/glint/compose/background/OrbSpec;
+	public final fun getSpec ()Ldev/glint/compose/background/OrbSpec;
+}
+
+public final class dev/glint/compose/background/OrbKt {
+	public static final fun orb (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/glint/compose/background/OrbSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun orb$default (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ldev/glint/compose/background/OrbSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/background/OrbSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/background/OrbSpec$Companion;
+	public static final field MaxColors I
+	public synthetic fun <init> (Ljava/util/List;FJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;FJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-SxA4cEA (Ljava/util/List;FJ)Ldev/glint/compose/background/OrbSpec;
+	public static synthetic fun copy-SxA4cEA$default (Ldev/glint/compose/background/OrbSpec;Ljava/util/List;FJILjava/lang/Object;)Ldev/glint/compose/background/OrbSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getGlow ()F
+	public final fun getPeriod-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/background/OrbSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+

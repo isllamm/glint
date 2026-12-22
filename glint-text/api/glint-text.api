@@ -1,0 +1,106 @@
+public final class dev/glint/compose/text/RollingNumberDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/text/RollingNumberDefaults;
+	public final fun getQuick ()Ldev/glint/compose/text/RollingNumberSpec;
+	public final fun getSpec ()Ldev/glint/compose/text/RollingNumberSpec;
+}
+
+public final class dev/glint/compose/text/RollingNumberKt {
+	public static final fun RollingNumber (DLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Ldev/glint/compose/text/RollingNumberSpec;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RollingNumber (ILandroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Lkotlin/jvm/functions/Function1;Ldev/glint/compose/text/RollingNumberSpec;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RollingNumber (JLandroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Lkotlin/jvm/functions/Function1;Ldev/glint/compose/text/RollingNumberSpec;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/glint/compose/text/RollingNumberSpec {
+	public static final field $stable I
+	public synthetic fun <init> (JJFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-NqJ4yvY (JJF)Ldev/glint/compose/text/RollingNumberSpec;
+	public static synthetic fun copy-NqJ4yvY$default (Ldev/glint/compose/text/RollingNumberSpec;JJFILjava/lang/Object;)Ldev/glint/compose/text/RollingNumberSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getEdgeFade ()F
+	public final fun getStagger-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/text/StreamingTextDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/text/StreamingTextDefaults;
+	public final fun getSpec ()Ldev/glint/compose/text/StreamingTextSpec;
+}
+
+public final class dev/glint/compose/text/StreamingTextKt {
+	public static final fun StreamingText-BpD7jsM (Landroidx/compose/ui/text/AnnotatedString;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Ldev/glint/compose/text/StreamingTextSpec;IILkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun StreamingText-BpD7jsM (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Ldev/glint/compose/text/StreamingTextSpec;IILkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/glint/compose/text/StreamingTextSpec {
+	public static final field $stable I
+	public synthetic fun <init> (JJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-QTBD994 (JJ)Ldev/glint/compose/text/StreamingTextSpec;
+	public static synthetic fun copy-QTBD994$default (Ldev/glint/compose/text/StreamingTextSpec;JJILjava/lang/Object;)Ldev/glint/compose/text/StreamingTextSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFade-UwyO8pc ()J
+	public final fun getStagger-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/text/TextShineDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/text/TextShineDefaults;
+	public final fun getGold ()Ldev/glint/compose/text/TextShineSpec;
+	public final fun getSpec ()Ldev/glint/compose/text/TextShineSpec;
+}
+
+public final class dev/glint/compose/text/TextShineKt {
+	public static final fun textShine (Landroidx/compose/ui/Modifier;Ldev/glint/compose/text/TextShineSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun textShine$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/text/TextShineSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/text/TextShineSpec {
+	public static final field $stable I
+	public synthetic fun <init> (JFFJJFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JFFJJFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-qHG2GJs (JFFJJF)Ldev/glint/compose/text/TextShineSpec;
+	public static synthetic fun copy-qHG2GJs$default (Ldev/glint/compose/text/TextShineSpec;JFFJJFILjava/lang/Object;)Ldev/glint/compose/text/TextShineSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAngle ()F
+	public final fun getColor-0d7_KjU ()J
+	public final fun getPause-UwyO8pc ()J
+	public final fun getPeriod-UwyO8pc ()J
+	public final fun getRestingAlpha ()F
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/text/TypewriterDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/text/TypewriterDefaults;
+	public final fun getSpec ()Ldev/glint/compose/text/TypewriterSpec;
+	public final fun getWithoutCursor ()Ldev/glint/compose/text/TypewriterSpec;
+}
+
+public final class dev/glint/compose/text/TypewriterSpec {
+	public static final field $stable I
+	public synthetic fun <init> (JZJZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JZJZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-xXZs5_A (JZJZ)Ldev/glint/compose/text/TypewriterSpec;
+	public static synthetic fun copy-xXZs5_A$default (Ldev/glint/compose/text/TypewriterSpec;JZJZILjava/lang/Object;)Ldev/glint/compose/text/TypewriterSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCursor ()Z
+	public final fun getCursorColor-0d7_KjU ()J
+	public final fun getKeepCursor ()Z
+	public final fun getPerCharacter-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/text/TypewriterTextKt {
+	public static final fun TypewriterText (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Ldev/glint/compose/text/TypewriterSpec;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+

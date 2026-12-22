@@ -26,12 +26,12 @@ import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
-import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Constraints
 import dev.glint.compose.core.ExperimentalGlintApi
-import dev.glint.compose.core.LocalMotionPreference
+import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.core.MotionDefaults
+import dev.glint.compose.core.prefersReducedMotion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -166,8 +166,9 @@ private class PressScaleNode(
      * Read per interaction rather than cached, so a mid-session toggle is picked up on
      * the very next press without any node bookkeeping.
      */
+    @OptIn(InternalGlintApi::class)
     private suspend fun animateOrSnapTo(target: Float) {
-        if (currentValueOf(LocalMotionPreference).reduceMotion) {
+        if (prefersReducedMotion()) {
             scale.snapTo(target)
         } else {
             scale.animateTo(target, animationSpec)

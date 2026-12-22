@@ -55,6 +55,8 @@ kotlin {
 
         all {
             languageSettings.optIn("kotlin.RequiresOptIn")
+            // The warning is for apps. Inside Glint it would only hide the warnings that matter.
+            languageSettings.optIn("dev.glint.compose.core.ExperimentalGlintApi")
         }
     }
 }
@@ -76,4 +78,13 @@ tasks.matching { it.name.startsWith("publish") }.configureEach {
             "Refusing to publish with -Pglint.golden enabled (unpublished test target)."
         }
     }
+}
+
+// `runComposeUiTest` needs a UI host. The iOS simulator and the golden JVM target have one;
+// the Android *unit-test* variant does not, so those classes crash there instead of skipping.
+// Found by reading the sources, so nobody has to remember to add a new test to a list.
+tasks.withType<Test>().matching { it.name.endsWith("UnitTest") }.configureEach {
+    fileTree("src/commonTest/kotlin").matching { include("**/*.kt") }
+        .filter { "runComposeUiTest" in it.readText() }
+        .forEach { exclude("**/${it.nameWithoutExtension}*") }
 }

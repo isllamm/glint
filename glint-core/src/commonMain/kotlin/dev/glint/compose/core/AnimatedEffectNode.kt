@@ -16,13 +16,13 @@
 package dev.glint.compose.core
 
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
 import androidx.compose.ui.node.ObserverModifierNode
-import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.observeReads
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
@@ -52,6 +52,7 @@ import kotlinx.coroutines.launch
  * ProMotion hardware, so [onFrame] has ~8.3 ms, not 16.7 ms. Never assume 60 Hz.
  * (DESIGN §5.7)
  */
+@OptIn(InternalGlintApi::class)
 @ExperimentalGlintApi
 public abstract class AnimatedEffectNode :
     Modifier.Node(),
@@ -70,6 +71,9 @@ public abstract class AnimatedEffectNode :
     protected open val respectMotionPreference: Boolean get() = true
 
     protected open val pauseWhenOffscreen: Boolean get() = true
+
+    /** Compose tests skip animations that never end. False means this one does end. */
+    internal open val endless: Boolean get() = true
 
     /**
      * An external clock to follow instead of driving one, so a group of effects
@@ -95,19 +99,23 @@ public abstract class AnimatedEffectNode :
     protected fun restart() {
         stop()
 
-        // Read inside observeReads so a later change to LocalMotionPreference calls
+        // Read inside observeReads so a later change to the motion setting calls
         // onObservedReadsChanged() rather than being silently missed. Sampling the
         // value directly is the bug this replaces: modifier `equals` returns true when
         // only the preference changed, so `update()` never fires and a running effect
         // would ignore the OS setting for the rest of the session.
+        //
+        // `effectEnabled` is read in here too, so an effect may depend on state or on a
+        // composition local and still start or stop by itself when that changes.
         var reduced = false
+        var enabled = false
         observeReads {
-            reduced = respectMotionPreference &&
-                currentValueOf(LocalMotionPreference).reduceMotion
+            enabled = effectEnabled
+            reduced = respectMotionPreference && prefersReducedMotion()
         }
 
         val suspendedOffscreen = pauseWhenOffscreen && !onScreen
-        if (!effectEnabled || reduced || suspendedOffscreen) {
+        if (!enabled || reduced || suspendedOffscreen) {
             onStaticState()
             return
         }
@@ -124,7 +132,11 @@ public abstract class AnimatedEffectNode :
         job =
             coroutineScope.launch {
                 while (isActive) {
-                    withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+                    if (endless) {
+                        withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+                    } else {
+                        withFrameNanos { nanos -> onFrame(nanos) }
+                    }
                 }
             }
     }

@@ -18,7 +18,9 @@ package dev.glint.compose.loading
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.core.MotionDefaults
+import dev.glint.compose.core.requireValidPeriod
 import kotlin.time.Duration
 
 /** Which way the highlight travels, before RTL mirroring. */
@@ -57,6 +59,7 @@ public class ShimmerSpec(
     public val blendMode: BlendMode = BlendMode.SrcAtop,
 ) {
     init {
+        @OptIn(InternalGlintApi::class)
         requireValidPeriod(period)
         require(angle.isFinite()) { "angle must be a finite number of degrees, was $angle" }
         require(colors.size >= 2) { "colors needs at least 2 entries to form a gradient, had ${colors.size}" }

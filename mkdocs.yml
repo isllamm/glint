@@ -1,0 +1,31 @@
+site_name: Glint
+site_description: Beautiful effects for Compose on Android and iOS. One line each.
+repo_url: https://github.com/isllamm/glint
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+  features: [content.code.copy, navigation.sections]
+
+markdown_extensions:
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Getting started: index.md
+  - Effects:
+      - Loading: effects/loading.md
+      - Surfaces: effects/surface.md
+      - Backgrounds: effects/background.md
+      - Text: effects/text.md
+      - Touch and moments: effects/moments.md
+  - Guides:
+      - Performance: guides/performance.md
+      - Accessibility and Reduce Motion: guides/accessibility.md
+      - Older Android phones: guides/old-android.md
+      - Right-to-left and Arabic: guides/rtl.md
+      - Testing: guides/testing.md
+      - Your own shader: guides/custom-shaders.md

@@ -50,6 +50,8 @@ public object SkeletonDefaults {
      * PascalCase to match [ShimmerDefaults.Spec] and the androidx `*Defaults`
      * convention. Named `PlaceholderColor` rather than `Color` to avoid shadowing the
      * `Color` type at call sites.
+     *
+     * Mid grey and see-through, so it darkens a light page and lightens a dark one.
      */
-    public val PlaceholderColor: Color = Color(0x1F000000)
+    public val PlaceholderColor: Color = Color(0x38808591)
 }

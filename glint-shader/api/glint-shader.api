@@ -1,0 +1,74 @@
+public final class dev/glint/compose/shader/ContentShaderPainter {
+	public static final field $stable I
+	public static final field ContentName Ljava/lang/String;
+	public fun <init> (Ldev/glint/compose/shader/ShaderSource;)V
+	public final fun draw (Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;Landroidx/compose/ui/graphics/GraphicsContext;F)V
+	public static synthetic fun draw$default (Ldev/glint/compose/shader/ContentShaderPainter;Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;Landroidx/compose/ui/graphics/GraphicsContext;FILjava/lang/Object;)V
+	public final fun getUniforms ()Ldev/glint/compose/shader/ShaderUniforms;
+	public final fun release ()V
+}
+
+public final class dev/glint/compose/shader/ShaderModifiersKt {
+	public static final fun shaderBackground-gwCluXo (Landroidx/compose/ui/Modifier;Ldev/glint/compose/shader/ShaderSource;Landroidx/compose/ui/graphics/Brush;JZLkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shaderBackground-gwCluXo$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/shader/ShaderSource;Landroidx/compose/ui/graphics/Brush;JZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun shaderEffect-PVMFmU4 (Landroidx/compose/ui/Modifier;Ldev/glint/compose/shader/ShaderSource;FJZLkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shaderEffect-PVMFmU4$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/shader/ShaderSource;FJZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/shader/ShaderPainter {
+	public static final field $stable I
+	public fun <init> (Ldev/glint/compose/shader/ShaderSource;)V
+	public final fun draw-5GE6KzY (Landroidx/compose/ui/graphics/drawscope/DrawScope;FFI)V
+	public static synthetic fun draw-5GE6KzY$default (Ldev/glint/compose/shader/ShaderPainter;Landroidx/compose/ui/graphics/drawscope/DrawScope;FFIILjava/lang/Object;)V
+	public final fun drawSoft (Landroidx/compose/ui/graphics/drawscope/DrawScope;Landroidx/compose/ui/graphics/GraphicsContext;)V
+	public final fun getUniforms ()Ldev/glint/compose/shader/ShaderUniforms;
+	public final fun release ()V
+}
+
+public final class dev/glint/compose/shader/ShaderSource {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAgsl ()Ljava/lang/String;
+	public final fun getSksl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/glint/compose/shader/ShaderSupport {
+}
+
+public final class dev/glint/compose/shader/ShaderSupport$Full : dev/glint/compose/shader/ShaderSupport {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/shader/ShaderSupport$Full;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/shader/ShaderSupport$Unsupported : dev/glint/compose/shader/ShaderSupport {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/shader/ShaderSupportKt {
+	public static final fun getLocalShaderSupport ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/glint/compose/shader/ShaderUniforms {
+	public static final field $stable I
+	public final fun set (Ljava/lang/String;F)V
+	public final fun set (Ljava/lang/String;FF)V
+	public final fun set (Ljava/lang/String;FFF)V
+	public final fun set (Ljava/lang/String;FFFF)V
+	public final fun set (Ljava/lang/String;[F)V
+	public final fun set-4WTKRHQ (Ljava/lang/String;J)V
+	public final fun set-Uv8p0NA (Ljava/lang/String;J)V
+	public final fun set-d16Qtg0 (Ljava/lang/String;J)V
+}
+

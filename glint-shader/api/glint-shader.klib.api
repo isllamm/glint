@@ -1,0 +1,89 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-shader>
+sealed interface dev.glint.compose.shader/ShaderSupport { // dev.glint.compose.shader/ShaderSupport|null[0]
+    final class Unsupported : dev.glint.compose.shader/ShaderSupport { // dev.glint.compose.shader/ShaderSupport.Unsupported|null[0]
+        constructor <init>(kotlin/String) // dev.glint.compose.shader/ShaderSupport.Unsupported.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // dev.glint.compose.shader/ShaderSupport.Unsupported.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // dev.glint.compose.shader/ShaderSupport.Unsupported.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.shader/ShaderSupport.Unsupported.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.glint.compose.shader/ShaderSupport.Unsupported.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.glint.compose.shader/ShaderSupport.Unsupported.toString|toString(){}[0]
+    }
+
+    final object Full : dev.glint.compose.shader/ShaderSupport { // dev.glint.compose.shader/ShaderSupport.Full|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.shader/ShaderSupport.Full.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.glint.compose.shader/ShaderSupport.Full.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.glint.compose.shader/ShaderSupport.Full.toString|toString(){}[0]
+    }
+}
+
+final class dev.glint.compose.shader/ContentShaderPainter { // dev.glint.compose.shader/ContentShaderPainter|null[0]
+    constructor <init>(dev.glint.compose.shader/ShaderSource) // dev.glint.compose.shader/ContentShaderPainter.<init>|<init>(dev.glint.compose.shader.ShaderSource){}[0]
+
+    final val uniforms // dev.glint.compose.shader/ContentShaderPainter.uniforms|{}uniforms[0]
+        final fun <get-uniforms>(): dev.glint.compose.shader/ShaderUniforms // dev.glint.compose.shader/ContentShaderPainter.uniforms.<get-uniforms>|<get-uniforms>(){}[0]
+
+    final fun draw(androidx.compose.ui.graphics.drawscope/ContentDrawScope, androidx.compose.ui.graphics/GraphicsContext, kotlin/Float = ...) // dev.glint.compose.shader/ContentShaderPainter.draw|draw(androidx.compose.ui.graphics.drawscope.ContentDrawScope;androidx.compose.ui.graphics.GraphicsContext;kotlin.Float){}[0]
+    final fun release() // dev.glint.compose.shader/ContentShaderPainter.release|release(){}[0]
+}
+
+final class dev.glint.compose.shader/ShaderPainter { // dev.glint.compose.shader/ShaderPainter|null[0]
+    constructor <init>(dev.glint.compose.shader/ShaderSource) // dev.glint.compose.shader/ShaderPainter.<init>|<init>(dev.glint.compose.shader.ShaderSource){}[0]
+
+    final val uniforms // dev.glint.compose.shader/ShaderPainter.uniforms|{}uniforms[0]
+        final fun <get-uniforms>(): dev.glint.compose.shader/ShaderUniforms // dev.glint.compose.shader/ShaderPainter.uniforms.<get-uniforms>|<get-uniforms>(){}[0]
+
+    final fun draw(androidx.compose.ui.graphics.drawscope/DrawScope, kotlin/Float = ..., kotlin/Float = ..., androidx.compose.ui.graphics/BlendMode = ...) // dev.glint.compose.shader/ShaderPainter.draw|draw(androidx.compose.ui.graphics.drawscope.DrawScope;kotlin.Float;kotlin.Float;androidx.compose.ui.graphics.BlendMode){}[0]
+    final fun drawSoft(androidx.compose.ui.graphics.drawscope/DrawScope, androidx.compose.ui.graphics/GraphicsContext) // dev.glint.compose.shader/ShaderPainter.drawSoft|drawSoft(androidx.compose.ui.graphics.drawscope.DrawScope;androidx.compose.ui.graphics.GraphicsContext){}[0]
+    final fun release() // dev.glint.compose.shader/ShaderPainter.release|release(){}[0]
+}
+
+final class dev.glint.compose.shader/ShaderSource { // dev.glint.compose.shader/ShaderSource|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ...) // dev.glint.compose.shader/ShaderSource.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val agsl // dev.glint.compose.shader/ShaderSource.agsl|{}agsl[0]
+        final fun <get-agsl>(): kotlin/String // dev.glint.compose.shader/ShaderSource.agsl.<get-agsl>|<get-agsl>(){}[0]
+    final val sksl // dev.glint.compose.shader/ShaderSource.sksl|{}sksl[0]
+        final fun <get-sksl>(): kotlin/String // dev.glint.compose.shader/ShaderSource.sksl.<get-sksl>|<get-sksl>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.shader/ShaderSource.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.shader/ShaderSource.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.shader/ShaderSource.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.shader/ShaderUniforms { // dev.glint.compose.shader/ShaderUniforms|null[0]
+    final fun set(kotlin/String, androidx.compose.ui.geometry/Offset) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;androidx.compose.ui.geometry.Offset){}[0]
+    final fun set(kotlin/String, androidx.compose.ui.geometry/Size) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;androidx.compose.ui.geometry.Size){}[0]
+    final fun set(kotlin/String, androidx.compose.ui.graphics/Color) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;androidx.compose.ui.graphics.Color){}[0]
+    final fun set(kotlin/String, kotlin/Float) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;kotlin.Float){}[0]
+    final fun set(kotlin/String, kotlin/Float, kotlin/Float) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;kotlin.Float;kotlin.Float){}[0]
+    final fun set(kotlin/String, kotlin/Float, kotlin/Float, kotlin/Float) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun set(kotlin/String, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun set(kotlin/String, kotlin/FloatArray) // dev.glint.compose.shader/ShaderUniforms.set|set(kotlin.String;kotlin.FloatArray){}[0]
+}
+
+final val dev.glint.compose.shader/LocalShaderSupport // dev.glint.compose.shader/LocalShaderSupport|{}LocalShaderSupport[0]
+    final fun <get-LocalShaderSupport>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.glint.compose.shader/ShaderSupport> // dev.glint.compose.shader/LocalShaderSupport.<get-LocalShaderSupport>|<get-LocalShaderSupport>(){}[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop|#static{}dev_glint_compose_shader_ContentShaderPainter$stableprop[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop|#static{}dev_glint_compose_shader_ShaderPainter$stableprop[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop|#static{}dev_glint_compose_shader_ShaderSource$stableprop[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Full$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Full$stableprop|#static{}dev_glint_compose_shader_ShaderSupport_Full$stableprop[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop|#static{}dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop[0]
+final val dev.glint.compose.shader/dev_glint_compose_shader_ShaderUniforms$stableprop // dev.glint.compose.shader/dev_glint_compose_shader_ShaderUniforms$stableprop|#static{}dev_glint_compose_shader_ShaderUniforms$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.shader/shaderBackground(dev.glint.compose.shader/ShaderSource, androidx.compose.ui.graphics/Brush, kotlin.time/Duration = ..., kotlin/Boolean = ..., kotlin/Function1<dev.glint.compose.shader/ShaderUniforms, kotlin/Unit> = ...): androidx.compose.ui/Modifier // dev.glint.compose.shader/shaderBackground|shaderBackground@androidx.compose.ui.Modifier(dev.glint.compose.shader.ShaderSource;androidx.compose.ui.graphics.Brush;kotlin.time.Duration;kotlin.Boolean;kotlin.Function1<dev.glint.compose.shader.ShaderUniforms,kotlin.Unit>){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.shader/shaderEffect(dev.glint.compose.shader/ShaderSource, androidx.compose.ui.unit/Dp = ..., kotlin.time/Duration = ..., kotlin/Boolean = ..., kotlin/Function1<dev.glint.compose.shader/ShaderUniforms, kotlin/Unit> = ...): androidx.compose.ui/Modifier // dev.glint.compose.shader/shaderEffect|shaderEffect@androidx.compose.ui.Modifier(dev.glint.compose.shader.ShaderSource;androidx.compose.ui.unit.Dp;kotlin.time.Duration;kotlin.Boolean;kotlin.Function1<dev.glint.compose.shader.ShaderUniforms,kotlin.Unit>){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ContentShaderPainter$stableprop_getter|dev_glint_compose_shader_ContentShaderPainter$stableprop_getter(){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderPainter$stableprop_getter|dev_glint_compose_shader_ShaderPainter$stableprop_getter(){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSource$stableprop_getter|dev_glint_compose_shader_ShaderSource$stableprop_getter(){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Full$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Full$stableprop_getter|dev_glint_compose_shader_ShaderSupport_Full$stableprop_getter(){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop_getter|dev_glint_compose_shader_ShaderSupport_Unsupported$stableprop_getter(){}[0]
+final fun dev.glint.compose.shader/dev_glint_compose_shader_ShaderUniforms$stableprop_getter(): kotlin/Int // dev.glint.compose.shader/dev_glint_compose_shader_ShaderUniforms$stableprop_getter|dev_glint_compose_shader_ShaderUniforms$stableprop_getter(){}[0]

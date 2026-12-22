@@ -6,4 +6,120 @@
 // - Show declarations: true
 
 // Library unique name: <glint-root:glint-interaction>
+final class dev.glint.compose.interaction/PopSpec { // dev.glint.compose.interaction/PopSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Int = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.interaction/PopSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.unit.Dp;kotlin.Int;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val bounce // dev.glint.compose.interaction/PopSpec.bounce|{}bounce[0]
+        final fun <get-bounce>(): kotlin/Float // dev.glint.compose.interaction/PopSpec.bounce.<get-bounce>|<get-bounce>(){}[0]
+    final val colors // dev.glint.compose.interaction/PopSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.interaction/PopSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val count // dev.glint.compose.interaction/PopSpec.count|{}count[0]
+        final fun <get-count>(): kotlin/Int // dev.glint.compose.interaction/PopSpec.count.<get-count>|<get-count>(){}[0]
+    final val duration // dev.glint.compose.interaction/PopSpec.duration|{}duration[0]
+        final fun <get-duration>(): kotlin.time/Duration // dev.glint.compose.interaction/PopSpec.duration.<get-duration>|<get-duration>(){}[0]
+    final val radius // dev.glint.compose.interaction/PopSpec.radius|{}radius[0]
+        final fun <get-radius>(): androidx.compose.ui.unit/Dp // dev.glint.compose.interaction/PopSpec.radius.<get-radius>|<get-radius>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Int = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.interaction/PopSpec // dev.glint.compose.interaction/PopSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.unit.Dp;kotlin.Int;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.interaction/PopSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.interaction/PopSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.interaction/PopSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.interaction/PopSpec.Companion|null[0]
+        final const val MaxCount // dev.glint.compose.interaction/PopSpec.Companion.MaxCount|{}MaxCount[0]
+            final fun <get-MaxCount>(): kotlin/Int // dev.glint.compose.interaction/PopSpec.Companion.MaxCount.<get-MaxCount>|<get-MaxCount>(){}[0]
+
+        final val DefaultColors // dev.glint.compose.interaction/PopSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.interaction/PopSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+    }
+}
+
+final class dev.glint.compose.interaction/ShakeSpec { // dev.glint.compose.interaction/ShakeSpec|null[0]
+    constructor <init>(androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.interaction/ShakeSpec.<init>|<init>(androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val cycles // dev.glint.compose.interaction/ShakeSpec.cycles|{}cycles[0]
+        final fun <get-cycles>(): kotlin/Float // dev.glint.compose.interaction/ShakeSpec.cycles.<get-cycles>|<get-cycles>(){}[0]
+    final val distance // dev.glint.compose.interaction/ShakeSpec.distance|{}distance[0]
+        final fun <get-distance>(): androidx.compose.ui.unit/Dp // dev.glint.compose.interaction/ShakeSpec.distance.<get-distance>|<get-distance>(){}[0]
+    final val duration // dev.glint.compose.interaction/ShakeSpec.duration|{}duration[0]
+        final fun <get-duration>(): kotlin.time/Duration // dev.glint.compose.interaction/ShakeSpec.duration.<get-duration>|<get-duration>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.interaction/ShakeSpec // dev.glint.compose.interaction/ShakeSpec.copy|copy(androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.interaction/ShakeSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.interaction/ShakeSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.interaction/ShakeSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.interaction/ShockwaveSpec { // dev.glint.compose.interaction/ShockwaveSpec|null[0]
+    constructor <init>(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin.time/Duration = ..., kotlin/Float = ...) // dev.glint.compose.interaction/ShockwaveSpec.<init>|<init>(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.time.Duration;kotlin.Float){}[0]
+
+    final val chromatic // dev.glint.compose.interaction/ShockwaveSpec.chromatic|{}chromatic[0]
+        final fun <get-chromatic>(): kotlin/Float // dev.glint.compose.interaction/ShockwaveSpec.chromatic.<get-chromatic>|<get-chromatic>(){}[0]
+    final val duration // dev.glint.compose.interaction/ShockwaveSpec.duration|{}duration[0]
+        final fun <get-duration>(): kotlin.time/Duration // dev.glint.compose.interaction/ShockwaveSpec.duration.<get-duration>|<get-duration>(){}[0]
+    final val radius // dev.glint.compose.interaction/ShockwaveSpec.radius|{}radius[0]
+        final fun <get-radius>(): androidx.compose.ui.unit/Dp // dev.glint.compose.interaction/ShockwaveSpec.radius.<get-radius>|<get-radius>(){}[0]
+    final val strength // dev.glint.compose.interaction/ShockwaveSpec.strength|{}strength[0]
+        final fun <get-strength>(): androidx.compose.ui.unit/Dp // dev.glint.compose.interaction/ShockwaveSpec.strength.<get-strength>|<get-strength>(){}[0]
+    final val width // dev.glint.compose.interaction/ShockwaveSpec.width|{}width[0]
+        final fun <get-width>(): androidx.compose.ui.unit/Dp // dev.glint.compose.interaction/ShockwaveSpec.width.<get-width>|<get-width>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin.time/Duration = ..., kotlin/Float = ...): dev.glint.compose.interaction/ShockwaveSpec // dev.glint.compose.interaction/ShockwaveSpec.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.time.Duration;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.interaction/ShockwaveSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.interaction/ShockwaveSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.interaction/ShockwaveSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.interaction/ShockwaveState { // dev.glint.compose.interaction/ShockwaveState|null[0]
+    constructor <init>() // dev.glint.compose.interaction/ShockwaveState.<init>|<init>(){}[0]
+
+    final fun trigger(androidx.compose.ui.geometry/Offset = ...) // dev.glint.compose.interaction/ShockwaveState.trigger|trigger(androidx.compose.ui.geometry.Offset){}[0]
+}
+
+final object dev.glint.compose.interaction/PopDefaults { // dev.glint.compose.interaction/PopDefaults|null[0]
+    final val Gold // dev.glint.compose.interaction/PopDefaults.Gold|{}Gold[0]
+        final fun <get-Gold>(): dev.glint.compose.interaction/PopSpec // dev.glint.compose.interaction/PopDefaults.Gold.<get-Gold>|<get-Gold>(){}[0]
+    final val Mint // dev.glint.compose.interaction/PopDefaults.Mint|{}Mint[0]
+        final fun <get-Mint>(): dev.glint.compose.interaction/PopSpec // dev.glint.compose.interaction/PopDefaults.Mint.<get-Mint>|<get-Mint>(){}[0]
+    final val Spec // dev.glint.compose.interaction/PopDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.interaction/PopSpec // dev.glint.compose.interaction/PopDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.interaction/ShakeDefaults { // dev.glint.compose.interaction/ShakeDefaults|null[0]
+    final val Gentle // dev.glint.compose.interaction/ShakeDefaults.Gentle|{}Gentle[0]
+        final fun <get-Gentle>(): dev.glint.compose.interaction/ShakeSpec // dev.glint.compose.interaction/ShakeDefaults.Gentle.<get-Gentle>|<get-Gentle>(){}[0]
+    final val Spec // dev.glint.compose.interaction/ShakeDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.interaction/ShakeSpec // dev.glint.compose.interaction/ShakeDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+    final val Strong // dev.glint.compose.interaction/ShakeDefaults.Strong|{}Strong[0]
+        final fun <get-Strong>(): dev.glint.compose.interaction/ShakeSpec // dev.glint.compose.interaction/ShakeDefaults.Strong.<get-Strong>|<get-Strong>(){}[0]
+}
+
+final object dev.glint.compose.interaction/ShockwaveDefaults { // dev.glint.compose.interaction/ShockwaveDefaults|null[0]
+    final val Blast // dev.glint.compose.interaction/ShockwaveDefaults.Blast|{}Blast[0]
+        final fun <get-Blast>(): dev.glint.compose.interaction/ShockwaveSpec // dev.glint.compose.interaction/ShockwaveDefaults.Blast.<get-Blast>|<get-Blast>(){}[0]
+    final val Drop // dev.glint.compose.interaction/ShockwaveDefaults.Drop|{}Drop[0]
+        final fun <get-Drop>(): dev.glint.compose.interaction/ShockwaveSpec // dev.glint.compose.interaction/ShockwaveDefaults.Drop.<get-Drop>|<get-Drop>(){}[0]
+    final val Spec // dev.glint.compose.interaction/ShockwaveDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.interaction/ShockwaveSpec // dev.glint.compose.interaction/ShockwaveDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_PopDefaults$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_PopDefaults$stableprop|#static{}dev_glint_compose_interaction_PopDefaults$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_PopSpec$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_PopSpec$stableprop|#static{}dev_glint_compose_interaction_PopSpec$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeDefaults$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeDefaults$stableprop|#static{}dev_glint_compose_interaction_ShakeDefaults$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeSpec$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeSpec$stableprop|#static{}dev_glint_compose_interaction_ShakeSpec$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveDefaults$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveDefaults$stableprop|#static{}dev_glint_compose_interaction_ShockwaveDefaults$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveSpec$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveSpec$stableprop|#static{}dev_glint_compose_interaction_ShockwaveSpec$stableprop[0]
+final val dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveState$stableprop // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveState$stableprop|#static{}dev_glint_compose_interaction_ShockwaveState$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/pop(kotlin/Boolean, dev.glint.compose.interaction/PopSpec = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/pop|pop@androidx.compose.ui.Modifier(kotlin.Boolean;dev.glint.compose.interaction.PopSpec){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/pressScale(androidx.compose.foundation.interaction/InteractionSource, kotlin/Float = ..., androidx.compose.animation.core/AnimationSpec<kotlin/Float> = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/pressScale|pressScale@androidx.compose.ui.Modifier(androidx.compose.foundation.interaction.InteractionSource;kotlin.Float;androidx.compose.animation.core.AnimationSpec<kotlin.Float>;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/shake(kotlin/Any?, dev.glint.compose.interaction/ShakeSpec = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/shake|shake@androidx.compose.ui.Modifier(kotlin.Any?;dev.glint.compose.interaction.ShakeSpec){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.interaction/shockwave(dev.glint.compose.interaction/ShockwaveSpec = ..., kotlin/Boolean = ..., dev.glint.compose.interaction/ShockwaveState? = ...): androidx.compose.ui/Modifier // dev.glint.compose.interaction/shockwave|shockwave@androidx.compose.ui.Modifier(dev.glint.compose.interaction.ShockwaveSpec;kotlin.Boolean;dev.glint.compose.interaction.ShockwaveState?){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_PopDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_PopDefaults$stableprop_getter|dev_glint_compose_interaction_PopDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_PopSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_PopSpec$stableprop_getter|dev_glint_compose_interaction_PopSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeDefaults$stableprop_getter|dev_glint_compose_interaction_ShakeDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_ShakeSpec$stableprop_getter|dev_glint_compose_interaction_ShakeSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveDefaults$stableprop_getter|dev_glint_compose_interaction_ShockwaveDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveSpec$stableprop_getter|dev_glint_compose_interaction_ShockwaveSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveState$stableprop_getter(): kotlin/Int // dev.glint.compose.interaction/dev_glint_compose_interaction_ShockwaveState$stableprop_getter|dev_glint_compose_interaction_ShockwaveState$stableprop_getter(){}[0]
+final fun dev.glint.compose.interaction/rememberShockwaveState(androidx.compose.runtime/Composer?, kotlin/Int): dev.glint.compose.interaction/ShockwaveState // dev.glint.compose.interaction/rememberShockwaveState|rememberShockwaveState(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

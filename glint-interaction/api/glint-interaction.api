@@ -1,5 +1,104 @@
+public final class dev/glint/compose/interaction/PopDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/interaction/PopDefaults;
+	public final fun getGold ()Ldev/glint/compose/interaction/PopSpec;
+	public final fun getMint ()Ldev/glint/compose/interaction/PopSpec;
+	public final fun getSpec ()Ldev/glint/compose/interaction/PopSpec;
+}
+
+public final class dev/glint/compose/interaction/PopKt {
+	public static final fun pop (Landroidx/compose/ui/Modifier;ZLdev/glint/compose/interaction/PopSpec;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun pop$default (Landroidx/compose/ui/Modifier;ZLdev/glint/compose/interaction/PopSpec;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/interaction/PopSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/interaction/PopSpec$Companion;
+	public static final field MaxCount I
+	public synthetic fun <init> (Ljava/util/List;FIFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;FIFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-btptf8A (Ljava/util/List;FIFJ)Ldev/glint/compose/interaction/PopSpec;
+	public static synthetic fun copy-btptf8A$default (Ldev/glint/compose/interaction/PopSpec;Ljava/util/List;FIFJILjava/lang/Object;)Ldev/glint/compose/interaction/PopSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBounce ()F
+	public final fun getColors ()Ljava/util/List;
+	public final fun getCount ()I
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getRadius-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/interaction/PopSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+}
+
 public final class dev/glint/compose/interaction/PressScaleKt {
 	public static final fun pressScale (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FLandroidx/compose/animation/core/AnimationSpec;Z)Landroidx/compose/ui/Modifier;
 	public static synthetic fun pressScale$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FLandroidx/compose/animation/core/AnimationSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/interaction/ShakeDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/interaction/ShakeDefaults;
+	public final fun getGentle ()Ldev/glint/compose/interaction/ShakeSpec;
+	public final fun getSpec ()Ldev/glint/compose/interaction/ShakeSpec;
+	public final fun getStrong ()Ldev/glint/compose/interaction/ShakeSpec;
+}
+
+public final class dev/glint/compose/interaction/ShakeKt {
+	public static final fun shake (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Ldev/glint/compose/interaction/ShakeSpec;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shake$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Ldev/glint/compose/interaction/ShakeSpec;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/interaction/ShakeSpec {
+	public static final field $stable I
+	public synthetic fun <init> (FFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-oMsIQvM (FFJ)Ldev/glint/compose/interaction/ShakeSpec;
+	public static synthetic fun copy-oMsIQvM$default (Ldev/glint/compose/interaction/ShakeSpec;FFJILjava/lang/Object;)Ldev/glint/compose/interaction/ShakeSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCycles ()F
+	public final fun getDistance-D9Ej5fM ()F
+	public final fun getDuration-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/interaction/ShockwaveDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/interaction/ShockwaveDefaults;
+	public final fun getBlast ()Ldev/glint/compose/interaction/ShockwaveSpec;
+	public final fun getDrop ()Ldev/glint/compose/interaction/ShockwaveSpec;
+	public final fun getSpec ()Ldev/glint/compose/interaction/ShockwaveSpec;
+}
+
+public final class dev/glint/compose/interaction/ShockwaveKt {
+	public static final fun rememberShockwaveState (Landroidx/compose/runtime/Composer;I)Ldev/glint/compose/interaction/ShockwaveState;
+	public static final fun shockwave (Landroidx/compose/ui/Modifier;Ldev/glint/compose/interaction/ShockwaveSpec;ZLdev/glint/compose/interaction/ShockwaveState;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun shockwave$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/interaction/ShockwaveSpec;ZLdev/glint/compose/interaction/ShockwaveState;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/interaction/ShockwaveSpec {
+	public static final field $stable I
+	public synthetic fun <init> (FFFJFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFJFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-hPqywjQ (FFFJF)Ldev/glint/compose/interaction/ShockwaveSpec;
+	public static synthetic fun copy-hPqywjQ$default (Ldev/glint/compose/interaction/ShockwaveSpec;FFFJFILjava/lang/Object;)Ldev/glint/compose/interaction/ShockwaveSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChromatic ()F
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getRadius-D9Ej5fM ()F
+	public final fun getStrength-D9Ej5fM ()F
+	public final fun getWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/interaction/ShockwaveState {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun trigger-k-4lQ0M (J)V
+	public static synthetic fun trigger-k-4lQ0M$default (Ldev/glint/compose/interaction/ShockwaveState;JILjava/lang/Object;)V
 }
 

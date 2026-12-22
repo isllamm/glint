@@ -1,0 +1,137 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-background>
+final class dev.glint.compose.background/AuroraSpec { // dev.glint.compose.background/AuroraSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.background/AuroraSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val background // dev.glint.compose.background/AuroraSpec.background|{}background[0]
+        final fun <get-background>(): androidx.compose.ui.graphics/Color // dev.glint.compose.background/AuroraSpec.background.<get-background>|<get-background>(){}[0]
+    final val colors // dev.glint.compose.background/AuroraSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/AuroraSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val intensity // dev.glint.compose.background/AuroraSpec.intensity|{}intensity[0]
+        final fun <get-intensity>(): kotlin/Float // dev.glint.compose.background/AuroraSpec.intensity.<get-intensity>|<get-intensity>(){}[0]
+    final val period // dev.glint.compose.background/AuroraSpec.period|{}period[0]
+        final fun <get-period>(): kotlin.time/Duration // dev.glint.compose.background/AuroraSpec.period.<get-period>|<get-period>(){}[0]
+    final val softness // dev.glint.compose.background/AuroraSpec.softness|{}softness[0]
+        final fun <get-softness>(): kotlin/Float // dev.glint.compose.background/AuroraSpec.softness.<get-softness>|<get-softness>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.background/AuroraSpec // dev.glint.compose.background/AuroraSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.background/AuroraSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.background/AuroraSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.background/AuroraSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.background/AuroraSpec.Companion|null[0]
+        final const val MaxColors // dev.glint.compose.background/AuroraSpec.Companion.MaxColors|{}MaxColors[0]
+            final fun <get-MaxColors>(): kotlin/Int // dev.glint.compose.background/AuroraSpec.Companion.MaxColors.<get-MaxColors>|<get-MaxColors>(){}[0]
+
+        final val DefaultBackground // dev.glint.compose.background/AuroraSpec.Companion.DefaultBackground|{}DefaultBackground[0]
+            final fun <get-DefaultBackground>(): androidx.compose.ui.graphics/Color // dev.glint.compose.background/AuroraSpec.Companion.DefaultBackground.<get-DefaultBackground>|<get-DefaultBackground>(){}[0]
+        final val DefaultColors // dev.glint.compose.background/AuroraSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/AuroraSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+    }
+}
+
+final class dev.glint.compose.background/MeshGradientSpec { // dev.glint.compose.background/MeshGradientSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.background/MeshGradientSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.Float;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val colors // dev.glint.compose.background/MeshGradientSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/MeshGradientSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val grain // dev.glint.compose.background/MeshGradientSpec.grain|{}grain[0]
+        final fun <get-grain>(): kotlin/Float // dev.glint.compose.background/MeshGradientSpec.grain.<get-grain>|<get-grain>(){}[0]
+    final val period // dev.glint.compose.background/MeshGradientSpec.period|{}period[0]
+        final fun <get-period>(): kotlin.time/Duration // dev.glint.compose.background/MeshGradientSpec.period.<get-period>|<get-period>(){}[0]
+    final val warp // dev.glint.compose.background/MeshGradientSpec.warp|{}warp[0]
+        final fun <get-warp>(): kotlin/Float // dev.glint.compose.background/MeshGradientSpec.warp.<get-warp>|<get-warp>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.background/MeshGradientSpec // dev.glint.compose.background/MeshGradientSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.Float;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.background/MeshGradientSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.background/MeshGradientSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.background/MeshGradientSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.background/MeshGradientSpec.Companion|null[0]
+        final const val MaxColors // dev.glint.compose.background/MeshGradientSpec.Companion.MaxColors|{}MaxColors[0]
+            final fun <get-MaxColors>(): kotlin/Int // dev.glint.compose.background/MeshGradientSpec.Companion.MaxColors.<get-MaxColors>|<get-MaxColors>(){}[0]
+
+        final val DefaultColors // dev.glint.compose.background/MeshGradientSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/MeshGradientSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+    }
+}
+
+final class dev.glint.compose.background/OrbSpec { // dev.glint.compose.background/OrbSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.background/OrbSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val colors // dev.glint.compose.background/OrbSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/OrbSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val glow // dev.glint.compose.background/OrbSpec.glow|{}glow[0]
+        final fun <get-glow>(): kotlin/Float // dev.glint.compose.background/OrbSpec.glow.<get-glow>|<get-glow>(){}[0]
+    final val period // dev.glint.compose.background/OrbSpec.period|{}period[0]
+        final fun <get-period>(): kotlin.time/Duration // dev.glint.compose.background/OrbSpec.period.<get-period>|<get-period>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.background/OrbSpec // dev.glint.compose.background/OrbSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.background/OrbSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.background/OrbSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.background/OrbSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.background/OrbSpec.Companion|null[0]
+        final const val MaxColors // dev.glint.compose.background/OrbSpec.Companion.MaxColors|{}MaxColors[0]
+            final fun <get-MaxColors>(): kotlin/Int // dev.glint.compose.background/OrbSpec.Companion.MaxColors.<get-MaxColors>|<get-MaxColors>(){}[0]
+
+        final val DefaultColors // dev.glint.compose.background/OrbSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.background/OrbSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+    }
+}
+
+final object dev.glint.compose.background/AuroraDefaults { // dev.glint.compose.background/AuroraDefaults|null[0]
+    final val Arctic // dev.glint.compose.background/AuroraDefaults.Arctic|{}Arctic[0]
+        final fun <get-Arctic>(): dev.glint.compose.background/AuroraSpec // dev.glint.compose.background/AuroraDefaults.Arctic.<get-Arctic>|<get-Arctic>(){}[0]
+    final val Daylight // dev.glint.compose.background/AuroraDefaults.Daylight|{}Daylight[0]
+        final fun <get-Daylight>(): dev.glint.compose.background/AuroraSpec // dev.glint.compose.background/AuroraDefaults.Daylight.<get-Daylight>|<get-Daylight>(){}[0]
+    final val Spec // dev.glint.compose.background/AuroraDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.background/AuroraSpec // dev.glint.compose.background/AuroraDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+    final val Sunset // dev.glint.compose.background/AuroraDefaults.Sunset|{}Sunset[0]
+        final fun <get-Sunset>(): dev.glint.compose.background/AuroraSpec // dev.glint.compose.background/AuroraDefaults.Sunset.<get-Sunset>|<get-Sunset>(){}[0]
+}
+
+final object dev.glint.compose.background/MeshGradientDefaults { // dev.glint.compose.background/MeshGradientDefaults|null[0]
+    final val Ocean // dev.glint.compose.background/MeshGradientDefaults.Ocean|{}Ocean[0]
+        final fun <get-Ocean>(): dev.glint.compose.background/MeshGradientSpec // dev.glint.compose.background/MeshGradientDefaults.Ocean.<get-Ocean>|<get-Ocean>(){}[0]
+    final val Peach // dev.glint.compose.background/MeshGradientDefaults.Peach|{}Peach[0]
+        final fun <get-Peach>(): dev.glint.compose.background/MeshGradientSpec // dev.glint.compose.background/MeshGradientDefaults.Peach.<get-Peach>|<get-Peach>(){}[0]
+    final val Pearl // dev.glint.compose.background/MeshGradientDefaults.Pearl|{}Pearl[0]
+        final fun <get-Pearl>(): dev.glint.compose.background/MeshGradientSpec // dev.glint.compose.background/MeshGradientDefaults.Pearl.<get-Pearl>|<get-Pearl>(){}[0]
+    final val Spec // dev.glint.compose.background/MeshGradientDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.background/MeshGradientSpec // dev.glint.compose.background/MeshGradientDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.background/OrbDefaults { // dev.glint.compose.background/OrbDefaults|null[0]
+    final val Ember // dev.glint.compose.background/OrbDefaults.Ember|{}Ember[0]
+        final fun <get-Ember>(): dev.glint.compose.background/OrbSpec // dev.glint.compose.background/OrbDefaults.Ember.<get-Ember>|<get-Ember>(){}[0]
+    final val Mint // dev.glint.compose.background/OrbDefaults.Mint|{}Mint[0]
+        final fun <get-Mint>(): dev.glint.compose.background/OrbSpec // dev.glint.compose.background/OrbDefaults.Mint.<get-Mint>|<get-Mint>(){}[0]
+    final val Silver // dev.glint.compose.background/OrbDefaults.Silver|{}Silver[0]
+        final fun <get-Silver>(): dev.glint.compose.background/OrbSpec // dev.glint.compose.background/OrbDefaults.Silver.<get-Silver>|<get-Silver>(){}[0]
+    final val Spec // dev.glint.compose.background/OrbDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.background/OrbSpec // dev.glint.compose.background/OrbDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final val dev.glint.compose.background/dev_glint_compose_background_AuroraDefaults$stableprop // dev.glint.compose.background/dev_glint_compose_background_AuroraDefaults$stableprop|#static{}dev_glint_compose_background_AuroraDefaults$stableprop[0]
+final val dev.glint.compose.background/dev_glint_compose_background_AuroraSpec$stableprop // dev.glint.compose.background/dev_glint_compose_background_AuroraSpec$stableprop|#static{}dev_glint_compose_background_AuroraSpec$stableprop[0]
+final val dev.glint.compose.background/dev_glint_compose_background_MeshGradientDefaults$stableprop // dev.glint.compose.background/dev_glint_compose_background_MeshGradientDefaults$stableprop|#static{}dev_glint_compose_background_MeshGradientDefaults$stableprop[0]
+final val dev.glint.compose.background/dev_glint_compose_background_MeshGradientSpec$stableprop // dev.glint.compose.background/dev_glint_compose_background_MeshGradientSpec$stableprop|#static{}dev_glint_compose_background_MeshGradientSpec$stableprop[0]
+final val dev.glint.compose.background/dev_glint_compose_background_OrbDefaults$stableprop // dev.glint.compose.background/dev_glint_compose_background_OrbDefaults$stableprop|#static{}dev_glint_compose_background_OrbDefaults$stableprop[0]
+final val dev.glint.compose.background/dev_glint_compose_background_OrbSpec$stableprop // dev.glint.compose.background/dev_glint_compose_background_OrbSpec$stableprop|#static{}dev_glint_compose_background_OrbSpec$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.background/aurora(dev.glint.compose.background/AuroraSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.background/aurora|aurora@androidx.compose.ui.Modifier(dev.glint.compose.background.AuroraSpec;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.background/meshGradient(dev.glint.compose.background/MeshGradientSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.background/meshGradient|meshGradient@androidx.compose.ui.Modifier(dev.glint.compose.background.MeshGradientSpec;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.background/orb(kotlin/Function0<kotlin/Float> = ..., dev.glint.compose.background/OrbSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.background/orb|orb@androidx.compose.ui.Modifier(kotlin.Function0<kotlin.Float>;dev.glint.compose.background.OrbSpec;kotlin.Boolean){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_AuroraDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_AuroraDefaults$stableprop_getter|dev_glint_compose_background_AuroraDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_AuroraSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_AuroraSpec$stableprop_getter|dev_glint_compose_background_AuroraSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_MeshGradientDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_MeshGradientDefaults$stableprop_getter|dev_glint_compose_background_MeshGradientDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_MeshGradientSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_MeshGradientSpec$stableprop_getter|dev_glint_compose_background_MeshGradientSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_OrbDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_OrbDefaults$stableprop_getter|dev_glint_compose_background_OrbDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.background/dev_glint_compose_background_OrbSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.background/dev_glint_compose_background_OrbSpec$stableprop_getter|dev_glint_compose_background_OrbSpec$stableprop_getter(){}[0]

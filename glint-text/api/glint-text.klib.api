@@ -1,0 +1,130 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-text>
+final class dev.glint.compose.text/RollingNumberSpec { // dev.glint.compose.text/RollingNumberSpec|null[0]
+    constructor <init>(kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Float = ...) // dev.glint.compose.text/RollingNumberSpec.<init>|<init>(kotlin.time.Duration;kotlin.time.Duration;kotlin.Float){}[0]
+
+    final val duration // dev.glint.compose.text/RollingNumberSpec.duration|{}duration[0]
+        final fun <get-duration>(): kotlin.time/Duration // dev.glint.compose.text/RollingNumberSpec.duration.<get-duration>|<get-duration>(){}[0]
+    final val edgeFade // dev.glint.compose.text/RollingNumberSpec.edgeFade|{}edgeFade[0]
+        final fun <get-edgeFade>(): kotlin/Float // dev.glint.compose.text/RollingNumberSpec.edgeFade.<get-edgeFade>|<get-edgeFade>(){}[0]
+    final val stagger // dev.glint.compose.text/RollingNumberSpec.stagger|{}stagger[0]
+        final fun <get-stagger>(): kotlin.time/Duration // dev.glint.compose.text/RollingNumberSpec.stagger.<get-stagger>|<get-stagger>(){}[0]
+
+    final fun copy(kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Float = ...): dev.glint.compose.text/RollingNumberSpec // dev.glint.compose.text/RollingNumberSpec.copy|copy(kotlin.time.Duration;kotlin.time.Duration;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.text/RollingNumberSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.text/RollingNumberSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.text/RollingNumberSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.text/StreamingTextSpec { // dev.glint.compose.text/StreamingTextSpec|null[0]
+    constructor <init>(kotlin.time/Duration = ..., kotlin.time/Duration = ...) // dev.glint.compose.text/StreamingTextSpec.<init>|<init>(kotlin.time.Duration;kotlin.time.Duration){}[0]
+
+    final val fade // dev.glint.compose.text/StreamingTextSpec.fade|{}fade[0]
+        final fun <get-fade>(): kotlin.time/Duration // dev.glint.compose.text/StreamingTextSpec.fade.<get-fade>|<get-fade>(){}[0]
+    final val stagger // dev.glint.compose.text/StreamingTextSpec.stagger|{}stagger[0]
+        final fun <get-stagger>(): kotlin.time/Duration // dev.glint.compose.text/StreamingTextSpec.stagger.<get-stagger>|<get-stagger>(){}[0]
+
+    final fun copy(kotlin.time/Duration = ..., kotlin.time/Duration = ...): dev.glint.compose.text/StreamingTextSpec // dev.glint.compose.text/StreamingTextSpec.copy|copy(kotlin.time.Duration;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.text/StreamingTextSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.text/StreamingTextSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.text/StreamingTextSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.text/TextShineSpec { // dev.glint.compose.text/TextShineSpec|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Float = ...) // dev.glint.compose.text/TextShineSpec.<init>|<init>(androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;kotlin.Float){}[0]
+
+    final val angle // dev.glint.compose.text/TextShineSpec.angle|{}angle[0]
+        final fun <get-angle>(): kotlin/Float // dev.glint.compose.text/TextShineSpec.angle.<get-angle>|<get-angle>(){}[0]
+    final val color // dev.glint.compose.text/TextShineSpec.color|{}color[0]
+        final fun <get-color>(): androidx.compose.ui.graphics/Color // dev.glint.compose.text/TextShineSpec.color.<get-color>|<get-color>(){}[0]
+    final val pause // dev.glint.compose.text/TextShineSpec.pause|{}pause[0]
+        final fun <get-pause>(): kotlin.time/Duration // dev.glint.compose.text/TextShineSpec.pause.<get-pause>|<get-pause>(){}[0]
+    final val period // dev.glint.compose.text/TextShineSpec.period|{}period[0]
+        final fun <get-period>(): kotlin.time/Duration // dev.glint.compose.text/TextShineSpec.period.<get-period>|<get-period>(){}[0]
+    final val restingAlpha // dev.glint.compose.text/TextShineSpec.restingAlpha|{}restingAlpha[0]
+        final fun <get-restingAlpha>(): kotlin/Float // dev.glint.compose.text/TextShineSpec.restingAlpha.<get-restingAlpha>|<get-restingAlpha>(){}[0]
+    final val width // dev.glint.compose.text/TextShineSpec.width|{}width[0]
+        final fun <get-width>(): kotlin/Float // dev.glint.compose.text/TextShineSpec.width.<get-width>|<get-width>(){}[0]
+
+    final fun copy(androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Float = ...): dev.glint.compose.text/TextShineSpec // dev.glint.compose.text/TextShineSpec.copy|copy(androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.text/TextShineSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.text/TextShineSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.text/TextShineSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.text/TypewriterSpec { // dev.glint.compose.text/TypewriterSpec|null[0]
+    constructor <init>(kotlin.time/Duration = ..., kotlin/Boolean = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Boolean = ...) // dev.glint.compose.text/TypewriterSpec.<init>|<init>(kotlin.time.Duration;kotlin.Boolean;androidx.compose.ui.graphics.Color;kotlin.Boolean){}[0]
+
+    final val cursor // dev.glint.compose.text/TypewriterSpec.cursor|{}cursor[0]
+        final fun <get-cursor>(): kotlin/Boolean // dev.glint.compose.text/TypewriterSpec.cursor.<get-cursor>|<get-cursor>(){}[0]
+    final val cursorColor // dev.glint.compose.text/TypewriterSpec.cursorColor|{}cursorColor[0]
+        final fun <get-cursorColor>(): androidx.compose.ui.graphics/Color // dev.glint.compose.text/TypewriterSpec.cursorColor.<get-cursorColor>|<get-cursorColor>(){}[0]
+    final val keepCursor // dev.glint.compose.text/TypewriterSpec.keepCursor|{}keepCursor[0]
+        final fun <get-keepCursor>(): kotlin/Boolean // dev.glint.compose.text/TypewriterSpec.keepCursor.<get-keepCursor>|<get-keepCursor>(){}[0]
+    final val perCharacter // dev.glint.compose.text/TypewriterSpec.perCharacter|{}perCharacter[0]
+        final fun <get-perCharacter>(): kotlin.time/Duration // dev.glint.compose.text/TypewriterSpec.perCharacter.<get-perCharacter>|<get-perCharacter>(){}[0]
+
+    final fun copy(kotlin.time/Duration = ..., kotlin/Boolean = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Boolean = ...): dev.glint.compose.text/TypewriterSpec // dev.glint.compose.text/TypewriterSpec.copy|copy(kotlin.time.Duration;kotlin.Boolean;androidx.compose.ui.graphics.Color;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.text/TypewriterSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.text/TypewriterSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.text/TypewriterSpec.toString|toString(){}[0]
+}
+
+final object dev.glint.compose.text/RollingNumberDefaults { // dev.glint.compose.text/RollingNumberDefaults|null[0]
+    final val Quick // dev.glint.compose.text/RollingNumberDefaults.Quick|{}Quick[0]
+        final fun <get-Quick>(): dev.glint.compose.text/RollingNumberSpec // dev.glint.compose.text/RollingNumberDefaults.Quick.<get-Quick>|<get-Quick>(){}[0]
+    final val Spec // dev.glint.compose.text/RollingNumberDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.text/RollingNumberSpec // dev.glint.compose.text/RollingNumberDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.text/StreamingTextDefaults { // dev.glint.compose.text/StreamingTextDefaults|null[0]
+    final val Spec // dev.glint.compose.text/StreamingTextDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.text/StreamingTextSpec // dev.glint.compose.text/StreamingTextDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.text/TextShineDefaults { // dev.glint.compose.text/TextShineDefaults|null[0]
+    final val Gold // dev.glint.compose.text/TextShineDefaults.Gold|{}Gold[0]
+        final fun <get-Gold>(): dev.glint.compose.text/TextShineSpec // dev.glint.compose.text/TextShineDefaults.Gold.<get-Gold>|<get-Gold>(){}[0]
+    final val Spec // dev.glint.compose.text/TextShineDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.text/TextShineSpec // dev.glint.compose.text/TextShineDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.text/TypewriterDefaults { // dev.glint.compose.text/TypewriterDefaults|null[0]
+    final val Spec // dev.glint.compose.text/TypewriterDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.text/TypewriterSpec // dev.glint.compose.text/TypewriterDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+    final val WithoutCursor // dev.glint.compose.text/TypewriterDefaults.WithoutCursor|{}WithoutCursor[0]
+        final fun <get-WithoutCursor>(): dev.glint.compose.text/TypewriterSpec // dev.glint.compose.text/TypewriterDefaults.WithoutCursor.<get-WithoutCursor>|<get-WithoutCursor>(){}[0]
+}
+
+final val dev.glint.compose.text/dev_glint_compose_text_RollingNumberDefaults$stableprop // dev.glint.compose.text/dev_glint_compose_text_RollingNumberDefaults$stableprop|#static{}dev_glint_compose_text_RollingNumberDefaults$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_RollingNumberSpec$stableprop // dev.glint.compose.text/dev_glint_compose_text_RollingNumberSpec$stableprop|#static{}dev_glint_compose_text_RollingNumberSpec$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_StreamingTextDefaults$stableprop // dev.glint.compose.text/dev_glint_compose_text_StreamingTextDefaults$stableprop|#static{}dev_glint_compose_text_StreamingTextDefaults$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_StreamingTextSpec$stableprop // dev.glint.compose.text/dev_glint_compose_text_StreamingTextSpec$stableprop|#static{}dev_glint_compose_text_StreamingTextSpec$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_TextShineDefaults$stableprop // dev.glint.compose.text/dev_glint_compose_text_TextShineDefaults$stableprop|#static{}dev_glint_compose_text_TextShineDefaults$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_TextShineSpec$stableprop // dev.glint.compose.text/dev_glint_compose_text_TextShineSpec$stableprop|#static{}dev_glint_compose_text_TextShineSpec$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_TypewriterDefaults$stableprop // dev.glint.compose.text/dev_glint_compose_text_TypewriterDefaults$stableprop|#static{}dev_glint_compose_text_TypewriterDefaults$stableprop[0]
+final val dev.glint.compose.text/dev_glint_compose_text_TypewriterSpec$stableprop // dev.glint.compose.text/dev_glint_compose_text_TypewriterSpec$stableprop|#static{}dev_glint_compose_text_TypewriterSpec$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.text/textShine(dev.glint.compose.text/TextShineSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.text/textShine|textShine@androidx.compose.ui.Modifier(dev.glint.compose.text.TextShineSpec;kotlin.Boolean){}[0]
+final fun dev.glint.compose.text/RollingNumber(kotlin/Double, kotlin/Function1<kotlin/Double, kotlin/String>, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/RollingNumberSpec?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/RollingNumber|RollingNumber(kotlin.Double;kotlin.Function1<kotlin.Double,kotlin.String>;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.RollingNumberSpec?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/RollingNumber(kotlin/Int, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, kotlin/Function1<kotlin/Int, kotlin/String>?, dev.glint.compose.text/RollingNumberSpec?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/RollingNumber|RollingNumber(kotlin.Int;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;kotlin.Function1<kotlin.Int,kotlin.String>?;dev.glint.compose.text.RollingNumberSpec?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/RollingNumber(kotlin/Long, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, kotlin/Function1<kotlin/Long, kotlin/String>?, dev.glint.compose.text/RollingNumberSpec?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/RollingNumber|RollingNumber(kotlin.Long;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;kotlin.Function1<kotlin.Long,kotlin.String>?;dev.glint.compose.text.RollingNumberSpec?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/StreamingText(androidx.compose.ui.text/AnnotatedString, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/StreamingTextSpec?, androidx.compose.ui.text.style/TextOverflow, kotlin/Int, kotlin/Function1<androidx.compose.ui.text/TextLayoutResult, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/StreamingText|StreamingText(androidx.compose.ui.text.AnnotatedString;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.StreamingTextSpec?;androidx.compose.ui.text.style.TextOverflow;kotlin.Int;kotlin.Function1<androidx.compose.ui.text.TextLayoutResult,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/StreamingText(androidx.compose.ui.text/AnnotatedString, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/StreamingTextSpec?, androidx.compose.ui.text.style/TextOverflow?, kotlin/Int, kotlin/Function1<androidx.compose.ui.text/TextLayoutResult, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/StreamingText|StreamingText(androidx.compose.ui.text.AnnotatedString;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.StreamingTextSpec?;androidx.compose.ui.text.style.TextOverflow?;kotlin.Int;kotlin.Function1<androidx.compose.ui.text.TextLayoutResult,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/StreamingText(kotlin/String, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/StreamingTextSpec?, androidx.compose.ui.text.style/TextOverflow, kotlin/Int, kotlin/Function1<androidx.compose.ui.text/TextLayoutResult, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/StreamingText|StreamingText(kotlin.String;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.StreamingTextSpec?;androidx.compose.ui.text.style.TextOverflow;kotlin.Int;kotlin.Function1<androidx.compose.ui.text.TextLayoutResult,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/StreamingText(kotlin/String, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/StreamingTextSpec?, androidx.compose.ui.text.style/TextOverflow?, kotlin/Int, kotlin/Function1<androidx.compose.ui.text/TextLayoutResult, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/StreamingText|StreamingText(kotlin.String;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.StreamingTextSpec?;androidx.compose.ui.text.style.TextOverflow?;kotlin.Int;kotlin.Function1<androidx.compose.ui.text.TextLayoutResult,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/TypewriterText(kotlin/String, androidx.compose.ui/Modifier?, androidx.compose.ui.text/TextStyle?, dev.glint.compose.text/TypewriterSpec?, kotlin/Boolean, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.text/TypewriterText|TypewriterText(kotlin.String;androidx.compose.ui.Modifier?;androidx.compose.ui.text.TextStyle?;dev.glint.compose.text.TypewriterSpec?;kotlin.Boolean;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_RollingNumberDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_RollingNumberDefaults$stableprop_getter|dev_glint_compose_text_RollingNumberDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_RollingNumberSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_RollingNumberSpec$stableprop_getter|dev_glint_compose_text_RollingNumberSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_StreamingTextDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_StreamingTextDefaults$stableprop_getter|dev_glint_compose_text_StreamingTextDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_StreamingTextSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_StreamingTextSpec$stableprop_getter|dev_glint_compose_text_StreamingTextSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_TextShineDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_TextShineDefaults$stableprop_getter|dev_glint_compose_text_TextShineDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_TextShineSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_TextShineSpec$stableprop_getter|dev_glint_compose_text_TextShineSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_TypewriterDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_TypewriterDefaults$stableprop_getter|dev_glint_compose_text_TypewriterDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.text/dev_glint_compose_text_TypewriterSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.text/dev_glint_compose_text_TypewriterSpec$stableprop_getter|dev_glint_compose_text_TypewriterSpec$stableprop_getter(){}[0]

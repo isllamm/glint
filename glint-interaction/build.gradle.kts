@@ -9,7 +9,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.glintCore)
-            implementation(libs.compose.foundation)
+            api(projects.glintShader)
+            api(libs.compose.foundation) // InteractionSource is part of the public API
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -19,9 +20,3 @@ kotlin {
 }
 
 android { namespace = "dev.glint.compose.interaction" }
-
-// Same constraint as glint-loading: `runComposeUiTest` needs a UI host, which the Android
-// unit-test variant does not have. These run on the iOS simulator (DESIGN §11.2).
-tasks.withType<Test>().configureEach {
-    exclude("**/PressScaleTest*")
-}

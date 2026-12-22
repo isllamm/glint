@@ -1,0 +1,33 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-sensors>
+final class dev.glint.compose.sensors/PhoneTiltSpec { // dev.glint.compose.sensors/PhoneTiltSpec|null[0]
+    constructor <init>(kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.sensors/PhoneTiltSpec.<init>|<init>(kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val range // dev.glint.compose.sensors/PhoneTiltSpec.range|{}range[0]
+        final fun <get-range>(): kotlin/Float // dev.glint.compose.sensors/PhoneTiltSpec.range.<get-range>|<get-range>(){}[0]
+    final val recenter // dev.glint.compose.sensors/PhoneTiltSpec.recenter|{}recenter[0]
+        final fun <get-recenter>(): kotlin.time/Duration // dev.glint.compose.sensors/PhoneTiltSpec.recenter.<get-recenter>|<get-recenter>(){}[0]
+
+    final fun copy(kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.sensors/PhoneTiltSpec // dev.glint.compose.sensors/PhoneTiltSpec.copy|copy(kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.sensors/PhoneTiltSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.sensors/PhoneTiltSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.sensors/PhoneTiltSpec.toString|toString(){}[0]
+}
+
+final object dev.glint.compose.sensors/PhoneTiltDefaults { // dev.glint.compose.sensors/PhoneTiltDefaults|null[0]
+    final val Spec // dev.glint.compose.sensors/PhoneTiltDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.sensors/PhoneTiltSpec // dev.glint.compose.sensors/PhoneTiltDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final val dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltDefaults$stableprop // dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltDefaults$stableprop|#static{}dev_glint_compose_sensors_PhoneTiltDefaults$stableprop[0]
+final val dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltSpec$stableprop // dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltSpec$stableprop|#static{}dev_glint_compose_sensors_PhoneTiltSpec$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.sensors/phoneTilt(dev.glint.compose.surface/TiltState, dev.glint.compose.sensors/PhoneTiltSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.sensors/phoneTilt|phoneTilt@androidx.compose.ui.Modifier(dev.glint.compose.surface.TiltState;dev.glint.compose.sensors.PhoneTiltSpec;kotlin.Boolean){}[0]
+final fun dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltDefaults$stableprop_getter|dev_glint_compose_sensors_PhoneTiltDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.sensors/dev_glint_compose_sensors_PhoneTiltSpec$stableprop_getter|dev_glint_compose_sensors_PhoneTiltSpec$stableprop_getter(){}[0]

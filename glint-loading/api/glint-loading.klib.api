@@ -6,6 +6,17 @@
 // - Show declarations: true
 
 // Library unique name: <glint-root:glint-loading>
+final enum class dev.glint.compose.loading/SkeletonHint : kotlin/Enum<dev.glint.compose.loading/SkeletonHint> { // dev.glint.compose.loading/SkeletonHint|null[0]
+    enum entry Hide // dev.glint.compose.loading/SkeletonHint.Hide|null[0]
+    enum entry OneBlock // dev.glint.compose.loading/SkeletonHint.OneBlock|null[0]
+
+    final val entries // dev.glint.compose.loading/SkeletonHint.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.glint.compose.loading/SkeletonHint> // dev.glint.compose.loading/SkeletonHint.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.glint.compose.loading/SkeletonHint // dev.glint.compose.loading/SkeletonHint.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.glint.compose.loading/SkeletonHint> // dev.glint.compose.loading/SkeletonHint.values|values#static(){}[0]
+}
+
 final enum class dev.glint.compose.loading/SweepDirection : kotlin/Enum<dev.glint.compose.loading/SweepDirection> { // dev.glint.compose.loading/SweepDirection|null[0]
     enum entry Forward // dev.glint.compose.loading/SweepDirection.Forward|null[0]
     enum entry Reverse // dev.glint.compose.loading/SweepDirection.Reverse|null[0]
@@ -15,6 +26,24 @@ final enum class dev.glint.compose.loading/SweepDirection : kotlin/Enum<dev.glin
 
     final fun valueOf(kotlin/String): dev.glint.compose.loading/SweepDirection // dev.glint.compose.loading/SweepDirection.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<dev.glint.compose.loading/SweepDirection> // dev.glint.compose.loading/SweepDirection.values|values#static(){}[0]
+}
+
+final class dev.glint.compose.loading/AutoSkeletonSpec { // dev.glint.compose.loading/AutoSkeletonSpec|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.unit/Dp = ..., dev.glint.compose.loading/ShimmerSpec? = ..., kotlin.time/Duration = ...) // dev.glint.compose.loading/AutoSkeletonSpec.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;dev.glint.compose.loading.ShimmerSpec?;kotlin.time.Duration){}[0]
+
+    final val color // dev.glint.compose.loading/AutoSkeletonSpec.color|{}color[0]
+        final fun <get-color>(): androidx.compose.ui.graphics/Color // dev.glint.compose.loading/AutoSkeletonSpec.color.<get-color>|<get-color>(){}[0]
+    final val cornerRadius // dev.glint.compose.loading/AutoSkeletonSpec.cornerRadius|{}cornerRadius[0]
+        final fun <get-cornerRadius>(): androidx.compose.ui.unit/Dp // dev.glint.compose.loading/AutoSkeletonSpec.cornerRadius.<get-cornerRadius>|<get-cornerRadius>(){}[0]
+    final val fade // dev.glint.compose.loading/AutoSkeletonSpec.fade|{}fade[0]
+        final fun <get-fade>(): kotlin.time/Duration // dev.glint.compose.loading/AutoSkeletonSpec.fade.<get-fade>|<get-fade>(){}[0]
+    final val shimmer // dev.glint.compose.loading/AutoSkeletonSpec.shimmer|{}shimmer[0]
+        final fun <get-shimmer>(): dev.glint.compose.loading/ShimmerSpec? // dev.glint.compose.loading/AutoSkeletonSpec.shimmer.<get-shimmer>|<get-shimmer>(){}[0]
+
+    final fun copy(androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.unit/Dp = ..., dev.glint.compose.loading/ShimmerSpec? = ..., kotlin.time/Duration = ...): dev.glint.compose.loading/AutoSkeletonSpec // dev.glint.compose.loading/AutoSkeletonSpec.copy|copy(androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;dev.glint.compose.loading.ShimmerSpec?;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.loading/AutoSkeletonSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.loading/AutoSkeletonSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.loading/AutoSkeletonSpec.toString|toString(){}[0]
 }
 
 final class dev.glint.compose.loading/ShimmerSpec { // dev.glint.compose.loading/ShimmerSpec|null[0]
@@ -49,6 +78,11 @@ final class dev.glint.compose.loading/ShimmerSpec { // dev.glint.compose.loading
     }
 }
 
+final object dev.glint.compose.loading/AutoSkeletonDefaults { // dev.glint.compose.loading/AutoSkeletonDefaults|null[0]
+    final val Spec // dev.glint.compose.loading/AutoSkeletonDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.loading/AutoSkeletonSpec // dev.glint.compose.loading/AutoSkeletonDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
 final object dev.glint.compose.loading/ShimmerDefaults { // dev.glint.compose.loading/ShimmerDefaults|null[0]
     final const val StaticPhase // dev.glint.compose.loading/ShimmerDefaults.StaticPhase|{}StaticPhase[0]
         final fun <get-StaticPhase>(): kotlin/Float // dev.glint.compose.loading/ShimmerDefaults.StaticPhase.<get-StaticPhase>|<get-StaticPhase>(){}[0]
@@ -62,6 +96,8 @@ final object dev.glint.compose.loading/SkeletonDefaults { // dev.glint.compose.l
         final fun <get-PlaceholderColor>(): androidx.compose.ui.graphics/Color // dev.glint.compose.loading/SkeletonDefaults.PlaceholderColor.<get-PlaceholderColor>|<get-PlaceholderColor>(){}[0]
 }
 
+final val dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonDefaults$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonDefaults$stableprop|#static{}dev_glint_compose_loading_AutoSkeletonDefaults$stableprop[0]
+final val dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonSpec$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonSpec$stableprop|#static{}dev_glint_compose_loading_AutoSkeletonSpec$stableprop[0]
 final val dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop|#static{}dev_glint_compose_loading_ShimmerDefaults$stableprop[0]
 final val dev.glint.compose.loading/dev_glint_compose_loading_ShimmerSpec$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_ShimmerSpec$stableprop|#static{}dev_glint_compose_loading_ShimmerSpec$stableprop[0]
 final val dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop // dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop|#static{}dev_glint_compose_loading_SkeletonDefaults$stableprop[0]
@@ -72,7 +108,11 @@ final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/pulse(kotlin/
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/shimmer(dev.glint.compose.loading/ShimmerSpec, kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/shimmer|shimmer@androidx.compose.ui.Modifier(dev.glint.compose.loading.ShimmerSpec;kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/shimmer(kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/shimmer|shimmer@androidx.compose.ui.Modifier(kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/skeleton(androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.graphics/Color = ...): androidx.compose.ui/Modifier // dev.glint.compose.loading/skeleton|skeleton@androidx.compose.ui.Modifier(androidx.compose.ui.graphics.Shape;androidx.compose.ui.graphics.Color){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.loading/skeletonHint(dev.glint.compose.loading/SkeletonHint): androidx.compose.ui/Modifier // dev.glint.compose.loading/skeletonHint|skeletonHint@androidx.compose.ui.Modifier(dev.glint.compose.loading.SkeletonHint){}[0]
+final fun dev.glint.compose.loading/AutoSkeleton(kotlin/Boolean, androidx.compose.ui/Modifier?, dev.glint.compose.loading/AutoSkeletonSpec?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.loading/AutoSkeleton|AutoSkeleton(kotlin.Boolean;androidx.compose.ui.Modifier?;dev.glint.compose.loading.AutoSkeletonSpec?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun dev.glint.compose.loading/ShimmerGroup(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // dev.glint.compose.loading/ShimmerGroup|ShimmerGroup(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonDefaults$stableprop_getter|dev_glint_compose_loading_AutoSkeletonDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.loading/dev_glint_compose_loading_AutoSkeletonSpec$stableprop_getter|dev_glint_compose_loading_AutoSkeletonSpec$stableprop_getter(){}[0]
 final fun dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.loading/dev_glint_compose_loading_ShimmerDefaults$stableprop_getter|dev_glint_compose_loading_ShimmerDefaults$stableprop_getter(){}[0]
 final fun dev.glint.compose.loading/dev_glint_compose_loading_ShimmerSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.loading/dev_glint_compose_loading_ShimmerSpec$stableprop_getter|dev_glint_compose_loading_ShimmerSpec$stableprop_getter(){}[0]
 final fun dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.loading/dev_glint_compose_loading_SkeletonDefaults$stableprop_getter|dev_glint_compose_loading_SkeletonDefaults$stableprop_getter(){}[0]

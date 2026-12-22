@@ -1,0 +1,170 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <glint-root:glint-surface>
+final enum class dev.glint.compose.surface/FoilPattern : kotlin/Enum<dev.glint.compose.surface/FoilPattern> { // dev.glint.compose.surface/FoilPattern|null[0]
+    enum entry Glitter // dev.glint.compose.surface/FoilPattern.Glitter|null[0]
+    enum entry Prism // dev.glint.compose.surface/FoilPattern.Prism|null[0]
+    enum entry Rainbow // dev.glint.compose.surface/FoilPattern.Rainbow|null[0]
+
+    final val entries // dev.glint.compose.surface/FoilPattern.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.glint.compose.surface/FoilPattern> // dev.glint.compose.surface/FoilPattern.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.glint.compose.surface/FoilPattern // dev.glint.compose.surface/FoilPattern.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.glint.compose.surface/FoilPattern> // dev.glint.compose.surface/FoilPattern.values|values#static(){}[0]
+}
+
+final class dev.glint.compose.surface/DisintegrateSpec { // dev.glint.compose.surface/DisintegrateSpec|null[0]
+    constructor <init>(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin/Int = ...) // dev.glint.compose.surface/DisintegrateSpec.<init>|<init>(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.Int){}[0]
+
+    final val particleSize // dev.glint.compose.surface/DisintegrateSpec.particleSize|{}particleSize[0]
+        final fun <get-particleSize>(): androidx.compose.ui.unit/Dp // dev.glint.compose.surface/DisintegrateSpec.particleSize.<get-particleSize>|<get-particleSize>(){}[0]
+    final val seed // dev.glint.compose.surface/DisintegrateSpec.seed|{}seed[0]
+        final fun <get-seed>(): kotlin/Int // dev.glint.compose.surface/DisintegrateSpec.seed.<get-seed>|<get-seed>(){}[0]
+    final val spread // dev.glint.compose.surface/DisintegrateSpec.spread|{}spread[0]
+        final fun <get-spread>(): androidx.compose.ui.unit/Dp // dev.glint.compose.surface/DisintegrateSpec.spread.<get-spread>|<get-spread>(){}[0]
+    final val windAngle // dev.glint.compose.surface/DisintegrateSpec.windAngle|{}windAngle[0]
+        final fun <get-windAngle>(): kotlin/Float // dev.glint.compose.surface/DisintegrateSpec.windAngle.<get-windAngle>|<get-windAngle>(){}[0]
+
+    final fun copy(androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin/Int = ...): dev.glint.compose.surface/DisintegrateSpec // dev.glint.compose.surface/DisintegrateSpec.copy|copy(androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.surface/DisintegrateSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.surface/DisintegrateSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.surface/DisintegrateSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.surface/FoilSpec { // dev.glint.compose.surface/FoilSpec|null[0]
+    constructor <init>(dev.glint.compose.surface/FoilPattern = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...) // dev.glint.compose.surface/FoilSpec.<init>|<init>(dev.glint.compose.surface.FoilPattern;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val glare // dev.glint.compose.surface/FoilSpec.glare|{}glare[0]
+        final fun <get-glare>(): kotlin/Float // dev.glint.compose.surface/FoilSpec.glare.<get-glare>|<get-glare>(){}[0]
+    final val intensity // dev.glint.compose.surface/FoilSpec.intensity|{}intensity[0]
+        final fun <get-intensity>(): kotlin/Float // dev.glint.compose.surface/FoilSpec.intensity.<get-intensity>|<get-intensity>(){}[0]
+    final val pattern // dev.glint.compose.surface/FoilSpec.pattern|{}pattern[0]
+        final fun <get-pattern>(): dev.glint.compose.surface/FoilPattern // dev.glint.compose.surface/FoilSpec.pattern.<get-pattern>|<get-pattern>(){}[0]
+    final val scale // dev.glint.compose.surface/FoilSpec.scale|{}scale[0]
+        final fun <get-scale>(): kotlin/Float // dev.glint.compose.surface/FoilSpec.scale.<get-scale>|<get-scale>(){}[0]
+
+    final fun copy(dev.glint.compose.surface/FoilPattern = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): dev.glint.compose.surface/FoilSpec // dev.glint.compose.surface/FoilSpec.copy|copy(dev.glint.compose.surface.FoilPattern;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.surface/FoilSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.surface/FoilSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.surface/FoilSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.surface/GlowSpec { // dev.glint.compose.surface/GlowSpec|null[0]
+    constructor <init>(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin.time/Duration = ...) // dev.glint.compose.surface/GlowSpec.<init>|<init>(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.time.Duration){}[0]
+
+    final val colors // dev.glint.compose.surface/GlowSpec.colors|{}colors[0]
+        final fun <get-colors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.surface/GlowSpec.colors.<get-colors>|<get-colors>(){}[0]
+    final val intensity // dev.glint.compose.surface/GlowSpec.intensity|{}intensity[0]
+        final fun <get-intensity>(): kotlin/Float // dev.glint.compose.surface/GlowSpec.intensity.<get-intensity>|<get-intensity>(){}[0]
+    final val period // dev.glint.compose.surface/GlowSpec.period|{}period[0]
+        final fun <get-period>(): kotlin.time/Duration // dev.glint.compose.surface/GlowSpec.period.<get-period>|<get-period>(){}[0]
+    final val radius // dev.glint.compose.surface/GlowSpec.radius|{}radius[0]
+        final fun <get-radius>(): androidx.compose.ui.unit/Dp // dev.glint.compose.surface/GlowSpec.radius.<get-radius>|<get-radius>(){}[0]
+    final val strokeWidth // dev.glint.compose.surface/GlowSpec.strokeWidth|{}strokeWidth[0]
+        final fun <get-strokeWidth>(): androidx.compose.ui.unit/Dp // dev.glint.compose.surface/GlowSpec.strokeWidth.<get-strokeWidth>|<get-strokeWidth>(){}[0]
+
+    final fun copy(kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.unit/Dp = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ..., kotlin.time/Duration = ...): dev.glint.compose.surface/GlowSpec // dev.glint.compose.surface/GlowSpec.copy|copy(kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.unit.Dp;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.surface/GlowSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.surface/GlowSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.surface/GlowSpec.toString|toString(){}[0]
+
+    final object Companion { // dev.glint.compose.surface/GlowSpec.Companion|null[0]
+        final const val MaxColors // dev.glint.compose.surface/GlowSpec.Companion.MaxColors|{}MaxColors[0]
+            final fun <get-MaxColors>(): kotlin/Int // dev.glint.compose.surface/GlowSpec.Companion.MaxColors.<get-MaxColors>|<get-MaxColors>(){}[0]
+
+        final val DefaultColors // dev.glint.compose.surface/GlowSpec.Companion.DefaultColors|{}DefaultColors[0]
+            final fun <get-DefaultColors>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // dev.glint.compose.surface/GlowSpec.Companion.DefaultColors.<get-DefaultColors>|<get-DefaultColors>(){}[0]
+    }
+}
+
+final class dev.glint.compose.surface/TiltSpec { // dev.glint.compose.surface/TiltSpec|null[0]
+    constructor <init>(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...) // dev.glint.compose.surface/TiltSpec.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val liftedScale // dev.glint.compose.surface/TiltSpec.liftedScale|{}liftedScale[0]
+        final fun <get-liftedScale>(): kotlin/Float // dev.glint.compose.surface/TiltSpec.liftedScale.<get-liftedScale>|<get-liftedScale>(){}[0]
+    final val maxAngle // dev.glint.compose.surface/TiltSpec.maxAngle|{}maxAngle[0]
+        final fun <get-maxAngle>(): kotlin/Float // dev.glint.compose.surface/TiltSpec.maxAngle.<get-maxAngle>|<get-maxAngle>(){}[0]
+    final val perspective // dev.glint.compose.surface/TiltSpec.perspective|{}perspective[0]
+        final fun <get-perspective>(): kotlin/Float // dev.glint.compose.surface/TiltSpec.perspective.<get-perspective>|<get-perspective>(){}[0]
+
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ...): dev.glint.compose.surface/TiltSpec // dev.glint.compose.surface/TiltSpec.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.glint.compose.surface/TiltSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.glint.compose.surface/TiltSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.glint.compose.surface/TiltSpec.toString|toString(){}[0]
+}
+
+final class dev.glint.compose.surface/TiltState { // dev.glint.compose.surface/TiltState|null[0]
+    final var lift // dev.glint.compose.surface/TiltState.lift|{}lift[0]
+        final fun <get-lift>(): kotlin/Float // dev.glint.compose.surface/TiltState.lift.<get-lift>|<get-lift>(){}[0]
+    final var x // dev.glint.compose.surface/TiltState.x|{}x[0]
+        final fun <get-x>(): kotlin/Float // dev.glint.compose.surface/TiltState.x.<get-x>|<get-x>(){}[0]
+    final var y // dev.glint.compose.surface/TiltState.y|{}y[0]
+        final fun <get-y>(): kotlin/Float // dev.glint.compose.surface/TiltState.y.<get-y>|<get-y>(){}[0]
+
+    final fun release() // dev.glint.compose.surface/TiltState.release|release(){}[0]
+    final fun restAt(kotlin/Float, kotlin/Float) // dev.glint.compose.surface/TiltState.restAt|restAt(kotlin.Float;kotlin.Float){}[0]
+    final fun tiltTo(kotlin/Float, kotlin/Float) // dev.glint.compose.surface/TiltState.tiltTo|tiltTo(kotlin.Float;kotlin.Float){}[0]
+}
+
+final object dev.glint.compose.surface/DisintegrateDefaults { // dev.glint.compose.surface/DisintegrateDefaults|null[0]
+    final val Ash // dev.glint.compose.surface/DisintegrateDefaults.Ash|{}Ash[0]
+        final fun <get-Ash>(): dev.glint.compose.surface/DisintegrateSpec // dev.glint.compose.surface/DisintegrateDefaults.Ash.<get-Ash>|<get-Ash>(){}[0]
+    final val Spec // dev.glint.compose.surface/DisintegrateDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.surface/DisintegrateSpec // dev.glint.compose.surface/DisintegrateDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+    final val Timing // dev.glint.compose.surface/DisintegrateDefaults.Timing|{}Timing[0]
+        final fun <get-Timing>(): androidx.compose.animation.core/AnimationSpec<kotlin/Float> // dev.glint.compose.surface/DisintegrateDefaults.Timing.<get-Timing>|<get-Timing>(){}[0]
+}
+
+final object dev.glint.compose.surface/FoilDefaults { // dev.glint.compose.surface/FoilDefaults|null[0]
+    final val Glitter // dev.glint.compose.surface/FoilDefaults.Glitter|{}Glitter[0]
+        final fun <get-Glitter>(): dev.glint.compose.surface/FoilSpec // dev.glint.compose.surface/FoilDefaults.Glitter.<get-Glitter>|<get-Glitter>(){}[0]
+    final val Prism // dev.glint.compose.surface/FoilDefaults.Prism|{}Prism[0]
+        final fun <get-Prism>(): dev.glint.compose.surface/FoilSpec // dev.glint.compose.surface/FoilDefaults.Prism.<get-Prism>|<get-Prism>(){}[0]
+    final val Spec // dev.glint.compose.surface/FoilDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.surface/FoilSpec // dev.glint.compose.surface/FoilDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.surface/GlowDefaults { // dev.glint.compose.surface/GlowDefaults|null[0]
+    final val Spec // dev.glint.compose.surface/GlowDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.surface/GlowSpec // dev.glint.compose.surface/GlowDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+}
+
+final object dev.glint.compose.surface/TiltDefaults { // dev.glint.compose.surface/TiltDefaults|null[0]
+    final val Playful // dev.glint.compose.surface/TiltDefaults.Playful|{}Playful[0]
+        final fun <get-Playful>(): dev.glint.compose.surface/TiltSpec // dev.glint.compose.surface/TiltDefaults.Playful.<get-Playful>|<get-Playful>(){}[0]
+    final val Spec // dev.glint.compose.surface/TiltDefaults.Spec|{}Spec[0]
+        final fun <get-Spec>(): dev.glint.compose.surface/TiltSpec // dev.glint.compose.surface/TiltDefaults.Spec.<get-Spec>|<get-Spec>(){}[0]
+    final val Subtle // dev.glint.compose.surface/TiltDefaults.Subtle|{}Subtle[0]
+        final fun <get-Subtle>(): dev.glint.compose.surface/TiltSpec // dev.glint.compose.surface/TiltDefaults.Subtle.<get-Subtle>|<get-Subtle>(){}[0]
+}
+
+final val dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateDefaults$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateDefaults$stableprop|#static{}dev_glint_compose_surface_DisintegrateDefaults$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateSpec$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateSpec$stableprop|#static{}dev_glint_compose_surface_DisintegrateSpec$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_FoilDefaults$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_FoilDefaults$stableprop|#static{}dev_glint_compose_surface_FoilDefaults$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_FoilSpec$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_FoilSpec$stableprop|#static{}dev_glint_compose_surface_FoilSpec$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_GlowDefaults$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_GlowDefaults$stableprop|#static{}dev_glint_compose_surface_GlowDefaults$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_GlowSpec$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_GlowSpec$stableprop|#static{}dev_glint_compose_surface_GlowSpec$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_TiltDefaults$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_TiltDefaults$stableprop|#static{}dev_glint_compose_surface_TiltDefaults$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_TiltSpec$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_TiltSpec$stableprop|#static{}dev_glint_compose_surface_TiltSpec$stableprop[0]
+final val dev.glint.compose.surface/dev_glint_compose_surface_TiltState$stableprop // dev.glint.compose.surface/dev_glint_compose_surface_TiltState$stableprop|#static{}dev_glint_compose_surface_TiltState$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.surface/disintegrate(dev.glint.compose.surface/DisintegrateSpec = ..., kotlin/Function0<kotlin/Float>): androidx.compose.ui/Modifier // dev.glint.compose.surface/disintegrate|disintegrate@androidx.compose.ui.Modifier(dev.glint.compose.surface.DisintegrateSpec;kotlin.Function0<kotlin.Float>){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.surface/foil(dev.glint.compose.surface/TiltState, dev.glint.compose.surface/FoilSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.surface/foil|foil@androidx.compose.ui.Modifier(dev.glint.compose.surface.TiltState;dev.glint.compose.surface.FoilSpec;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.surface/foil(kotlin/Function0<androidx.compose.ui.geometry/Offset>, dev.glint.compose.surface/FoilSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.surface/foil|foil@androidx.compose.ui.Modifier(kotlin.Function0<androidx.compose.ui.geometry.Offset>;dev.glint.compose.surface.FoilSpec;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.surface/glowBorder(androidx.compose.ui.graphics/Shape = ..., dev.glint.compose.surface/GlowSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.surface/glowBorder|glowBorder@androidx.compose.ui.Modifier(androidx.compose.ui.graphics.Shape;dev.glint.compose.surface.GlowSpec;kotlin.Boolean){}[0]
+final fun (androidx.compose.ui/Modifier).dev.glint.compose.surface/tilt(dev.glint.compose.surface/TiltState, dev.glint.compose.surface/TiltSpec = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // dev.glint.compose.surface/tilt|tilt@androidx.compose.ui.Modifier(dev.glint.compose.surface.TiltState;dev.glint.compose.surface.TiltSpec;kotlin.Boolean){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateDefaults$stableprop_getter|dev_glint_compose_surface_DisintegrateDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_DisintegrateSpec$stableprop_getter|dev_glint_compose_surface_DisintegrateSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_FoilDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_FoilDefaults$stableprop_getter|dev_glint_compose_surface_FoilDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_FoilSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_FoilSpec$stableprop_getter|dev_glint_compose_surface_FoilSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_GlowDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_GlowDefaults$stableprop_getter|dev_glint_compose_surface_GlowDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_GlowSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_GlowSpec$stableprop_getter|dev_glint_compose_surface_GlowSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_TiltDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_TiltDefaults$stableprop_getter|dev_glint_compose_surface_TiltDefaults$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_TiltSpec$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_TiltSpec$stableprop_getter|dev_glint_compose_surface_TiltSpec$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/dev_glint_compose_surface_TiltState$stableprop_getter(): kotlin/Int // dev.glint.compose.surface/dev_glint_compose_surface_TiltState$stableprop_getter|dev_glint_compose_surface_TiltState$stableprop_getter(){}[0]
+final fun dev.glint.compose.surface/rememberTiltState(androidx.compose.runtime/Composer?, kotlin/Int): dev.glint.compose.surface/TiltState // dev.glint.compose.surface/rememberTiltState|rememberTiltState(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

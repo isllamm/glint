@@ -15,12 +15,25 @@ public abstract class dev/glint/compose/core/AnimatedEffectNode : androidx/compo
 	protected final fun restart ()V
 }
 
+public final class dev/glint/compose/core/ChecksKt {
+	public static final fun requireAtLeast (IILjava/lang/String;)V
+	public static final fun requireFinite (FLjava/lang/String;)V
+	public static final fun requireFraction (FLjava/lang/String;)V
+	public static final fun requireNotNegative-D5KLDUw (FLjava/lang/String;)V
+	public static final fun requirePositive (FLjava/lang/String;)V
+	public static final fun requireValidPeriod-VtjQ1oo (JLjava/lang/String;)V
+	public static synthetic fun requireValidPeriod-VtjQ1oo$default (JLjava/lang/String;ILjava/lang/Object;)V
+}
+
 public final class dev/glint/compose/core/EffectClockKt {
 	public static final fun phaseOf-8Mi8wO0 (JJF)F
 	public static synthetic fun phaseOf-8Mi8wO0$default (JJFILjava/lang/Object;)F
 }
 
 public abstract interface annotation class dev/glint/compose/core/ExperimentalGlintApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/glint/compose/core/InternalGlintApi : java/lang/annotation/Annotation {
 }
 
 public final class dev/glint/compose/core/MotionDefaults {
@@ -50,6 +63,26 @@ public final class dev/glint/compose/core/MotionPreference$Companion {
 public final class dev/glint/compose/core/MotionPreferenceKt {
 	public static final fun GlintProvider (Ldev/glint/compose/core/MotionPreference;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun getLocalMotionPreference ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun isMotionReduced (Landroidx/compose/runtime/Composer;I)Z
+	public static final fun prefersReducedMotion (Landroidx/compose/ui/Modifier$Node;)Z
+}
+
+public abstract class dev/glint/compose/core/OneShotEffectNode : dev/glint/compose/core/AnimatedEffectNode {
+	public static final field $stable I
+	public static final field NanosPerSecond F
+	public static final field NotStarted J
+	public fun <init> ()V
+	protected final fun getCalm ()Z
+	protected final fun getEffectEnabled ()Z
+	protected final fun getRespectMotionPreference ()Z
+	protected final fun isPlaying ()Z
+	public fun onDetach ()V
+	protected final fun onFrame (J)V
+	protected abstract fun onPlay (F)Z
+	protected abstract fun onRest ()V
+	protected final fun onStaticState ()V
+	protected final fun play ()V
+	protected final fun rest ()V
 }
 
 public final class dev/glint/compose/core/SharedClockHostKt {

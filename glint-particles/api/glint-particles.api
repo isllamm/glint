@@ -1,0 +1,60 @@
+public final class dev/glint/compose/particles/ConfettiDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/particles/ConfettiDefaults;
+	public final fun getGold ()Ldev/glint/compose/particles/ConfettiSpec;
+	public final fun getPastel ()Ldev/glint/compose/particles/ConfettiSpec;
+	public final fun getSpec ()Ldev/glint/compose/particles/ConfettiSpec;
+}
+
+public final class dev/glint/compose/particles/ConfettiKt {
+	public static final fun confetti (Landroidx/compose/ui/Modifier;Ldev/glint/compose/particles/ConfettiState;Ldev/glint/compose/particles/ConfettiSpec;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun confetti$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/particles/ConfettiState;Ldev/glint/compose/particles/ConfettiSpec;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun rememberConfettiState (Landroidx/compose/runtime/Composer;I)Ldev/glint/compose/particles/ConfettiState;
+}
+
+public final class dev/glint/compose/particles/ConfettiShape : java/lang/Enum {
+	public static final field Circle Ldev/glint/compose/particles/ConfettiShape;
+	public static final field Rectangle Ldev/glint/compose/particles/ConfettiShape;
+	public static final field Ribbon Ldev/glint/compose/particles/ConfettiShape;
+	public static final field Square Ldev/glint/compose/particles/ConfettiShape;
+	public static final field Star Ldev/glint/compose/particles/ConfettiShape;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/glint/compose/particles/ConfettiShape;
+	public static fun values ()[Ldev/glint/compose/particles/ConfettiShape;
+}
+
+public final class dev/glint/compose/particles/ConfettiSpec {
+	public static final field $stable I
+	public static final field Companion Ldev/glint/compose/particles/ConfettiSpec$Companion;
+	public static final field MaxCount I
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;IFFFJFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;IFFFJFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-RhaEuSk (Ljava/util/List;Ljava/util/List;IFFFJF)Ldev/glint/compose/particles/ConfettiSpec;
+	public static synthetic fun copy-RhaEuSk$default (Ldev/glint/compose/particles/ConfettiSpec;Ljava/util/List;Ljava/util/List;IFFFJFILjava/lang/Object;)Ldev/glint/compose/particles/ConfettiSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getCount ()I
+	public final fun getGravity ()F
+	public final fun getLifetime-UwyO8pc ()J
+	public final fun getPower ()F
+	public final fun getShapes ()Ljava/util/List;
+	public final fun getShine ()F
+	public final fun getSize-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/glint/compose/particles/ConfettiSpec$Companion {
+	public final fun getDefaultColors ()Ljava/util/List;
+	public final fun getDefaultShapes ()Ljava/util/List;
+}
+
+public final class dev/glint/compose/particles/ConfettiState {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun burst-ULxng0E (JFFLjava/lang/Integer;F)V
+	public static synthetic fun burst-ULxng0E$default (Ldev/glint/compose/particles/ConfettiState;JFFLjava/lang/Integer;FILjava/lang/Object;)V
+	public final fun celebrate (Ljava/lang/Integer;)V
+	public static synthetic fun celebrate$default (Ldev/glint/compose/particles/ConfettiState;Ljava/lang/Integer;ILjava/lang/Object;)V
+}
+

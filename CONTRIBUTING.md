@@ -2,23 +2,27 @@
 
 ## Anatomy of an effect
 
-Every effect PR needs **all eight** of these. This list exists so contributions
+Every effect PR needs **all nine** of these. This list exists so contributions
 arrive complete rather than needing a rewrite — please don't open a PR without it.
 
 1. **A spec class** — `@Immutable`, hand-written `equals`/`hashCode`/`copy`/`toString`.
    Not a `data class`: generated `copy()` and `componentN()` are binary-compatibility
    hazards (DESIGN §2.2).
 2. **A `ModifierNodeElement`** with correct `equals`/`hashCode` and `inspectableProperties`.
-3. **A node**, normally extending `AnimatedEffectNode`, that stores animated values in
-   plain `var`s and calls the narrowest invalidation that works —
-   `invalidateDraw()` before `invalidatePlacement()` before `invalidateMeasurement()`.
-4. **A capability declaration**, including the Android API-level floor and the
-   fallback behaviour above and below it.
-5. **An Android fallback that looks intentional.** Roughly half our installs will not
-   have AGSL. A degraded-looking apology is a bug (DESIGN §0.2).
-6. **Tests** — a spec-equality case, and a recomposition-count test if the effect animates.
-7. **A docs entry** in `docs/`.
-8. **A demo page** in `demo/shared` with live sliders for every spec field.
+3. **A node**, extending `AnimatedEffectNode` for a loop or `OneShotEffectNode` for something that
+   plays once. It stores animated values in plain `var`s and calls the narrowest invalidation that
+   works — `invalidateDraw()` before `invalidatePlacement()` before `invalidateMeasurement()`.
+4. **KDoc that answers four questions**: what is it for, how do I use it, what do Android 12
+   and older draw, and what happens under reduced motion.
+5. **An Android fallback that looks intentional.** About 1 in 5 Android phones cannot run
+   shaders. A degraded-looking apology is a bug (DESIGN §0.2).
+6. **Tests** — a spec-equality case, bad values rejected by name, and `checkLoopingEffect` or
+   `checkOneShotEffect` from `tools/checks`. Those two draw the effect and check that it moves,
+   never recomposes, stays inside its bounds, obeys reduced motion and asks for no frames at rest.
+7. **A docs entry** in `docs/effects`, and a line in `llms.txt`, which AI coding tools read. CI runs
+   `.github/scripts/check-docs.sh`, which finds a name you forgot and a picture that is missing.
+8. **A demo page** in `demo/shared` with a control for every spec field.
+9. **A scene** in `tools/previews`, which draws the GIF for the README from the real code.
 
 ## Hard rules
 
@@ -29,7 +33,8 @@ arrive complete rather than needing a rewrite — please don't open a PR without
   neither pausable nor testable.
 - No `compose.material3` dependency in any published module except `glint-material3`.
 - Directional effects must read `LocalLayoutDirection` and mirror.
-- Never draw outside the element. Compose does not clip for you, so use `clipRect`.
+- Never draw outside the element. Compose does not clip for you, so use `clipRect`. Only light and
+  particles may, up to a distance that the KDoc names and the test checks (`bleed`).
 - Never request frames while nothing is animating.
 - Check inputs with `require` where the caller passes them, not inside `draw()`. Start the
   message with the parameter name.
@@ -40,9 +45,14 @@ arrive complete rather than needing a rewrite — please don't open a PR without
 ## Before you push
 
 ```bash
-./gradlew spotlessApply          # license headers + formatting, auto-fixable
+./gradlew spotlessApply                       # license headers + formatting, auto-fixable
+./gradlew -Pglint.golden goldenTest           # draws every effect and checks the pixels, about a minute
+./gradlew -Pglint.golden :tools:previews:run --args="shimmer"   # draws a GIF, needs ffmpeg
 ./gradlew build detekt apiCheck
 ```
+
+`-Pglint.golden` adds a desktop target that exists only for tests and pictures. It is never published.
+Do not use it together with `apiDump` or `apiCheck`.
 
 `spotlessApply` fixes everything `spotlessCheck` reports, including the Apache header
 every source file must carry. CI runs the check, so it is faster to apply first.

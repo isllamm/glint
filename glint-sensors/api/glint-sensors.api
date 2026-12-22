@@ -1,0 +1,24 @@
+public final class dev/glint/compose/sensors/PhoneTiltDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/sensors/PhoneTiltDefaults;
+	public final fun getSpec ()Ldev/glint/compose/sensors/PhoneTiltSpec;
+}
+
+public final class dev/glint/compose/sensors/PhoneTiltKt {
+	public static final fun phoneTilt (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/sensors/PhoneTiltSpec;Z)Landroidx/compose/ui/Modifier;
+	public static synthetic fun phoneTilt$default (Landroidx/compose/ui/Modifier;Ldev/glint/compose/surface/TiltState;Ldev/glint/compose/sensors/PhoneTiltSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/glint/compose/sensors/PhoneTiltSpec {
+	public static final field $stable I
+	public synthetic fun <init> (FJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-HG0u8IE (FJ)Ldev/glint/compose/sensors/PhoneTiltSpec;
+	public static synthetic fun copy-HG0u8IE$default (Ldev/glint/compose/sensors/PhoneTiltSpec;FJILjava/lang/Object;)Ldev/glint/compose/sensors/PhoneTiltSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRange ()F
+	public final fun getRecenter-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

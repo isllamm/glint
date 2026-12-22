@@ -29,12 +29,14 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.glint)
+            implementation(projects.glintSensors)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
             // Still the DSL accessor: compose.material3's direct coordinate is not
             // published to Maven Central at 1.11.1, so only the plugin can resolve it.
             // Demo only — never in a published module (DESIGN §4.3).
             implementation(compose.material3)
+            implementation(libs.compose.ui.backhandler)
         }
     }
 }

@@ -28,8 +28,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.glint.compose.core.AnimatedEffectNode
 import dev.glint.compose.core.ExperimentalGlintApi
+import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.core.MotionDefaults
 import dev.glint.compose.core.phaseOf
+import dev.glint.compose.core.requireValidPeriod
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.time.Duration
@@ -48,6 +50,7 @@ public fun Modifier.breathing(
     enabled: Boolean = true,
 ): Modifier {
     require(amplitude in 0f..1f) { "amplitude must be in 0f..1f, was $amplitude" }
+    @OptIn(InternalGlintApi::class)
     requireValidPeriod(period)
     return this then AmbientElement(AmbientKind.Breathing, amplitude, period, enabled)
 }
@@ -64,6 +67,7 @@ public fun Modifier.pulse(
     enabled: Boolean = true,
 ): Modifier {
     require(minAlpha in 0f..1f) { "minAlpha must be in 0f..1f, was $minAlpha" }
+    @OptIn(InternalGlintApi::class)
     requireValidPeriod(period)
     return this then AmbientElement(AmbientKind.Pulse, minAlpha, period, enabled)
 }
@@ -83,6 +87,7 @@ public fun Modifier.floating(
     enabled: Boolean = true,
 ): Modifier {
     require(amplitude.value.isFinite()) { "amplitude must be a finite Dp, was $amplitude" }
+    @OptIn(InternalGlintApi::class)
     requireValidPeriod(period)
     return this then AmbientElement(AmbientKind.Floating, amplitude.value, period, enabled)
 }

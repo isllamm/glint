@@ -16,41 +16,36 @@
 package dev.glint.compose.core
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIAccessibilityReduceMotionStatusDidChangeNotification
 
-/**
- * iOS exposes Settings > Accessibility > Motion > Reduce Motion directly.
- *
- * DESIGN §6.3: this **must** be observed, not read once — reading at first
- * composition and caching is a real bug, because users toggle it mid-session
- * precisely when an animation bothers them.
- */
 @Composable
-internal actual fun rememberPlatformMotionPreference(): MotionPreference {
-    var preference by remember {
-        mutableStateOf(MotionPreference(UIAccessibilityIsReduceMotionEnabled()))
-    }
+internal actual fun rememberPlatformMotionPreference(): MotionPreference =
+    MotionPreference(reduceMotion = systemReducesMotion())
 
-    DisposableEffect(Unit) {
-        val center = NSNotificationCenter.defaultCenter
-        val observer =
-            center.addObserverForName(
-                name = UIAccessibilityReduceMotionStatusDidChangeNotification,
-                `object` = null,
-                queue = NSOperationQueue.mainQueue,
-            ) { _ ->
-                preference = MotionPreference(UIAccessibilityIsReduceMotionEnabled())
-            }
-        onDispose { center.removeObserver(observer) }
-    }
+internal actual fun systemReducesMotion(): Boolean = ReduceMotionSetting.enabled
 
-    return preference
+/**
+ * Settings > Accessibility > Motion > Reduce Motion.
+ *
+ * It must be observed, not read once: people switch it on in the middle of a session, precisely
+ * when an animation bothers them. There is one for the whole app and it lives as long as the app,
+ * so there is nothing to unregister.
+ */
+private object ReduceMotionSetting {
+    var enabled by mutableStateOf(UIAccessibilityIsReduceMotionEnabled())
+        private set
+
+    init {
+        NSNotificationCenter.defaultCenter.addObserverForName(
+            name = UIAccessibilityReduceMotionStatusDidChangeNotification,
+            `object` = null,
+            queue = NSOperationQueue.mainQueue,
+        ) { _ -> enabled = UIAccessibilityIsReduceMotionEnabled() }
+    }
 }

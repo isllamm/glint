@@ -1,0 +1,198 @@
+# Glint
+
+> Ready-made visual effects for Compose Multiplatform on Android (API 23+) and iOS. Each effect is one modifier or one composable that looks finished with no settings. This page is the whole public API plus the rules that are easy to get wrong.
+
+## Install
+
+Not on Maven Central yet. Build it once with `git clone https://github.com/isllamm/glint.git && cd glint && ./gradlew publishToMavenLocal`, then:
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement { repositories { mavenLocal(); google(); mavenCentral() } }
+
+// build.gradle.kts of the shared module
+kotlin {
+    compilerOptions { optIn.add("dev.glint.compose.core.ExperimentalGlintApi") }
+    sourceSets.commonMain.dependencies { implementation("dev.glint:glint:0.1.0-SNAPSHOT") }
+}
+```
+
+Needs Kotlin 2.4 or newer. `dev.glint:glint` brings everything except the gyroscope, which is `dev.glint:glint-sensors`.
+
+## Rules
+
+- No setup is needed. Do not add `GlintProvider` unless the app has its own "less motion" switch: `GlintProvider(MotionPreference(reduceMotion = true)) { App() }`. Reduce Motion on the phone is followed without it.
+- No version checks are needed. Below Android 13 each shader effect draws its own fallback.
+- Every effect takes `spec` and most take `enabled`. Switch an effect with `enabled = condition`, not with an `if` around the modifier, so it can fade out.
+- Every spec has a `Defaults` object with a ready-made `Spec`: `AutoSkeletonDefaults`, `GlowDefaults`, `StreamingTextDefaults`, `PhoneTiltDefaults`, and the ones listed below with more looks.
+- Change a look with `copy`: `AuroraDefaults.Arctic.copy(intensity = 0.6f)`. Keep the result in a top-level `val` or in `remember`.
+- Lambdas such as `level: () -> Float` and `progress: () -> Float` are read while drawing. Pass `{ state.value }`, never a value that was read in composition.
+- `glowBorder`, `pop` and `disintegrate` draw outside the element. Do not put `Modifier.clip` before them, and leave space.
+- `aurora` and `meshGradient` fill the element as a rectangle. Put `Modifier.clip(shape)` before them for round corners. Use them on a `Box`: a Material `Card` or `Surface` paints its own color on top.
+- Text composables are built on `BasicText`: pass a `style` with a color.
+- Do not change a spec on every frame. Settings are meant to be set, not animated.
+- In screenshot tests, wrap the content in `GlintProvider(MotionPreference(reduceMotion = true))`.
+
+## Loading: `dev.glint.compose.loading`
+
+```kotlin
+// The real screen turns into its own skeleton. Pass sample data while loading. Nothing has to be marked.
+AutoSkeleton(loading = profile == null) { ProfileScreen(profile ?: Profile.Sample) }
+
+// Correct a guess:
+Chart(Modifier.skeletonHint(SkeletonHint.OneBlock))   // or SkeletonHint.Hide
+
+// Placeholders by hand:
+Box(Modifier.size(200.dp, 20.dp).skeleton(RoundedCornerShape(10.dp)).shimmer())
+ShimmerGroup { repeat(5) { PlaceholderRow() } }       // keeps the light in step
+
+Modifier.breathing()   // alive, waiting
+Modifier.pulse()       // still working
+Modifier.floating()    // lifted off the page
+```
+
+```kotlin
+fun AutoSkeleton(loading: Boolean, modifier: Modifier, spec: AutoSkeletonSpec, content: @Composable () -> Unit)
+AutoSkeletonSpec(color: Color, cornerRadius: Dp = 6.dp, shimmer: ShimmerSpec? = ShimmerDefaults.Spec, fade: Duration = 350.milliseconds)
+
+fun Modifier.shimmer(spec: ShimmerSpec, enabled: Boolean = true)
+ShimmerSpec(period: Duration = 1200.milliseconds, angle: Float, colors: List<Color>, bandWidthFraction: Float = 0.6f, phaseOffset: Float = 0f, direction: SweepDirection = Forward, blendMode: BlendMode = SrcAtop)
+
+fun Modifier.skeleton(shape: Shape = RectangleShape, color: Color = SkeletonDefaults.PlaceholderColor)
+fun Modifier.breathing(amplitude: Float = 0.03f, period: Duration, enabled: Boolean = true)
+fun Modifier.pulse(minAlpha: Float = 0.4f, period: Duration, enabled: Boolean = true)
+fun Modifier.floating(amplitude: Dp = 8.dp, period: Duration, enabled: Boolean = true)
+```
+
+## Text: `dev.glint.compose.text`
+
+```kotlin
+Text("Thinking…", Modifier.textShine(enabled = isThinking))                 // light through the letters
+StreamingText(answerSoFar, style = TextStyle(color = Color.White))           // always pass the whole text so far
+TypewriterText("Good morning", style = headline, onFinished = { showMore = true })
+RollingNumber(balance, style = headline, format = { "$" + it })              // Int, Long, or Double (format required)
+```
+
+```kotlin
+TextShineSpec(color: Color = Unspecified, width: Float = 0.7f, angle: Float = 20f, period: Duration = 1500.milliseconds, pause: Duration = 500.milliseconds, restingAlpha: Float = 0.45f)
+// TextShineDefaults: Spec, Gold
+StreamingTextSpec(fade: Duration = 500.milliseconds, stagger: Duration = 40.milliseconds)
+TypewriterSpec(perCharacter: Duration = 45.milliseconds, cursor: Boolean = true, cursorColor: Color = Unspecified, keepCursor: Boolean = false)
+// TypewriterDefaults: Spec, WithoutCursor
+RollingNumberSpec(duration: Duration = 800.milliseconds, stagger: Duration = 50.milliseconds, edgeFade: Float = 1f)
+// RollingNumberDefaults: Spec, Quick
+```
+
+`StreamingText` also takes an `AnnotatedString`. All of them keep Arabic letters joined and pick the text direction by content.
+
+## Backgrounds: `dev.glint.compose.background`
+
+```kotlin
+Box(Modifier.fillMaxSize().aurora())                                        // northern lights
+Box(Modifier.clip(RoundedCornerShape(24.dp)).meshGradient())                // colors that flow like silk
+Box(Modifier.size(200.dp).orb(level = { microphone.level }))                // voice, 0..1, smoothed for you
+```
+
+```kotlin
+AuroraSpec(colors: List<Color>, background: Color, intensity: Float = 0.9f, softness: Float = 0.25f, period: Duration = 16.seconds)   // 2 to 5 colors
+// AuroraDefaults: Spec, Sunset, Arctic, Daylight
+MeshGradientSpec(colors: List<Color>, warp: Float = 0.75f, grain: Float = 0.12f, period: Duration = 16.seconds)                       // 2 to 6 colors
+// MeshGradientDefaults: Spec, Peach, Ocean, Pearl
+OrbSpec(colors: List<Color>, glow: Float = 0.8f, period: Duration = 8.seconds)                                                        // 2 to 4 colors
+// OrbDefaults: Spec, Ember, Mint, Silver
+```
+
+## Surfaces: `dev.glint.compose.surface`
+
+```kotlin
+val tilt = rememberTiltState()
+TradingCard(Modifier.tilt(tilt).foil(tilt))                                 // 3D lean plus holographic light
+PromptField(Modifier.glowBorder(RoundedCornerShape(28.dp), enabled = isThinking))
+
+val gone by animateFloatAsState(if (deleted) 1f else 0f, DisintegrateDefaults.Timing)
+MessageBubble(Modifier.disintegrate { gone })                               // turns to dust
+```
+
+```kotlin
+GlowSpec(colors: List<Color>, strokeWidth: Dp = 2.dp, radius: Dp = 20.dp, intensity: Float = 0.85f, period: Duration = 6.seconds)
+TiltSpec(maxAngle: Float = 14f, perspective: Float = 0.6f, liftedScale: Float = 1.04f)
+// TiltDefaults: Spec, Subtle, Playful
+FoilSpec(pattern: FoilPattern = Rainbow, intensity: Float = 0.8f, scale: Float = 1f, glare: Float = 0.6f)   // Rainbow, Glitter, Prism
+// FoilDefaults: Spec, Glitter, Prism
+DisintegrateSpec(particleSize: Dp = 1.6.dp, spread: Dp = 72.dp, windAngle: Float = 128f, seed: Int = 0)
+// DisintegrateDefaults: Spec, Ash, Timing (the AnimationSpec it was made for)
+```
+
+`TiltState` has `x`, `y` (-1 to 1) and `lift` (0 to 1) to read while drawing, and `tiltTo(x, y)`, `release()` and `restAt(x, y)` to move the card from code.
+
+With `dev.glint:glint-sensors`, `Modifier.phoneTilt(tilt).tilt(tilt)` also leans the card as the phone moves. `PhoneTiltSpec(range: Float = 25f, recenter: Duration = 6.seconds)`
+
+## Touch: `dev.glint.compose.interaction`
+
+```kotlin
+Icon(heart, "Like", Modifier.clickable { liked = !liked }.pop(liked))       // plays when `liked` changes
+AlbumCover(Modifier.shockwave())                                            // each tap bends the picture
+PasswordField(Modifier.shake(trigger = failedAttempts))                     // plays when the trigger changes
+
+val interaction = remember { MutableInteractionSource() }
+Button(onClick = ::save, interactionSource = interaction, modifier = Modifier.pressScale(interaction)) { Text("Save") }
+```
+
+```kotlin
+PopSpec(colors: List<Color>, radius: Dp = 22.dp, count: Int = 7, bounce: Float = 0.72f, duration: Duration = 800.milliseconds)
+// PopDefaults: Spec, Gold, Mint
+ShockwaveSpec(radius: Dp = 340.dp, strength: Dp = 10.dp, width: Dp = 60.dp, duration: Duration = 1000.milliseconds, chromatic: Float = 0.5f)
+// ShockwaveDefaults: Spec, Drop, Blast
+// From code: val waves: ShockwaveState = rememberShockwaveState(), Modifier.shockwave(state = waves), waves.trigger()
+ShakeSpec(distance: Dp = 10.dp, cycles: Float = 4f, duration: Duration = 550.milliseconds)
+// ShakeDefaults: Spec, Gentle, Strong. A change to null does not play.
+fun Modifier.pressScale(interactionSource: InteractionSource, pressedScale: Float = 0.96f, animationSpec: AnimationSpec<Float>, enabled: Boolean = true)
+```
+
+## Confetti: `dev.glint.compose.particles`
+
+```kotlin
+val confetti = rememberConfettiState()
+Box(Modifier.fillMaxSize().confetti(confetti)) {                            // on the whole screen, in front of it
+    Button(onClick = { confetti.celebrate() }) { Text("Place order") }      // both corners
+}
+confetti.burst(origin = Offset(0.5f, 1f))                                   // one throw, as parts of the element
+```
+
+```kotlin
+ConfettiSpec(colors: List<Color>, shapes: List<ConfettiShape>, count: Int = 180, size: Dp = 14.dp, power: Float = 1f, gravity: Float = 1f, lifetime: Duration = 5.seconds, shine: Float = 0.5f)
+// ConfettiDefaults: Spec, Gold, Pastel
+fun ConfettiState.burst(origin: Offset = Offset(0.5f, 0.5f), angle: Float = 90f, spread: Float = 130f, count: Int? = null, power: Float = 1f)
+fun ConfettiState.celebrate(count: Int? = null)
+```
+
+## Your own shader: `dev.glint.compose.shader`
+
+```kotlin
+// One text for iOS and Android 13+. Keep it in a top-level val.
+val Stripes = ShaderSource(
+    """
+    uniform float2 size;
+    uniform float phase;   // 0 to 1 once per period. Declare size, phase or time and Glint fills them in.
+    half4 main(float2 xy) {
+        float v = 0.5 + 0.5 * sin((xy.x / size.x * 10.0 + phase) * 6.2832);
+        return half4(v, v, v, 1.0);   // premultiplied
+    }
+    """,
+)
+
+Box(Modifier.fillMaxSize().shaderBackground(Stripes, fallback = SolidColor(Color.Black)))   // fallback: Android 12 and older
+Card(Modifier.shaderEffect(Wave, bleed = 6.dp))   // the shader declares `uniform shader content;`
+```
+
+```kotlin
+fun Modifier.shaderBackground(source: ShaderSource, fallback: Brush, period: Duration, enabled: Boolean = true, uniforms: ShaderUniforms.() -> Unit = {})
+fun Modifier.shaderEffect(source: ShaderSource, bleed: Dp = 0.dp, period: Duration, enabled: Boolean = true, uniforms: ShaderUniforms.() -> Unit = {})
+// Your own inputs: { this["heat"] = heat.value }
+// LocalShaderSupport provides ShaderSupport.Unsupported("reason") shows every fallback on a new phone.
+```
+
+## More
+
+- Documentation: https://github.com/isllamm/glint/blob/main/docs/index.md
+- Every effect with a control for each setting: https://github.com/isllamm/glint/tree/main/demo

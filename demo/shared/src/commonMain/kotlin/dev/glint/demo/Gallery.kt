@@ -1,193 +1,190 @@
 package dev.glint.demo
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import dev.glint.compose.core.ExperimentalGlintApi
-import dev.glint.compose.core.GlintProvider
-import dev.glint.compose.interaction.pressScale
-import dev.glint.compose.loading.ShimmerGroup
-import dev.glint.compose.loading.ShimmerSpec
-import dev.glint.compose.loading.breathing
-import dev.glint.compose.loading.floating
-import dev.glint.compose.loading.pulse
-import dev.glint.compose.loading.shimmer
-import dev.glint.compose.loading.skeleton
-import kotlin.time.Duration.Companion.milliseconds
+import dev.glint.compose.core.LocalMotionPreference
+import dev.glint.compose.core.MotionPreference
+import dev.glint.compose.shader.LocalShaderSupport
+import dev.glint.compose.shader.ShaderSupport
+import dev.glint.demo.pages.BackgroundPages
+import dev.glint.demo.pages.InteractionPages
+import dev.glint.demo.pages.LoadingPages
+import dev.glint.demo.pages.ParticlePages
+import dev.glint.demo.pages.SurfacePages
+import dev.glint.demo.pages.TextPages
+
+private val Pages: List<DemoPage> =
+    LoadingPages + SurfacePages + BackgroundPages + InteractionPages + TextPages + ParticlePages
 
 /**
- * The gallery. Doubles as QA surface and as the source of README recordings.
+ * The demo app: every effect running, and a page for each with a control for every setting.
  *
- * Live parameter sliders are the point: DESIGN §7.3 makes this app carry the "try
- * it" burden a browser playground would otherwise have, so every effect needs its
- * knobs exposed rather than a static preview.
- *
- * To sanity-check accessibility: turn on Reduce Motion (iOS) or Remove Animations
- * (Android) while this is running. Effects should freeze mid-cycle — visible but
- * still — not disappear.
+ * Two switches at the top matter as much as the effects. One shows what phones without shaders
+ * draw, the other turns on reduced motion. Nothing should ever disappear or look broken.
  */
-@OptIn(ExperimentalGlintApi::class)
+@OptIn(ExperimentalGlintApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun GlintGallery() {
-    // One GlintProvider at the root resolves and observes the OS setting for
-    // every effect beneath it.
-    GlintProvider {
-        MaterialTheme {
+    var oldAndroid by rememberSaveable { mutableStateOf(false) }
+    var lessMotion by rememberSaveable { mutableStateOf(false) }
+    var openTitle by rememberSaveable { mutableStateOf<String?>(null) }
+
+    // Effects follow the phone's own motion setting without this. It is only here for the switch.
+    val motion = if (lessMotion) MotionPreference(reduceMotion = true) else MotionPreference.Default
+    val support = if (oldAndroid) ShaderSupport.Unsupported("switched off in the demo") else LocalShaderSupport.current
+    CompositionLocalProvider(LocalMotionPreference provides motion, LocalShaderSupport provides support) {
+        MaterialTheme(BrandColors) {
             Surface(Modifier.fillMaxSize()) {
-                var loading by remember { mutableStateOf(true) }
-                var angle by remember { mutableFloatStateOf(ShimmerSpec.DefaultAngle) }
-                var periodMs by remember { mutableFloatStateOf(1200f) }
-
-                val spec = remember(angle, periodMs) {
-                    ShimmerSpec(period = periodMs.toLong().milliseconds, angle = angle)
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .safeDrawingPadding()
-                        .padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    Text("Glint", style = MaterialTheme.typography.headlineMedium)
-                    Text(
-                        text = "Effects that hold sixty frames.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-
-                    Label("Shimmer + skeleton — one shared clock across the group")
-                    ShimmerGroup {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Box(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(96.dp)
-                                    .skeleton(RoundedCornerShape(12.dp))
-                                    .shimmer(spec, enabled = loading),
-                            )
-                            repeat(4) {
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .height(18.dp)
-                                        .skeleton(RoundedCornerShape(9.dp))
-                                        .shimmer(spec, enabled = loading),
-                                )
-                            }
-                        }
+                BackHandler(enabled = openTitle != null) { openTitle = null }
+                AnimatedContent(openTitle, transitionSpec = { fadeIn() togetherWith fadeOut() }) { title ->
+                    val page = Pages.find { it.title == title }
+                    if (page != null) {
+                        Page(page) { openTitle = null }
+                    } else {
+                        Home(
+                            oldAndroid = oldAndroid,
+                            onOldAndroid = { oldAndroid = it },
+                            lessMotion = lessMotion,
+                            onLessMotion = { lessMotion = it },
+                            onOpen = { openTitle = it.title },
+                        )
                     }
-
-                    Label("Loading")
-                    Switch(checked = loading, onCheckedChange = { loading = it })
-
-                    Label("Angle  ${angle.toInt()}°")
-                    Slider(
-                        value = angle,
-                        onValueChange = { angle = it },
-                        valueRange = -60f..60f,
-                    )
-
-                    Label("Period  ${periodMs.toInt()} ms")
-                    Slider(
-                        value = periodMs,
-                        onValueChange = { periodMs = it },
-                        valueRange = 400f..3000f,
-                    )
-
-                    Label("Ambient — pure graphicsLayer, near-free")
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .skeleton(RoundedCornerShape(16.dp))
-                            .breathing(),
-                    )
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .skeleton(RoundedCornerShape(16.dp))
-                            .pulse(),
-                    )
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .skeleton(RoundedCornerShape(16.dp))
-                            .floating(),
-                    )
-
-                    PressScaleSection()
-
-                    Spacer(Modifier.height(48.dp))
                 }
             }
         }
     }
 }
 
-@OptIn(ExperimentalGlintApi::class)
 @Composable
-private fun PressScaleSection() {
-    var pressedScale by remember { mutableFloatStateOf(0.96f) }
-    var enabled by remember { mutableStateOf(true) }
-    val interactions = remember { MutableInteractionSource() }
-
-    Label("Press scale — press and hold")
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(72.dp)
-            .pressScale(interactions, pressedScale = pressedScale, enabled = enabled)
-            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(16.dp))
-            .clickable(interactionSource = interactions, indication = null) {},
-        contentAlignment = Alignment.Center,
+private fun Home(
+    oldAndroid: Boolean,
+    onOldAndroid: (Boolean) -> Unit,
+    lessMotion: Boolean,
+    onLessMotion: (Boolean) -> Unit,
+    onOpen: (DemoPage) -> Unit,
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 150.dp),
+        modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+        contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Press me", color = MaterialTheme.colorScheme.onPrimary)
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Glint", style = MaterialTheme.typography.displaySmall)
+                Text("${Pages.size} effects, one codebase.", color = Brand.Muted)
+                SwitchSetting("Show the look on older Android", oldAndroid, onOldAndroid)
+                SwitchSetting("Reduce motion", lessMotion, onLessMotion)
+            }
+        }
+        DemoGroup.entries.forEach { group ->
+            val pages = Pages.filter { it.group == group }
+            if (pages.isEmpty()) return@forEach
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    text = group.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+            }
+            items(pages, key = { it.title }) { Card(it) { onOpen(it) } }
+        }
     }
-
-    Label("Pressed scale  ${(pressedScale * 100).toInt()}%")
-    Slider(
-        value = pressedScale,
-        onValueChange = { pressedScale = it },
-        valueRange = 0.8f..1.1f,
-    )
-
-    Label("Press scale enabled")
-    Switch(checked = enabled, onCheckedChange = { enabled = it })
 }
 
 @Composable
-private fun Label(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp),
-    )
+private fun Card(
+    page: DemoPage,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(Brand.Surface)
+            .clickable(onClick = onClick),
+    ) {
+        Box(Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(20.dp)), Alignment.Center) {
+            page.thumbnail(this)
+        }
+        Text(
+            text = page.title,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+        )
+    }
 }
+
+@Composable
+private fun Page(
+    page: DemoPage,
+    onBack: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .safeDrawingPadding()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        Text(
+            text = "‹ All effects",
+            color = Brand.Primary,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onBack).padding(8.dp),
+        )
+        Text(page.title, style = MaterialTheme.typography.headlineMedium)
+        Text(page.line, color = Brand.Muted)
+        page.content(this)
+    }
+}
+
+private val BrandColors =
+    darkColorScheme(
+        primary = Brand.Primary,
+        onPrimary = Brand.Ink,
+        background = Brand.Ink,
+        onBackground = Brand.Text,
+        surface = Brand.Ink,
+        onSurface = Brand.Text,
+        surfaceContainerHighest = Brand.Line,
+        outline = Brand.Muted,
+    )

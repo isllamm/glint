@@ -7,6 +7,31 @@ public final class dev/glint/compose/loading/AmbientKt {
 	public static synthetic fun pulse-exY8QGI$default (Landroidx/compose/ui/Modifier;FJZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
+public final class dev/glint/compose/loading/AutoSkeletonDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/loading/AutoSkeletonDefaults;
+	public final fun getSpec ()Ldev/glint/compose/loading/AutoSkeletonSpec;
+}
+
+public final class dev/glint/compose/loading/AutoSkeletonKt {
+	public static final fun AutoSkeleton (ZLandroidx/compose/ui/Modifier;Ldev/glint/compose/loading/AutoSkeletonSpec;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/glint/compose/loading/AutoSkeletonSpec {
+	public static final field $stable I
+	public synthetic fun <init> (JFLdev/glint/compose/loading/ShimmerSpec;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JFLdev/glint/compose/loading/ShimmerSpec;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-dFZ2pds (JFLdev/glint/compose/loading/ShimmerSpec;J)Ldev/glint/compose/loading/AutoSkeletonSpec;
+	public static synthetic fun copy-dFZ2pds$default (Ldev/glint/compose/loading/AutoSkeletonSpec;JFLdev/glint/compose/loading/ShimmerSpec;JILjava/lang/Object;)Ldev/glint/compose/loading/AutoSkeletonSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getCornerRadius-D9Ej5fM ()F
+	public final fun getFade-UwyO8pc ()J
+	public final fun getShimmer ()Ldev/glint/compose/loading/ShimmerSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/glint/compose/loading/ShimmerDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Ldev/glint/compose/loading/ShimmerDefaults;
@@ -53,6 +78,18 @@ public final class dev/glint/compose/loading/SkeletonDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Ldev/glint/compose/loading/SkeletonDefaults;
 	public final fun getPlaceholderColor-0d7_KjU ()J
+}
+
+public final class dev/glint/compose/loading/SkeletonHint : java/lang/Enum {
+	public static final field Hide Ldev/glint/compose/loading/SkeletonHint;
+	public static final field OneBlock Ldev/glint/compose/loading/SkeletonHint;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/glint/compose/loading/SkeletonHint;
+	public static fun values ()[Ldev/glint/compose/loading/SkeletonHint;
+}
+
+public final class dev/glint/compose/loading/SkeletonHintKt {
+	public static final fun skeletonHint (Landroidx/compose/ui/Modifier;Ldev/glint/compose/loading/SkeletonHint;)Landroidx/compose/ui/Modifier;
 }
 
 public final class dev/glint/compose/loading/SkeletonKt {
