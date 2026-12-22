@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -34,11 +37,16 @@ jobs:
       - run: ./gradlew publishToMavenLocal --stacktrace
       - name: Compose stability report
         run: ./gradlew :glint-core:assembleDebug :glint-loading:assembleDebug
+      # The compiler puts a colon in every report name (glint-root:glint-core-classes.txt)
+      # and upload-artifact rejects colons, so upload one archive instead of loose files.
+      - name: Pack the reports
+        if: always()
+        run: find . -path '*/build/compose-reports/*' -type f -print0 | tar -czf compose-reports.tgz --null -T -
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: compose-reports
-          path: '**/build/compose-reports/**'
+          path: compose-reports.tgz
 
   # macOS minutes bill at roughly 10x Linux and iOS is now half the matrix, so
   # drafts get compile-only and full simulator tests wait for ready-for-review.
@@ -56,6 +64,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Compile iOS targets
         run: ./gradlew compileKotlinIosSimulatorArm64 compileKotlinIosArm64 --stacktrace
+      # The Xcode project is not checked in, so nothing else would notice this breaking.
+      - name: Link the iOS demo framework
+        if: github.event.pull_request.draft == false
+        run: ./gradlew :demo:shared:linkDebugFrameworkIosSimulatorArm64 --stacktrace
       - name: Simulator tests
         if: github.event.pull_request.draft == false
         run: ./gradlew iosSimulatorArm64Test --stacktrace
