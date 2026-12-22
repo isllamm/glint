@@ -21,7 +21,7 @@ What becomes what:
 
 | On your screen | In the skeleton |
 |---|---|
-| Text | One bar per line, the last one shorter |
+| Text | One bar per line, the last one shorter. The lines are counted from the size of the text, so with a special line height a long text can get a bar more or less |
 | Images and icons | A block in the same shape |
 | Buttons, chips, badges, avatars with initials | One block in the same shape |
 | Cards and backgrounds | Stay as they are, with their real color, border and shadow |

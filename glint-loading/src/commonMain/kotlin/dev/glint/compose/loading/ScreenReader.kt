@@ -519,6 +519,9 @@ internal data class Lines(
 /**
  * Works out the lines of a text from the only three numbers its layout shares: how tall it is, and
  * where its first and last lines stand.
+ *
+ * With a line height that does not match the font, the same three numbers can belong to different texts.
+ * Then the count is a guess that can be off by a line or two, but the lines never leave the text.
  */
 internal fun linesOf(
     height: Int,
@@ -530,7 +533,7 @@ internal fun linesOf(
     val exact = (height - between).coerceAtLeast(1f)
     val typical = (firstBaseline / BASELINE_IN_LINE).coerceAtLeast(1f)
     if (exact <= typical * 1.6f) {
-        // Letters can be taller than their line. Then this is more than one line, and only the count is right.
+        // Letters can be taller than their line. Then `exact` is too much for one line, so share the height.
         val count = (height / exact).roundToInt().coerceAtLeast(1)
         return Lines(count, height / count.toFloat())
     }
