@@ -529,7 +529,11 @@ internal fun linesOf(
     val between = (lastBaseline - firstBaseline).toFloat()
     val exact = (height - between).coerceAtLeast(1f)
     val typical = (firstBaseline / BASELINE_IN_LINE).coerceAtLeast(1f)
-    if (exact <= typical * 1.6f) return Lines((height / exact).roundToInt().coerceAtLeast(1), exact)
+    if (exact <= typical * 1.6f) {
+        // Letters can be taller than their line. Then this is more than one line, and only the count is right.
+        val count = (height / exact).roundToInt().coerceAtLeast(1)
+        return Lines(count, height / count.toFloat())
+    }
 
     // The box is taller than its text, for example with a fixed height. Go by the letters.
     val count = (between / typical).roundToInt() + 1

@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import dev.glint.checks.Frame
 import dev.glint.checks.Page
 import dev.glint.checks.checkLoopingEffect
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -169,6 +170,24 @@ class AutoSkeletonPixelTest {
                 assertEquals(Color.Green, page.colorAt(nearStart, 60f), "last line, start, rtl=$rtl")
                 assertEquals(Color.Black, page.colorAt(nearEnd, 60f), "last line, end, rtl=$rtl")
             }
+        }
+    }
+
+    /** Many fonts, Arabic ones above all, are taller than the line height that a design gives them. */
+    @Test
+    fun barsStayInsideTextWithTightLines() {
+        Page {
+            AutoSkeleton(loading = true, spec = plain) {
+                BasicText("first\nsecond\nthird", Modifier.width(120.dp), sample.copy(lineHeight = 20.sp))
+            }
+        }.use { page ->
+            val frame = page.frames(count = 1).last()
+            val x = (page.bounds.left + 10 * Page.Scale).roundToInt()
+            val green = (0 until frame.height).filter { frame.colorAt(x, it) == Color.Green }
+            assertEquals(3, green.count { it - 1 !in green }, "bars")
+            val above = green.first() - page.bounds.top
+            val below = page.bounds.bottom - 1 - green.last()
+            assertTrue(abs(above - below) <= 2f, "$above pixels above the first bar, $below below the last one")
         }
     }
 

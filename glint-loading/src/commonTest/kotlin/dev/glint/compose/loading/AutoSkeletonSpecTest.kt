@@ -65,6 +65,8 @@ class AutoSkeletonSpecTest {
         assertEquals(Lines(1, 24f), linesOf(height = 24, firstBaseline = 19, lastBaseline = 19))
         // Generous line height: the letters sit low, but it is still one line.
         assertEquals(1, linesOf(height = 40, firstBaseline = 26, lastBaseline = 26).count)
+        // Noto Sans in 20 sp with lines of 24 sp. The first and the last line stick out of their 24.
+        assertEquals(Lines(3, 25f), linesOf(height = 75, firstBaseline = 21, lastBaseline = 69))
     }
 
     @Test

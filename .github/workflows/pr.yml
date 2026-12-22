@@ -32,13 +32,13 @@ jobs:
       - run: ./gradlew apiCheck --stacktrace
       - name: Every effect is documented
         run: .github/scripts/check-docs.sh
-      - run: ./gradlew assembleDebug allTests --stacktrace
+      - run: ./gradlew assembleDebug allTests --continue --stacktrace
       # The drawing tests check Arabic letters too. Without a font that has them they would see boxes.
       - name: Install fonts
         run: sudo apt-get update -qq && sudo apt-get install -yqq --no-install-recommends fonts-noto-core libgl1
       # Draws every effect without a phone and checks the pixels. The flag adds a desktop target
       # that apiCheck and publishing must never see, so this is a step of its own.
-      - run: ./gradlew -Pglint.golden goldenTest :tools:checks:test :tools:previews:classes --stacktrace
+      - run: ./gradlew -Pglint.golden goldenTest :tools:checks:test :tools:previews:classes --continue --stacktrace
       # Publication is its own failure surface: the POM was missing the <name> and
       # <description> that Maven Central requires, and every other gate passed anyway.
       # Cheap here, permanent if discovered at upload time.
