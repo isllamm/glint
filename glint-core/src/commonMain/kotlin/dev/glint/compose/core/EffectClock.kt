@@ -15,6 +15,7 @@
  */
 package dev.glint.compose.core
 
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.floor
 import kotlin.time.Duration
 
@@ -59,18 +60,26 @@ public class SharedEffectClock {
     private var dispatching: Boolean = false
     private var listenersChangedDuringDispatch: Boolean = false
 
+    /**
+     * Whether anything is listening, so the driver can sleep when nothing is. Written only
+     * when a listener comes or goes, never per frame.
+     */
+    internal val hasListeners: MutableStateFlow<Boolean> = MutableStateFlow(false)
+
     public var frameTimeNanos: Long = 0L
         private set
 
     public fun addListener(listener: (Long) -> Unit) {
         if (dispatching) listenersChangedDuringDispatch = true
         listeners += listener
+        hasListeners.value = true
         if (frameTimeNanos != 0L) listener(frameTimeNanos)
     }
 
     public fun removeListener(listener: (Long) -> Unit) {
         if (dispatching) listenersChangedDuringDispatch = true
         listeners -= listener
+        hasListeners.value = listeners.isNotEmpty()
     }
 
     internal fun onFrame(nanos: Long) {

@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.flow.collectLatest
 
 /**
  * A clock shared by every effect beneath a grouping composable, or `null` when an
@@ -40,14 +41,20 @@ public val LocalSharedEffectClock: ProvidableCompositionLocal<SharedEffectClock?
  * Despite living in composition, this costs **zero recompositions per frame**: the
  * frame callback writes a plain `Long` and invokes listeners, none of which touch
  * snapshot state.
+ *
+ * The clock only ticks while something listens. When every effect beneath it is disabled,
+ * off-screen or stopped by reduced motion, it asks for no frames at all, so the screen can
+ * go idle. A plain `while (true)` here would keep the display awake for nothing.
  */
 @ExperimentalGlintApi
 @Composable
 public fun rememberSharedEffectClock(): SharedEffectClock {
     val clock = remember { SharedEffectClock() }
     LaunchedEffect(clock) {
-        while (true) {
-            withInfiniteAnimationFrameNanos { nanos -> clock.onFrame(nanos) }
+        clock.hasListeners.collectLatest { active ->
+            while (active) {
+                withInfiniteAnimationFrameNanos { nanos -> clock.onFrame(nanos) }
+            }
         }
     }
     return clock

@@ -21,6 +21,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.node.DrawModifierNode
@@ -55,8 +56,12 @@ import kotlin.math.sqrt
  * and a remeasure of the subtree. `enabled = loading` keeps one stable node that
  * simply stops drawing — a measurable difference in a `LazyColumn` (DESIGN §2.2).
  *
- * Costs zero recompositions per frame, is RTL-correct, and holds a flat mid-sweep
- * tint when the OS reduced-motion setting is on.
+ * The highlight never leaves this element's bounds. It fills the whole rectangle,
+ * though, so to follow a rounded shape put [skeleton] (which clips to its shape) or
+ * `Modifier.clip(shape)` *before* `shimmer` in the chain.
+ *
+ * Costs zero recompositions per frame, is RTL-correct, and holds the highlight still in
+ * the middle of its sweep when the OS reduced-motion setting is on.
  */
 @ExperimentalGlintApi
 public fun Modifier.shimmer(enabled: Boolean = true): Modifier = shimmer(ShimmerDefaults.Spec, enabled)
@@ -132,9 +137,8 @@ private class ShimmerNode(
                 newSpec.phaseOffset != spec.phaseOffset
         spec = newSpec
         enabled = newEnabled
-        // No cache.invalidate() here: ShimmerBrushCache already keys on band width and
-        // colors, so it rebuilds exactly when it must. Clearing unconditionally threw
-        // away a still-valid brush after every unrelated update.
+        // The brush cache is left alone: it already keys on band width and colors, so it
+        // rebuilds exactly when it must.
         if (needsRestart) restart() else invalidateDraw()
     }
 
@@ -152,23 +156,29 @@ private class ShimmerNode(
         val brush = cache.brush(spec, band)
 
         val progress = sweepProgress(phase, spec.direction, rtl)
-        val travel = diagonal + band
-        val x = -band + progress * travel
+        val x = sweepOffset(progress, width, diagonal, band)
         val angle = sweepAngle(spec.angle, rtl)
 
         // Zero-allocation sweep: the brush is cached and never rebuilt, so instead
         // of moving the gradient we move the *coordinate system* and compensate the
         // rect's origin. Visually the rect is pinned and the highlight travels.
+        //
+        // The rect is a diagonal-sized square so that it still covers the element after
+        // rotation, which makes it far bigger than the element itself: for a wide, short
+        // row it is as tall as the row is wide. Compose does not clip drawing to bounds,
+        // so without clipRect the highlight paints over the neighbours.
         val inset = (diagonal - width) / 2f
         val insetY = (diagonal - height) / 2f
-        rotate(degrees = angle, pivot = Offset(width / 2f, height / 2f)) {
-            translate(left = x) {
-                drawRect(
-                    brush = brush,
-                    topLeft = Offset(-x - inset, -insetY),
-                    size = Size(diagonal, diagonal),
-                    blendMode = spec.blendMode,
-                )
+        clipRect {
+            rotate(degrees = angle, pivot = Offset(width / 2f, height / 2f)) {
+                translate(left = x) {
+                    drawRect(
+                        brush = brush,
+                        topLeft = Offset(-x - inset, -insetY),
+                        size = Size(diagonal, diagonal),
+                        blendMode = spec.blendMode,
+                    )
+                }
             }
         }
     }
@@ -191,6 +201,24 @@ internal fun sweepProgress(
     return if (forward) phase else 1f - phase
 }
 
+/**
+ * Left edge of the highlight band at [progress], measured from the element's left edge.
+ *
+ * The band has to cross the whole diagonal-sized square that gets drawn, and that square
+ * is centred on the element, so it starts `(diagonal - width) / 2` to the *left* of it.
+ * Leaving that term out is invisible on a wide row but shifts the sweep on anything
+ * squarer: the band pops in part-way across, then spends the end of the cycle off-screen.
+ */
+internal fun sweepOffset(
+    progress: Float,
+    width: Float,
+    diagonal: Float,
+    band: Float,
+): Float {
+    val squareLeft = (width - diagonal) / 2f
+    return squareLeft - band + progress * (diagonal + band)
+}
+
 /** The sweep angle, mirrored under RTL. See [sweepProgress]. */
 internal fun sweepAngle(angle: Float, rtl: Boolean): Float = if (rtl) -angle else angle
 
@@ -207,12 +235,6 @@ private class ShimmerBrushCache {
     private var cachedBand: Float = Float.NaN
     private var cachedColors: List<androidx.compose.ui.graphics.Color>? = null
     private var cached: Brush? = null
-
-    fun invalidate() {
-        cached = null
-        cachedColors = null
-        cachedBand = Float.NaN
-    }
 
     fun brush(spec: ShimmerSpec, band: Float): Brush {
         val hit = cached
