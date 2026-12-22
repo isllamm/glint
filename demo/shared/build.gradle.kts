@@ -8,6 +8,16 @@ kotlin {
     // `glint.kmp` turns on for the library modules is just noise here.
     explicitApi = org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode.Disabled
 
+    // What the Xcode app imports as `shared`. Declared here rather than in `glint.kmp`
+    // because the published modules ship klibs, never a framework.
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "shared"
+            isStatic = true
+            binaryOption("bundleId", "dev.glint.demo.shared")
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(projects.glint)

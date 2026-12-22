@@ -1,6 +1,6 @@
 site_name: Glint
 site_description: Beautiful, 60fps effects for Compose on Android and iOS.
-repo_url: https://github.com/glint-compose/glint
+repo_url: https://github.com/isllamm/glint
 
 theme:
   name: material
