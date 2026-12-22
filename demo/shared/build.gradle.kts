@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+
 plugins {
     id("glint.kmp")
     id("glint.compose")
@@ -10,8 +12,14 @@ kotlin {
 
     // What the Xcode app imports as `shared`. Declared here rather than in `glint.kmp`
     // because the published modules ship klibs, never a framework.
+    //
+    // `./gradlew build` links every declared framework, and a release link takes minutes.
+    // Xcode sets CONFIGURATION, so the release one exists only when Xcode asks for it.
+    val xcodeWantsRelease =
+        providers.environmentVariable("CONFIGURATION").orNull.orEmpty().contains("release", ignoreCase = true)
+    val frameworkType = if (xcodeWantsRelease) NativeBuildType.RELEASE else NativeBuildType.DEBUG
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-        target.binaries.framework {
+        target.binaries.framework(listOf(frameworkType)) {
             baseName = "shared"
             isStatic = true
             binaryOption("bundleId", "dev.glint.demo.shared")
