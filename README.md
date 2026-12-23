@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/isllamm/glint/actions/workflows/pr.yml"><img src="https://github.com/isllamm/glint/actions/workflows/pr.yml/badge.svg?branch=main" alt="Build"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.isllamm/glint"><img src="https://img.shields.io/maven-central/v/io.github.isllamm/glint?label=Maven%20Central&color=blue" alt="Latest version on Maven Central"></a>
   <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?logo=android&logoColor=white" alt="Android 6 and newer">
   <img src="https://img.shields.io/badge/iOS-supported-000000?logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Compose%20Multiplatform-1.11-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform 1.11">

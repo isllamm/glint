@@ -34,17 +34,13 @@ you want to add an effect, read [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 A Mac is needed for anything with iOS in it.
 
-## Before the first release
+## Releases
 
-These need a decision or an account, so no script can do them:
+Glint is on [Maven Central](https://central.sonatype.com/artifact/io.github.isllamm/glint). To bring out the next
+version, follow "Releasing" in [`CONTRIBUTING.md`](CONTRIBUTING.md). The account and the secrets that
+`.github/workflows/publish.yml` needs are already set up.
 
-1. **Sign in at [central.sonatype.com](https://central.sonatype.com) with GitHub.** That proves that
-   `io.github.isllamm` is yours. This is the Maven group, and it can never change after the first release
-   without breaking everyone.
-2. **Add the signing and Maven Central secrets** that `.github/workflows/publish.yml` names.
-3. **Try the demo on real phones**, at least one iPhone with a 120 Hz screen and one slow Android phone. So far
-   everything was only tested on a simulator and an emulator.
-4. Then follow "Releasing" in `CONTRIBUTING.md`.
+The Maven group `io.github.isllamm` can never change without breaking everyone who uses Glint.
 
 ## Decisions worth knowing before you change them
 
@@ -68,6 +64,8 @@ flag it does not exist at all, so it can never be published or end up in the API
 
 ## Known gaps
 
+- **Not tried on real phones yet**, only on a simulator and an emulator. Try the demo on at least one iPhone with a
+  120 Hz screen and one slow Android phone.
 - **UI tests do not run on Android.** `runComposeUiTest` needs a UI host and the Android unit-test variant has
   none, so the build keeps those tests away from it. They run on the iOS simulator and on the desktop target.
 - **Android Lint prints Kotlin metadata errors** (`binary version 2.4.0, expected 2.2.0`), because AGP 8.13 brings
