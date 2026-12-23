@@ -218,7 +218,7 @@ holds still when asked, and it never recomposes on its own.
 ```kotlin
 // build.gradle.kts of your shared module
 commonMain.dependencies {
-    implementation("io.github.isllamm:glint:0.1.0")
+    implementation("io.github.isllamm:glint:0.1.1")
 }
 ```
 

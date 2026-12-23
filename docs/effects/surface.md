@@ -54,7 +54,7 @@ The card can also answer to the phone itself, the way a real foil card shines wh
 is a library of its own, because it reads a sensor:
 
 ```kotlin
-implementation("io.github.isllamm:glint-sensors:0.1.0")
+implementation("io.github.isllamm:glint-sensors:0.1.1")
 ```
 
 ```kotlin
