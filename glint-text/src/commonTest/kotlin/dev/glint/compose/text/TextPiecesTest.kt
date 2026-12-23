@@ -18,12 +18,14 @@ package dev.glint.compose.text
 import androidx.compose.ui.geometry.Rect
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.fail
 
 /**
- * Where a line ends the next one starts, and that must not make both of them one piece of text.
+ * What belongs to one piece of text. No test here can lay out text on Android, so all lines are made up.
  *
- * Only Android gets this wrong, and no test here can lay out text on Android. So these lines are
- * made up, and they are measured the way Android does it.
+ * The first tests are about the end of a line. The next line starts there, and Android then answers
+ * with both of them. The others are about lines with both Arabic and English words.
  */
 class TextPiecesTest {
     @Test
@@ -62,6 +64,71 @@ class TextPiecesTest {
         val page = AndroidPage("one two ", "three")
         assertEquals(Rect(0f, 0f, 40f, 20f), page.boxOf(0, 4))
         assertEquals(Rect(0f, 20f, 50f, 40f), page.boxOf(8, 13))
+    }
+
+    /** The full stop stands on the left of all English words, and so does the space after it. */
+    @Test
+    fun englishWordsInAnArabicLine() {
+        val line = MixedLine("قال ", "by the sea", ". ")
+        assertEquals(listOf("by "), line.pieces("by "))
+        assertEquals(listOf("sea", ". "), line.pieces("sea. "))
+        assertEquals(listOf(" sea", "."), line.pieces(" sea."))
+    }
+
+    /** The comma stands on the right of all Arabic words, and so does the space after it. */
+    @Test
+    fun arabicWordsInAnEnglishLine() {
+        val line = MixedLine("Say ", "نعم يا قمر", ", then")
+        assertEquals(listOf("يا "), line.pieces("يا "))
+        assertEquals(listOf("قمر", ", "), line.pieces("قمر, "))
+    }
+
+    /** The number stands on the left of the Arabic word, and the letter after it on the right. */
+    @Test
+    fun aNumberAfterAnArabicWordInAnEnglishLine() {
+        val line = MixedLine("The ", "جيل ", "5G phone")
+        assertEquals(listOf("5", "G "), line.pieces("5G "))
+    }
+
+    @Test
+    fun aLetterKeepsItsMarks() {
+        val line = MixedLine("Say ", "نَعَمْ", ", then")
+        assertEquals(listOf("نَعَمْ", ", "), line.pieces("نَعَمْ, "))
+    }
+
+    /** Nothing can stand in between there, and with a long text it takes time to ask. */
+    @Test
+    fun aLineWithOneDirectionIsNotCut() {
+        val text = "by 5G, at sea. "
+        val end = text.pieceEnd(0, text.length, rightToLeft = false, lineHasBothDirections = false) { fail() }
+        assertEquals(text.length, end)
+    }
+
+    /** The [parts] with Arabic letters run from right to left. The ones without any letters run like the first one. */
+    private class MixedLine(
+        private vararg val parts: String,
+    ) {
+        private val text = parts.joinToString("")
+
+        /** What [word] is cut into. */
+        fun pieces(word: String): List<String> {
+            val pieces = mutableListOf<String>()
+            var from = text.indexOf(word)
+            val end = from + word.length
+            while (from < end) {
+                val rightToLeft = runsRightToLeft(from)
+                val to = text.pieceEnd(from, end, rightToLeft, lineHasBothDirections = true, ::runsRightToLeft)
+                pieces += text.substring(from, to)
+                from = to
+            }
+            return pieces
+        }
+
+        private fun runsRightToLeft(index: Int): Boolean {
+            assertNotEquals(CharCategory.NON_SPACING_MARK, text[index].category, "it belongs to the letter before it")
+            val part = parts.indices.last { parts.take(it).sumOf(String::length) <= index }
+            return isRightToLeft(parts[part].firstOrNull { it.isLetter() } ?: text[0])
+        }
     }
 
     /** Every `Char` is 10 wide, every line is 20 high, and the page is 100 wide. */

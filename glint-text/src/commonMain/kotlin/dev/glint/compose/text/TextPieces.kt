@@ -24,8 +24,10 @@ import kotlin.math.min
 /**
  * Calls [visit] for every part of [start] until [end] that is one unbroken rectangle on screen.
  *
- * A word is normally one. It is more when it wraps, or when it mixes Arabic with Latin letters or
- * digits: those run in opposite directions, so another word can stand between its two halves.
+ * A word is normally one. It is more when it wraps, and it can be more in a line with both Arabic and
+ * Latin text. Those run in opposite directions, so other words can stand between two parts of a word.
+ * When an Arabic sentence ends with "by the sea.", the full stop is not next to "sea". It stands at
+ * the other end of the line, in front of "by".
  */
 internal inline fun TextLayoutResult.forEachPiece(
     start: Int,
@@ -39,19 +41,61 @@ internal inline fun TextLayoutResult.forEachPiece(
     while (from < visible) {
         val line = getLineForOffset(from)
         val lineEnd = getLineEnd(line).coerceAtLeast(from + 1)
-        val rightToLeft = getBidiRunDirection(from) == ResolvedTextDirection.Rtl
-        var to = from + 1
-        while (to < visible && to < lineEnd) {
-            val next = text[to]
-            // Spaces and marks go along with whatever is next to them.
-            if (next.isLetterOrDigit() && isRightToLeft(next) != rightToLeft) break
-            to++
-        }
+        val rightToLeft = runsRightToLeft(from)
+        val to =
+            text.pieceEnd(from, min(visible, lineEnd), rightToLeft, hasBothDirections(line)) { runsRightToLeft(it) }
         val box = boxOf(line, from, to)
         if (box.width > 0f) visit(line, from, to, rightToLeft, box)
         from = to
     }
 }
+
+/**
+ * Where the piece that starts at [from] ends, at [end] or before.
+ *
+ * Text that runs the other way can be somewhere else in the line, so it is another piece. A letter
+ * says which way it runs. A space or a mark does not, so [runsRightToLeft] has to ask the layout.
+ *
+ * What comes after a number can be somewhere else although it runs the same way: in an English line
+ * the 5 of "5G" goes to the left of the Arabic words before it, and the G to their right.
+ */
+internal inline fun CharSequence.pieceEnd(
+    from: Int,
+    end: Int,
+    rightToLeft: Boolean,
+    lineHasBothDirections: Boolean,
+    runsRightToLeft: (index: Int) -> Boolean,
+): Int {
+    // Never between a letter and its marks: they have one place on screen, and the marks alone have none.
+    var to = characterEnd(from)
+    while (to < end) {
+        val next = this[to]
+        val runsBack =
+            if (next.isLetterOrDigit()) {
+                isRightToLeft(next) != rightToLeft
+            } else {
+                lineHasBothDirections && runsRightToLeft(to) != rightToLeft
+            }
+        val isAfterNumber = lineHasBothDirections && this[to - 1].isDigit() && !next.isDigit()
+        if (runsBack || isAfterNumber) break
+        to = characterEnd(to)
+    }
+    return min(to, end)
+}
+
+/** True when some letters or digits in [line] do not run in the direction of its paragraph. */
+internal fun TextLayoutResult.hasBothDirections(line: Int): Boolean {
+    val text = layoutInput.text.text
+    val start = getLineStart(line)
+    val rightToLeft = getParagraphDirection(start) == ResolvedTextDirection.Rtl
+    // Only what can be seen: on Android the last line can go on until the end of a long text that is cut off.
+    val seen = start until getLineEnd(line, visibleEnd = true)
+    return seen.any { text[it].isLetterOrDigit() && isRightToLeft(text[it]) != rightToLeft }
+}
+
+/** Which way the text goes at [index]. Spaces and marks follow the letters around them. */
+internal fun TextLayoutResult.runsRightToLeft(index: Int): Boolean =
+    getBidiRunDirection(index) == ResolvedTextDirection.Rtl
 
 /** Where the text from [start] until [end] is on screen. All of it has to be in [line]. */
 internal fun TextLayoutResult.boxOf(

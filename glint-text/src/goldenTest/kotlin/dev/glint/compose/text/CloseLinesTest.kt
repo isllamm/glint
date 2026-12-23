@@ -145,6 +145,15 @@ class CloseLinesTest {
             " حج جوج وارجع",
         )
 
+    /** The full stop, the space or the number of a new word can stand on the other side of older words. */
+    @Test
+    fun whileWordsOfBothDirectionsArrive() {
+        assertArrives(Int.MAX_VALUE, "أول يوم take a long,", " quiet", " sail.", " وارجع before 15,", " أو")
+        assertArrives(Int.MAX_VALUE, "أول يوم take a long, ", "quiet ", "sail. ", "وارجع ", "before ", "15, ")
+        assertArrives(Int.MAX_VALUE, "Say السلام عليكم", " يا", " بلد,", " then", " شكرا", " جدا!")
+        assertArrives(Int.MAX_VALUE, "Say السلام عليكم ", "يا ", "بلد, ", "then ", "شكرا ", "جدا ")
+    }
+
     private fun assertArrives(maxLines: Int, vararg pieces: String) {
         val box = Modifier.size(200.dp, 190.dp)
         val style = white.copy(fontSize = 15.sp, lineHeight = 15.sp)
