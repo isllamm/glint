@@ -18,6 +18,7 @@ package dev.glint.compose.text
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -46,8 +47,62 @@ internal inline fun TextLayoutResult.forEachPiece(
             if (next.isLetterOrDigit() && isRightToLeft(next) != rightToLeft) break
             to++
         }
-        val box = getPathForRange(from, to).getBounds()
+        val box = boxOf(line, from, to)
         if (box.width > 0f) visit(line, from, to, rightToLeft, box)
         from = to
     }
+}
+
+/** Where the text from [start] until [end] is on screen. All of it has to be in [line]. */
+internal fun TextLayoutResult.boxOf(
+    line: Int,
+    start: Int,
+    end: Int,
+): Rect =
+    boxInLine(
+        text = layoutInput.text.text,
+        start = start,
+        end = end,
+        visibleEnd = getLineEnd(line, visibleEnd = true),
+        lineHeight = multiParagraph.getLineHeight(line),
+        boxOf = { from, to -> getPathForRange(from, to).getBounds() },
+        boxOfOne = { getBoundingBox(it) },
+    )
+
+/**
+ * Where a part of one line is, without anything of the next line.
+ *
+ * Where a line ends the next one starts. When Android is asked where the text up to that point is,
+ * it answers with all of both lines. iOS answers with only the text, so there the first answer stays.
+ *
+ * @param visibleEnd where the line ends without the space or the line break at its end.
+ * @param boxOf asks where a part of the text is, and [boxOfOne] where the character at an index is.
+ */
+internal inline fun boxInLine(
+    text: CharSequence,
+    start: Int,
+    end: Int,
+    visibleEnd: Int,
+    lineHeight: Float,
+    boxOf: (from: Int, to: Int) -> Rect,
+    boxOfOne: (index: Int) -> Rect,
+): Rect {
+    var box = boxOf(start, end)
+    if (box.height > lineHeight + 1f) {
+        // Nobody can see the space at the end, and without it the text does not reach the next line.
+        val seen = min(end, visibleEnd)
+        box = if (seen > start) boxOf(start, seen) else Rect.Zero
+        if (box.height > lineHeight + 1f) {
+            // It still does, because this line ends in the middle of a word. The answer for a single
+            // character is always right on Android, so the last one is asked for on its own.
+            var last = start
+            while (text.characterEnd(last) < seen) last = text.characterEnd(last)
+            box = boxOfOne(last)
+            if (last > start) {
+                val before = boxOf(start, last)
+                box = Rect(min(before.left, box.left), box.top, max(before.right, box.right), box.bottom)
+            }
+        }
+    }
+    return box
 }

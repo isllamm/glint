@@ -91,7 +91,7 @@ internal class TypedArea {
             return
         }
         lines[character] = layout.getLineForOffset(start)
-        val box = layout.getPathForRange(start, end).getBounds()
+        val box = layout.boxOf(lines[character], start, end)
         if (box.width > 0f) {
             val rightToLeft = layout.getBidiRunDirection(start) == ResolvedTextDirection.Rtl
             // Whole pixels, because half a pixel is enough to let a thin line of the next letter through.
@@ -100,7 +100,7 @@ internal class TypedArea {
             starts[character] = if (rightToLeft) right else left
             ends[character] = if (rightToLeft) left else right
         } else {
-            // An invisible sign. The cursor stays where it was.
+            // An invisible sign, or on Android the space at the end of a line. The cursor stays where it was.
             val before = character - 1
             starts[character] = if (before >= first) ends[before] else layout.getLineLeft(lines[character])
             ends[character] = starts[character]
