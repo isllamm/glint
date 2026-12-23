@@ -18,27 +18,7 @@ package dev.glint.compose.text
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
-import androidx.compose.ui.unit.isSpecified
 import kotlin.math.min
-import kotlin.math.round
-
-/**
- * Where to cut between [line] and the one below it, so that both keep all of their ink.
- *
- * A line is as tall as its font needs until somebody sets a line height. Then deep letters, such
- * as the Arabic ج and ع, hang into the line below. The cut moves down with them.
- *
- * Always a whole pixel. What is drawn above and below the cut then meets without a seam.
- */
-internal fun TextLayoutResult.cutBelow(line: Int): Float {
-    val bottom = getLineBottom(line)
-    if (line >= lineCount - 1 || !layoutInput.style.lineHeight.isSpecified) return round(bottom)
-    val smaller = min(bottom - getLineTop(line), getLineBottom(line + 1) - getLineTop(line + 1))
-    return round(bottom + HANGING_INK * smaller)
-}
-
-/** How much of a line's height the deepest letters reach below it once a line height is set. */
-private const val HANGING_INK = 0.12f
 
 /**
  * Calls [visit] for every part of [start] until [end] that is one unbroken rectangle on screen.

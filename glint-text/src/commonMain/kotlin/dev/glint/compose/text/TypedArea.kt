@@ -15,12 +15,12 @@
  */
 package dev.glint.compose.text
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.ResolvedTextDirection
 import kotlin.math.abs
 import kotlin.math.max
@@ -32,6 +32,7 @@ import kotlin.math.round
  * decides how much of them can be seen, so joined letters are joined from the start.
  */
 internal class TypedArea {
+    private val pictures = LinePictures()
     private val outline = Path()
     private val eraser = SoftEraser()
     private val layerPaint = Paint()
@@ -48,6 +49,7 @@ internal class TypedArea {
 
     fun forget() {
         layout = null
+        pictures.forget()
     }
 
     /** Finds out where everything up to [character] is. */
@@ -123,42 +125,53 @@ internal class TypedArea {
         plan: TypingPlan,
         character: Int,
         time: Float,
+        style: TextStyle,
     ) {
-        val text = checkNotNull(layout)
+        pictures.update(checkNotNull(layout))
         // The ink of the last few letters is still developing.
         var fresh = character + 1
         while (fresh > first && time < plan.doneAt(fresh - 1) + TypingPlan.Develop) fresh--
 
-        val room = text.getLineBottom(0) - text.getLineTop(0)
         val line = lines[character]
         val firstLine = min(line, if (fresh <= character) lines[fresh] else line)
-        val top = if (firstLine == 0) -room else text.cutBelow(firstLine - 1)
+        with(pictures) { drawLinesBefore(firstLine, style) }
+        for (at in firstLine..line) drawLine(at, plan, fresh, character, time, style)
+    }
+
+    /** Draws what is there of [line]. The characters from [fresh] on are still developing. */
+    private fun ContentDrawScope.drawLine(
+        line: Int,
+        plan: TypingPlan,
+        fresh: Int,
+        character: Int,
+        time: Float,
+        style: TextStyle,
+    ) {
+        val room = pictures.room
+        val top = pictures.topOf(line)
+        val bottom = pictures.bottomOf(line)
+        outline.rewind()
+        if (line < lines[character]) add(-room, top, size.width + room, bottom) else trace(line, character, top, bottom)
         val canvas = drawContext.canvas
-        if (firstLine > 0) {
-            canvas.save()
-            canvas.clipRect(-room, -room, size.width + room, top)
-            drawContent()
-            canvas.restore()
-        }
-        trace(text, firstLine, character, room, size.width, size.height)
         canvas.save()
         canvas.clipPath(outline)
         if (fresh > character) {
-            drawContent()
+            with(pictures) { drawPicture(pictureOf(line), style) }
         } else {
-            canvas.saveLayer(layer(top, size.width, size.height, room), layerPaint)
-            drawContent()
+            canvas.saveLayer(layer(room), layerPaint)
+            with(pictures) { drawPicture(pictureOf(line), style) }
+            eraser.top = top
+            eraser.bottom = bottom
             for (at in fresh..character) {
-                eraser.top = topOf(text, lines[at], room)
-                eraser.bottom = bottomOf(text, lines[at], room, size.height)
+                if (lines[at] != line) continue
                 eraser.erase(
                     canvas = canvas,
                     start = starts[at],
                     end = ends[at],
                     startAge = (time - plan.timeOf(at)) / TypingPlan.Develop,
                     endAge = (time - plan.doneAt(at)) / TypingPlan.Develop,
-                    before = if (opens(text, lines[at], starts[at])) room else 0f,
-                    after = if (opens(text, lines[at], ends[at])) room else 0f,
+                    before = if (opens(line, starts[at])) room else 0f,
+                    after = if (opens(line, ends[at])) room else 0f,
                 )
             }
             canvas.restore()
@@ -166,23 +179,15 @@ internal class TypedArea {
         canvas.restore()
     }
 
-    /** Puts the outline around all typed characters from [firstLine] until [character]. */
+    /** Puts the outline around everything that has been typed of [line], until [character]. */
     private fun trace(
-        text: TextLayoutResult,
-        firstLine: Int,
+        line: Int,
         character: Int,
-        room: Float,
-        width: Float,
-        height: Float,
+        top: Float,
+        bottom: Float,
     ) {
-        outline.rewind()
-        val line = lines[character]
-        val top = topOf(text, line, room)
-        if (firstLine < line) add(-room, topOf(text, firstLine, room), width + room, top)
-
         var at = character
         while (at > first && lines[at - 1] == line) at--
-        val bottom = bottomOf(text, line, room, height)
         // Neighbors become one rectangle. There is more than one when directions mix.
         var left = min(starts[at], ends[at])
         var right = max(starts[at], ends[at])
@@ -190,7 +195,7 @@ internal class TypedArea {
             val nextLeft = min(starts[at], ends[at])
             val nextRight = max(starts[at], ends[at])
             if (abs(nextLeft - right) >= 1f && abs(nextRight - left) >= 1f) {
-                addStretch(text, line, left, right, top, bottom)
+                addStretch(line, left, right, top, bottom)
                 left = nextLeft
                 right = nextRight
             } else {
@@ -198,11 +203,10 @@ internal class TypedArea {
                 right = max(right, nextRight)
             }
         }
-        addStretch(text, line, left, right, top, bottom)
+        addStretch(line, left, right, top, bottom)
     }
 
     private fun addStretch(
-        text: TextLayoutResult,
         line: Int,
         left: Float,
         right: Float,
@@ -210,11 +214,11 @@ internal class TypedArea {
         bottom: Float,
     ) {
         if (left == right) return
-        val room = bottom - top
+        val room = pictures.room
         add(
-            left = if (opens(text, line, left)) left - room else left,
+            left = if (opens(line, left)) left - room else left,
             top = top,
-            right = if (opens(text, line, right)) right + room else right,
+            right = if (opens(line, right)) right + room else right,
             bottom = bottom,
         )
     }
@@ -233,35 +237,16 @@ internal class TypedArea {
     }
 
     /** True at both ends of a line. Only ink that hangs out is beyond them, so none has to be cut. */
-    private fun opens(
-        text: TextLayoutResult,
-        line: Int,
-        x: Float,
-    ): Boolean = x <= text.getLineLeft(line) + 0.5f || x >= text.getLineRight(line) - 0.5f
+    private fun opens(line: Int, x: Float): Boolean {
+        val text = checkNotNull(layout)
+        return x <= text.getLineLeft(line) + 0.5f || x >= text.getLineRight(line) - 0.5f
+    }
 
-    private fun topOf(
-        text: TextLayoutResult,
-        line: Int,
-        room: Float,
-    ): Float = if (line == 0) -room else text.cutBelow(line - 1)
-
-    private fun bottomOf(
-        text: TextLayoutResult,
-        line: Int,
-        room: Float,
-        height: Float,
-    ): Float = if (line == text.lineCount - 1) height + room else text.cutBelow(line)
-
-    private fun layer(
-        top: Float,
-        width: Float,
-        height: Float,
-        room: Float,
-    ): Rect {
-        val right = width + room
-        val bottom = height + room
-        if (layer.topLeft != Offset(-room, top) || layer.bottomRight != Offset(right, bottom)) {
-            layer = Rect(-room, top, right, bottom)
+    private fun ContentDrawScope.layer(room: Float): Rect {
+        val right = size.width + room
+        val bottom = size.height + room
+        if (layer.left != -room || layer.right != right || layer.bottom != bottom) {
+            layer = Rect(-room, -room, right, bottom)
         }
         return layer
     }

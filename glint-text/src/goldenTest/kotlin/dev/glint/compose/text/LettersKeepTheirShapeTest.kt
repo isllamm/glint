@@ -86,17 +86,18 @@ class LettersKeepTheirShapeTest {
             assertEquals(0, stray, "\"$text\" shows $stray pixels that are not in the finished text")
         }
     }
+}
 
-    private fun strayInk(frame: Frame, finished: Frame): Int {
-        var count = 0
-        for (y in 0 until frame.height) {
-            for (x in 0 until frame.width) {
-                // Layers round a little.
-                if (frame.colorAt(x, y).red > finished.colorAt(x, y).red + 0.02f) count++
-            }
+/** How many pixels of white ink are in [frame] but not in [finished]. */
+internal fun strayInk(frame: Frame, finished: Frame): Int {
+    var count = 0
+    for (y in 0 until frame.height) {
+        for (x in 0 until frame.width) {
+            // Layers round a little.
+            if (frame.colorAt(x, y).red > finished.colorAt(x, y).red + 0.02f) count++
         }
-        return count
     }
+    return count
 }
 
 /** What [content] looks like when it is left alone for a while. */

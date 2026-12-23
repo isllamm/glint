@@ -37,6 +37,7 @@ import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.core.OneShotEffectNode
 import dev.glint.compose.core.prefersReducedMotion
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.time.DurationUnit
 
 /**
@@ -92,10 +93,11 @@ public fun StreamingText(
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
 ) {
     val holder = remember { LayoutHolder() }
+    val directed = remember(style) { style.withOwnDirection() }
     BasicText(
         text = text,
-        modifier = modifier then StreamingTextElement(text.text, spec, holder),
-        style = remember(style) { style.withOwnDirection() },
+        modifier = modifier then StreamingTextElement(text.text, directed, spec, holder),
+        style = directed,
         onTextLayout =
             remember(holder, onTextLayout) {
                 { result: TextLayoutResult ->
@@ -119,17 +121,18 @@ internal fun TextStyle.withOwnDirection(): TextStyle =
 
 private class StreamingTextElement(
     private val text: String,
+    private val style: TextStyle,
     private val spec: StreamingTextSpec,
     private val holder: LayoutHolder,
 ) : ModifierNodeElement<StreamingTextNode>() {
-    override fun create() = StreamingTextNode(text, spec, holder)
+    override fun create() = StreamingTextNode(text, style, spec, holder)
 
-    override fun update(node: StreamingTextNode) = node.update(text, spec, holder)
+    override fun update(node: StreamingTextNode) = node.update(text, style, spec, holder)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is StreamingTextElement) return false
-        return text == other.text && spec == other.spec && holder === other.holder
+        return text == other.text && style == other.style && spec == other.spec && holder === other.holder
     }
 
     override fun hashCode(): Int = 31 * text.hashCode() + spec.hashCode()
@@ -143,6 +146,7 @@ private class StreamingTextElement(
 @OptIn(InternalGlintApi::class)
 private class StreamingTextNode(
     private var text: String,
+    private var style: TextStyle,
     private var spec: StreamingTextSpec,
     private var holder: LayoutHolder,
 ) : OneShotEffectNode(),
@@ -153,9 +157,11 @@ private class StreamingTextNode(
 
     fun update(
         newText: String,
+        newStyle: TextStyle,
         newSpec: StreamingTextSpec,
         newHolder: LayoutHolder,
     ) {
+        style = newStyle
         spec = newSpec
         holder = newHolder
         if (newText == text) return
@@ -189,6 +195,7 @@ private class StreamingTextNode(
 
     override fun onRest() {
         words.clear()
+        covers.forget()
         if (isAttached) invalidateDraw()
     }
 
@@ -200,39 +207,34 @@ private class StreamingTextNode(
             drawContent()
             return
         }
-        covers.update(layout, words, size.width, size.height)
+        covers.update(layout, words)
+        val pictures = covers.pictures
+        val room = pictures.room
         val canvas = drawContext.canvas
-        val room = covers.room
         // Lines that are finished are drawn straight to the screen. Only the few lines below them
-        // need the layer, so a long answer costs no more than a short one.
-        if (covers.top > -room) {
+        // need a layer, so a long answer costs no more than a short one.
+        with(pictures) { drawLinesBefore(covers.line, style) }
+        for (line in covers.line until min(covers.line + pictures.count, layout.lineCount)) {
             canvas.save()
-            canvas.clipRect(-room, -room, size.width + room, covers.top)
-            drawContent()
+            canvas.clipRect(-room, pictures.topOf(line), size.width + room, size.height + room)
+            canvas.saveLayer(covers.layer, covers.layerPaint)
+            with(pictures) { drawPicture(pictureOf(line), style) }
+            covers.erase(canvas, pictures.pictureOf(line), words, now, fade)
+            canvas.restore()
             canvas.restore()
         }
-        canvas.save()
-        canvas.clipRect(-room, covers.top, size.width + room, size.height + room)
-        canvas.saveLayer(covers.layer, covers.layerPaint)
-        drawContent()
-        covers.erase(canvas, words, now, fade)
-        canvas.restore()
-        canvas.restore()
     }
 }
 
 /** Where the words that are still appearing are on screen. Worked out once per layout. */
 private class WordCovers {
+    val pictures = LinePictures()
     val layerPaint = Paint()
     var layer = Rect.Zero
         private set
 
-    /** Everything above this has fully appeared. */
-    var top = 0f
-        private set
-
-    /** How far ink may reach outside the text's own box. */
-    var room = 0f
+    /** All lines before this one have fully appeared. */
+    var line = 0
         private set
 
     private val eraser = SoftEraser()
@@ -240,38 +242,34 @@ private class WordCovers {
     private var firstWord = -1
     private var count = 0
     private var words = IntArray(InitialSize)
+    private var lines = IntArray(InitialSize)
 
-    /** Everything about each piece, eight numbers in a row. */
+    /** Where each piece is and when it appears, six numbers in a row. */
     private var pieces = FloatArray(InitialSize * PieceSize)
 
     fun forget() {
         layout = null
+        pictures.forget()
     }
 
-    fun update(
-        newLayout: TextLayoutResult,
-        queue: WordQueue,
-        width: Float,
-        height: Float,
-    ) {
+    fun update(newLayout: TextLayoutResult, queue: WordQueue) {
         if (newLayout === layout && queue.first == firstWord) return
-        if (newLayout !== layout) measure(newLayout, queue, height)
+        val length = newLayout.layoutInput.text.length
+        line = newLayout.getLineForOffset(queue.startOf(queue.first).coerceAtMost(length))
+        if (newLayout !== layout) {
+            // The deep letters of the line above reach down to it, so that one is needed as well.
+            pictures.update(newLayout, from = max(0, line - 1))
+            measure(newLayout, queue)
+        }
         layout = newLayout
         firstWord = queue.first
-        val length = newLayout.layoutInput.text.length
-        val line = newLayout.getLineForOffset(queue.startOf(queue.first).coerceAtMost(length))
-        top = if (line == 0) -room else newLayout.cutBelow(line - 1)
-        layer = Rect(-room, top, width + room, height + room)
+        val room = pictures.room
+        layer = Rect(-room, pictures.topOf(line), newLayout.size.width + room, newLayout.size.height + room)
     }
 
-    private fun measure(
-        layout: TextLayoutResult,
-        queue: WordQueue,
-        height: Float,
-    ) {
+    private fun measure(layout: TextLayoutResult, queue: WordQueue) {
         val text = layout.layoutInput.text.text
-        val lastLine = layout.lineCount - 1
-        room = layout.getLineBottom(lastLine) - layout.getLineTop(lastLine)
+        val room = pictures.room
         count = 0
         for (word in queue.first until queue.last) {
             val wordStart = queue.startOf(word)
@@ -282,11 +280,9 @@ private class WordCovers {
                 // Nothing stands beyond the ends of a line, so there all of the ink can be covered.
                 val opensLeft = box.left <= layout.getLineLeft(line) + 0.5f
                 val opensRight = box.right >= layout.getLineRight(line) - 0.5f
-                val at = add(word)
+                val at = add(word, line)
                 pieces[at + Start] = if (rightToLeft) box.right else box.left
                 pieces[at + End] = if (rightToLeft) box.left else box.right
-                pieces[at + Top] = if (line == 0) -room else layout.cutBelow(line - 1)
-                pieces[at + Bottom] = if (line == lastLine) height + room else layout.cutBelow(line)
                 pieces[at + StartPart] = (from - wordStart) / wordLength
                 pieces[at + EndPart] = (to - wordStart) / wordLength
                 pieces[at + Before] = if (if (rightToLeft) opensRight else opensLeft) room else lean
@@ -296,30 +292,33 @@ private class WordCovers {
     }
 
     /** Makes room for one more piece and returns where its numbers go. */
-    private fun add(word: Int): Int {
+    private fun add(word: Int, line: Int): Int {
         if (count == words.size) {
             words = words.copyOf(count * 2)
+            lines = lines.copyOf(count * 2)
             pieces = pieces.copyOf(count * 2 * PieceSize)
         }
         words[count] = word
+        lines[count] = line
         return PieceSize * count++
     }
 
-    /** Takes away the part of each word that should not be visible yet. */
+    /** Takes away the part of each word in [picture] that should not be visible yet. */
     fun erase(
         canvas: Canvas,
+        picture: Int,
         queue: WordQueue,
         now: Float,
         fade: Float,
     ) {
         for (i in 0 until count) {
             val word = words[i]
-            if (word < queue.first) continue
+            if (word < queue.first || pictures.pictureOf(lines[i]) != picture) continue
             val at = i * PieceSize
             val since = now - queue.timeOf(word)
             val span = queue.spanOf(word)
-            eraser.top = pieces[at + Top]
-            eraser.bottom = pieces[at + Bottom]
+            eraser.top = pictures.topOf(lines[i])
+            eraser.bottom = pictures.bottomOf(lines[i])
             eraser.erase(
                 canvas = canvas,
                 start = pieces[at + Start],
@@ -347,12 +346,10 @@ private class WordCovers {
 
         const val Start = 0
         const val End = 1
-        const val Top = 2
-        const val Bottom = 3
-        const val StartPart = 4
-        const val EndPart = 5
-        const val Before = 6
-        const val After = 7
-        const val PieceSize = 8
+        const val StartPart = 2
+        const val EndPart = 3
+        const val Before = 4
+        const val After = 5
+        const val PieceSize = 6
     }
 }

@@ -278,6 +278,7 @@ private class TypewriterNode(
     }
 
     override fun onRest() {
+        typed.forget()
         if (isAttached) invalidateDraw()
     }
 
@@ -290,7 +291,7 @@ private class TypewriterNode(
         if (time <= 0f && (!isPlaying || calm)) return
         character = plan.characterAt(time, from = character)
         typed.measure(layout, plan, character)
-        if (time >= plan.duration) drawContent() else with(typed) { drawTyped(plan, character, time) }
+        if (time >= plan.duration) drawContent() else with(typed) { drawTyped(plan, character, time, style) }
         if (spec.cursor) drawCursor(layout)
     }
 
