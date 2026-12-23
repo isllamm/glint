@@ -21,8 +21,20 @@ jobs:
       # Both gates run before anything is uploaded, because a published version is permanent.
       - name: Tag must match the version
         run: .github/scripts/check-release.sh "$GITHUB_REF_NAME"
+      # The checks take long, so say it now if the upload cannot work anyway.
+      - name: All four secrets must be set
+        env:
+          CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
+          CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          for name in CENTRAL_PORTAL_USERNAME CENTRAL_PORTAL_PASSWORD GPG_KEY GPG_PASSPHRASE; do
+            [ -n "${!name}" ] || { echo "::error::The secret $name is missing."; exit 1; }
+          done
       - name: Every check must pass
         run: ./gradlew spotlessCheck detekt apiCheck allTests --stacktrace
+      # This only uploads. A person presses "Publish" on central.sonatype.com/publishing afterwards.
       - run: ./gradlew publishToMavenCentral --no-configuration-cache
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.CENTRAL_PORTAL_USERNAME }}

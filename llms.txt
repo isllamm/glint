@@ -4,20 +4,17 @@
 
 ## Install
 
-Not on Maven Central yet. Build it once with `git clone https://github.com/isllamm/glint.git && cd glint && ./gradlew publishToMavenLocal`, then:
+Glint is on Maven Central, so no extra repository is needed. For an app that is only for Android, put the same line into the `dependencies` of the app.
 
 ```kotlin
-// settings.gradle.kts
-dependencyResolutionManagement { repositories { mavenLocal(); google(); mavenCentral() } }
-
 // build.gradle.kts of the shared module
 kotlin {
     compilerOptions { optIn.add("dev.glint.compose.core.ExperimentalGlintApi") }
-    sourceSets.commonMain.dependencies { implementation("dev.glint:glint:0.1.0-SNAPSHOT") }
+    sourceSets.commonMain.dependencies { implementation("io.github.isllamm:glint:0.1.0") }
 }
 ```
 
-Needs Kotlin 2.4 or newer. `dev.glint:glint` brings everything except the gyroscope, which is `dev.glint:glint-sensors`.
+Needs Kotlin 2.4 or newer. `io.github.isllamm:glint` brings everything except the gyroscope, which is `io.github.isllamm:glint-sensors`.
 
 ## Rules
 
@@ -133,7 +130,7 @@ DisintegrateSpec(particleSize: Dp = 1.6.dp, spread: Dp = 72.dp, windAngle: Float
 
 `TiltState` has `x`, `y` (-1 to 1) and `lift` (0 to 1) to read while drawing, and `tiltTo(x, y)`, `release()` and `restAt(x, y)` to move the card from code.
 
-With `dev.glint:glint-sensors`, `Modifier.phoneTilt(tilt).tilt(tilt)` also leans the card as the phone moves. `PhoneTiltSpec(range: Float = 25f, recenter: Duration = 6.seconds)`
+With `io.github.isllamm:glint-sensors`, `Modifier.phoneTilt(tilt).tilt(tilt)` also leans the card as the phone moves. `PhoneTiltSpec(range: Float = 25f, recenter: Duration = 6.seconds)`
 
 ## Touch: `dev.glint.compose.interaction`
 

@@ -5,27 +5,21 @@ each one looks finished with no settings at all.
 
 ## Install
 
-Glint is not on Maven Central yet. Until the first release, build it yourself:
-
-```bash
-git clone https://github.com/isllamm/glint.git
-cd glint
-./gradlew publishToMavenLocal
-```
+Glint is on Maven Central. For an app that shares its code between Android and iOS:
 
 ```kotlin
-// settings.gradle.kts of your app
-dependencyResolutionManagement {
-    repositories {
-        mavenLocal()
-        google()
-        mavenCentral()
-    }
-}
-
-// build.gradle.kts of your module
+// build.gradle.kts of your shared module
 commonMain.dependencies {
-    implementation("dev.glint:glint:0.1.0-SNAPSHOT")
+    implementation("io.github.isllamm:glint:0.1.0")
+}
+```
+
+For an app that is only for Android:
+
+```kotlin
+// build.gradle.kts of your app
+dependencies {
+    implementation("io.github.isllamm:glint:0.1.0")
 }
 ```
 
@@ -66,7 +60,7 @@ kotlin {
 
 ## Only want one part?
 
-`dev.glint:glint` brings everything. Each group is also a library of its own:
+`io.github.isllamm:glint` brings everything. Each group is also a library of its own:
 
 | Library | What is inside |
 |---|---|

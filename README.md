@@ -214,23 +214,18 @@ holds still when asked, and it never recomposes on its own.
 
 ## Install
 
-Glint is new and **not on Maven Central yet**. Until the first release, build it yourself:
-
-```bash
-git clone https://github.com/isllamm/glint.git && cd glint && ./gradlew publishToMavenLocal
-```
-
 ```kotlin
-// settings.gradle.kts: add mavenLocal() to your repositories
-// build.gradle.kts
+// build.gradle.kts of your shared module
 commonMain.dependencies {
-    implementation("dev.glint:glint:0.1.0-SNAPSHOT")
+    implementation("io.github.isllamm:glint:0.1.0")
 }
 ```
 
+Only on Android? Put the same line into the `dependencies` of your app.
+
 That is the whole setup. [Getting started](docs/index.md) has the details, and the smaller libraries if you only want one part.
 
-Names may still change before 1.0, so every effect is marked `@ExperimentalGlintApi`. So far it has been tested on simulators
+Glint is new. Names may still change before 1.0, so every effect is marked `@ExperimentalGlintApi`. So far it has been tested on simulators
 and emulators, not on real phones. If something looks wrong on yours, please [tell us](https://github.com/isllamm/glint/issues).
 
 ## Try them all

@@ -38,14 +38,13 @@ A Mac is needed for anything with iOS in it.
 
 These need a decision or an account, so no script can do them:
 
-1. **Make the repository public.** Nobody can use or star it before that.
-2. **Choose the Maven group.** `dev.glint` needs proof that you own `glint.dev`. `io.github.isllamm` is
-   verified through your GitHub account. Change `GROUP` in `gradle.properties` and the install lines in the
-   docs. The group can never change after the first release without breaking everyone.
-3. **Add the signing and Maven Central secrets** that `.github/workflows/publish.yml` names.
-4. **Try the demo on real phones**, at least one iPhone with a 120 Hz screen and one slow Android phone. So far
+1. **Sign in at [central.sonatype.com](https://central.sonatype.com) with GitHub.** That proves that
+   `io.github.isllamm` is yours. This is the Maven group, and it can never change after the first release
+   without breaking everyone.
+2. **Add the signing and Maven Central secrets** that `.github/workflows/publish.yml` names.
+3. **Try the demo on real phones**, at least one iPhone with a 120 Hz screen and one slow Android phone. So far
    everything was only tested on a simulator and an emulator.
-5. Then follow "Releasing" in `CONTRIBUTING.md`.
+4. Then follow "Releasing" in `CONTRIBUTING.md`.
 
 ## Decisions worth knowing before you change them
 

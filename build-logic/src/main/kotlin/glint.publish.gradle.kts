@@ -4,5 +4,7 @@ plugins { id("com.vanniktech.maven.publish") }
 // gradle.properties + CI secrets. DESIGN §10.5.
 mavenPublishing {
     publishToMavenCentral()
-    signAllPublications()
+    // Only `publish.yml` has the key. Without this check, `publishToMavenLocal` would fail for everyone else as
+    // soon as the version is a release. Maven Central refuses unsigned files, so nothing unsigned can get out.
+    if (!providers.gradleProperty("signingInMemoryKey").orNull.isNullOrBlank()) signAllPublications()
 }

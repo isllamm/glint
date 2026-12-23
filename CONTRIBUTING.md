@@ -68,4 +68,9 @@ squash-merged, so the PR title becomes the commit message. Sign off your commits
 2. Tag that commit `v<version>`, for example `v0.1.0`, and push the tag.
 
 `publish.yml` then runs every check and stops if one fails or if the tag and
-`VERSION_NAME` disagree. A version on Maven Central can never be changed or removed.
+`VERSION_NAME` disagree. If all is well, it uploads the release but does not publish it.
+
+3. Open <https://central.sonatype.com/publishing>, look at the upload and press **Publish**, or **Drop** if
+   something is wrong. This is the last moment to stop: a version on Maven Central can never be changed or
+   removed.
+4. Set `VERSION_NAME` to the next version with `-SNAPSHOT`.

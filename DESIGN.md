@@ -752,7 +752,7 @@ Nearly everything you need:
      showing a screen that looks like a product — not a grid of demos. -->
 
 ## Install
-    implementation("dev.glint:glint:0.1.0")
+    implementation("io.github.isllamm:glint:0.1.0")
 
 ## 30 seconds
     Box(Modifier.size(200.dp, 24.dp).skeleton().shimmer(enabled = isLoading))
@@ -830,7 +830,7 @@ Avoid: Prism, Aura, Halo, Flux, Lumen, Gleam — all heavily taken in software. 
 
 - **GitHub org:** `glint-compose` (or `glintkt`). An org, not a personal account — signals longevity, and lets you add maintainers without transferring ownership.
 - **Package / groupId:** `dev.glint.compose.*` **only if you own `glint.dev`** — Maven Central requires proving domain ownership for a custom groupId. Otherwise use `io.github.<username>` (instant approval via the Central Portal) and migrate later. Never anything under `androidx.*` or `com.google.*`.
-- **Artifacts:** `dev.glint:glint`, `:glint-core`, `:glint-loading`, …, `:glint-bom`.
+- **Artifacts:** `io.github.isllamm:glint`, `:glint-core`, `:glint-loading`, …, `:glint-bom`.
 - **Site:** `glint.dev` — landing page, `/docs`, TestFlight and APK links.
 
 ## 8.3 Visual identity

@@ -8,7 +8,7 @@ plugins {
 /*
  * The aggregator — DESIGN §4.2, the "one dependency" promise.
  *
- * Everything is `api` so a consumer adding `dev.glint:glint` gets every stable
+ * Everything is `api` so a consumer adding `io.github.isllamm:glint` gets every stable
  * effect with no further wiring. Unused effects cost nothing: R8 and the iOS linker drop them.
  * Modules that need a permission, a sensor or another library (`glint-sensors`,
  * `glint-haptics`, `glint-material3`) will stay opt-in (DESIGN §4.2).
