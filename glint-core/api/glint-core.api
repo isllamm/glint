@@ -32,6 +32,14 @@ public final class dev/glint/compose/core/EffectClockKt {
 	public static synthetic fun phaseOf-8Mi8wO0$default (JJFILjava/lang/Object;)F
 }
 
+public final class dev/glint/compose/core/EffectFrames {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/glint/compose/core/EffectFrames;
+	public final fun getWatchers ()I
+	public final fun setWatchers (I)V
+	public final fun tell ()V
+}
+
 public abstract interface annotation class dev/glint/compose/core/ExperimentalGlintApi : java/lang/annotation/Annotation {
 }
 

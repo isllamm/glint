@@ -16,6 +16,8 @@
 package dev.glint.compose.surface
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -26,22 +28,28 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.UnplacedAwareModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.node.requireGraphicsContext
 import androidx.compose.ui.node.traverseAncestors
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.IntSize
+import dev.glint.compose.core.EffectFrames
 import dev.glint.compose.core.ExperimentalGlintApi
 import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.shader.BlurredPicture
 import dev.glint.compose.shader.ContentShaderPainter
 import dev.glint.compose.shader.LocalShaderSupport
 import dev.glint.compose.shader.ShaderSupport
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
 import kotlin.math.ceil
 
 /**
@@ -61,6 +69,9 @@ import kotlin.math.ceil
  *
  * The glass goes next to the marked element, never inside of it, which would be a picture of itself
  * without end. It follows whatever scrolls, plays or moves behind it.
+ *
+ * It also works in a menu, a popup or a dialog. Those are windows of their own, so they may be opened from
+ * inside of the marked element too.
  *
  * It stays inside [shape] and does not cut off the content of this element. For a soft shadow around it, put
  * `shadow` before it. Check that text on it can be read, because anything can be behind it.
@@ -125,6 +136,7 @@ private class LiquidGlassNode(
 ) : Modifier.Node(),
     DrawModifierNode,
     GlobalPositionAwareModifierNode,
+    UnplacedAwareModifierNode,
     CompositionLocalConsumerModifierNode {
     private var place: LayoutCoordinates? = null
     private var painter: ContentShaderPainter? = null
@@ -133,6 +145,9 @@ private class LiquidGlassNode(
 
     /** The state that counts this pane, if any does. */
     private var countedBy: GlassState? = null
+
+    /** Runs while the picture is in another window than this pane. */
+    private var following: Job? = null
 
     override fun onAttach() = count(state)
 
@@ -149,6 +164,9 @@ private class LiquidGlassNode(
         place = coordinates
         invalidateDraw()
     }
+
+    /** A list keeps this row for later. Nobody sees it, so it follows nothing until it is drawn again. */
+    override fun onUnplaced() = follow(false)
 
     fun update(
         newState: GlassState,
@@ -169,9 +187,17 @@ private class LiquidGlassNode(
         val next = by?.takeIf { enabled }
         if (next === countedBy) return
         if (next != null) checkPlace()
-        countedBy?.let { it.panes-- }
-        next?.let { it.panes++ }
+        countedBy?.let {
+            it.panes--
+            it.shownBy -= this
+        }
+        next?.let {
+            it.panes++
+            it.shownBy += this
+        }
         countedBy = next
+        // Drawing finds out again whether there is something to follow.
+        follow(false)
     }
 
     /** A picture that contains its own glass would have to be drawn inside of itself, without end. */
@@ -195,7 +221,15 @@ private class LiquidGlassNode(
         val behind = state.place?.takeIf { it.isAttached }
         val here = place?.takeIf { it.isAttached }
         if (picture == null || behind == null || here == null) return
-        val offset = behind.localPositionOf(here, Offset.Zero)
+        val samePage = behind.findRootCoordinates() == here.findRootCoordinates()
+        follow(!samePage)
+        val offset =
+            if (samePage) {
+                behind.localPositionOf(here, Offset.Zero)
+            } else {
+                // Every window counts from its own corner. They only meet on the screen.
+                behind.screenToLocal(here.localToScreen(Offset.Zero))
+            }
         val outline = shape.createOutline(size, layoutDirection, this)
         if (currentValueOf(LocalShaderSupport) == ShaderSupport.Full && outline !is Outline.Generic) {
             drawWithShader(picture, offset, outline)
@@ -204,6 +238,40 @@ private class LiquidGlassNode(
             glass.draw(this, requireGraphicsContext(), outline, spec) {
                 translate(-offset.x, -offset.y) { drawLayer(picture) }
             }
+        }
+    }
+
+    /**
+     * On the same page the glass is drawn together with what is behind it. A menu, a popup or a dialog is a
+     * window of its own, and that one is only drawn again when something in it changes.
+     */
+    private fun follow(otherWindow: Boolean) {
+        if (otherWindow == (following != null)) return
+        following?.cancel()
+        following = if (otherWindow) coroutineScope.launch { drawAgainAfterEveryChange() } else null
+    }
+
+    /**
+     * What is behind the glass cannot tell when it is drawn again, for example when a list in it scrolls. But all
+     * of that starts with a change of some state, or with an effect, so each of those is a reason to look again.
+     */
+    private suspend fun drawAgainAfterEveryChange() {
+        val changes = Channel<Unit>(Channel.CONFLATED)
+        val watching = Snapshot.registerApplyObserver { _, _ -> changes.trySend(Unit) }
+        EffectFrames.watchers++
+        try {
+            while (true) {
+                // The other window may be drawn after this one, so one frame can be too early.
+                repeat(2) {
+                    // When something moves, Android redraws only the first window that shows it. The page would
+                    // stand still next to this one, so it is drawn again too, with all other glass on it.
+                    withFrameNanos { state.shownBy.forEach { it.invalidateDraw() } }
+                }
+                changes.receive()
+            }
+        } finally {
+            EffectFrames.watchers--
+            watching.dispose()
         }
     }
 

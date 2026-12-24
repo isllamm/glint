@@ -87,6 +87,14 @@ final class dev.glint.compose.core/SharedEffectClock { // dev.glint.compose.core
     final fun removeListener(kotlin/Function1<kotlin/Long, kotlin/Unit>) // dev.glint.compose.core/SharedEffectClock.removeListener|removeListener(kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
 }
 
+final object dev.glint.compose.core/EffectFrames { // dev.glint.compose.core/EffectFrames|null[0]
+    final var watchers // dev.glint.compose.core/EffectFrames.watchers|{}watchers[0]
+        final fun <get-watchers>(): kotlin/Int // dev.glint.compose.core/EffectFrames.watchers.<get-watchers>|<get-watchers>(){}[0]
+        final fun <set-watchers>(kotlin/Int) // dev.glint.compose.core/EffectFrames.watchers.<set-watchers>|<set-watchers>(kotlin.Int){}[0]
+
+    final fun tell() // dev.glint.compose.core/EffectFrames.tell|tell(){}[0]
+}
+
 final object dev.glint.compose.core/MotionDefaults { // dev.glint.compose.core/MotionDefaults|null[0]
     final val AmbientPeriod // dev.glint.compose.core/MotionDefaults.AmbientPeriod|{}AmbientPeriod[0]
         final fun <get-AmbientPeriod>(): kotlin.time/Duration // dev.glint.compose.core/MotionDefaults.AmbientPeriod.<get-AmbientPeriod>|<get-AmbientPeriod>(){}[0]
@@ -103,6 +111,7 @@ final val dev.glint.compose.core/LocalMotionPreference // dev.glint.compose.core
 final val dev.glint.compose.core/LocalSharedEffectClock // dev.glint.compose.core/LocalSharedEffectClock|{}LocalSharedEffectClock[0]
     final fun <get-LocalSharedEffectClock>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.glint.compose.core/SharedEffectClock?> // dev.glint.compose.core/LocalSharedEffectClock.<get-LocalSharedEffectClock>|<get-LocalSharedEffectClock>(){}[0]
 final val dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop // dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop|#static{}dev_glint_compose_core_AnimatedEffectNode$stableprop[0]
+final val dev.glint.compose.core/dev_glint_compose_core_EffectFrames$stableprop // dev.glint.compose.core/dev_glint_compose_core_EffectFrames$stableprop|#static{}dev_glint_compose_core_EffectFrames$stableprop[0]
 final val dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop // dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop|#static{}dev_glint_compose_core_MotionDefaults$stableprop[0]
 final val dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop // dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop|#static{}dev_glint_compose_core_MotionPreference$stableprop[0]
 final val dev.glint.compose.core/dev_glint_compose_core_OneShotEffectNode$stableprop // dev.glint.compose.core/dev_glint_compose_core_OneShotEffectNode$stableprop|#static{}dev_glint_compose_core_OneShotEffectNode$stableprop[0]
@@ -111,6 +120,7 @@ final val dev.glint.compose.core/dev_glint_compose_core_SharedEffectClock$stable
 final fun <#A: androidx.compose.ui.node/CompositionLocalConsumerModifierNode & androidx.compose.ui/Modifier.Node> (#A).dev.glint.compose.core/prefersReducedMotion(): kotlin/Boolean // dev.glint.compose.core/prefersReducedMotion|prefersReducedMotion@0:0(){0§<androidx.compose.ui.Modifier.Node&androidx.compose.ui.node.CompositionLocalConsumerModifierNode>}[0]
 final fun dev.glint.compose.core/GlintProvider(dev.glint.compose.core/MotionPreference?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.glint.compose.core/GlintProvider|GlintProvider(dev.glint.compose.core.MotionPreference?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_AnimatedEffectNode$stableprop_getter|dev_glint_compose_core_AnimatedEffectNode$stableprop_getter(){}[0]
+final fun dev.glint.compose.core/dev_glint_compose_core_EffectFrames$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_EffectFrames$stableprop_getter|dev_glint_compose_core_EffectFrames$stableprop_getter(){}[0]
 final fun dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_MotionDefaults$stableprop_getter|dev_glint_compose_core_MotionDefaults$stableprop_getter(){}[0]
 final fun dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_MotionPreference$stableprop_getter|dev_glint_compose_core_MotionPreference$stableprop_getter(){}[0]
 final fun dev.glint.compose.core/dev_glint_compose_core_OneShotEffectNode$stableprop_getter(): kotlin/Int // dev.glint.compose.core/dev_glint_compose_core_OneShotEffectNode$stableprop_getter|dev_glint_compose_core_OneShotEffectNode$stableprop_getter(){}[0]

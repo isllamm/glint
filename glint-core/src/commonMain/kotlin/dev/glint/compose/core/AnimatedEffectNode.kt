@@ -141,7 +141,7 @@ public abstract class AnimatedEffectNode :
     private fun start() {
         val shared = clock
         if (shared != null) {
-            val listener: (Long) -> Unit = { onFrame(it) }
+            val listener: (Long) -> Unit = { step(it) }
             shared.addListener(listener)
             sharedClock = shared
             sharedListener = listener
@@ -152,12 +152,17 @@ public abstract class AnimatedEffectNode :
             coroutineScope.launch {
                 while (isActive) {
                     if (endless) {
-                        withInfiniteAnimationFrameNanos { nanos -> onFrame(nanos) }
+                        withInfiniteAnimationFrameNanos { nanos -> step(nanos) }
                     } else {
-                        withFrameNanos { nanos -> onFrame(nanos) }
+                        withFrameNanos { nanos -> step(nanos) }
                     }
                 }
             }
+    }
+
+    private fun step(frameTimeNanos: Long) {
+        onFrame(frameTimeNanos)
+        EffectFrames.tell()
     }
 
     private fun stop() {
