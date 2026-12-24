@@ -691,6 +691,14 @@ No single callback is enough:
 - Every effect degrades to a static state, never a crash or a blank.
 - All animation clock-driven, therefore pausable, therefore testable.
 
+## 5.13 Glass in another window
+
+A menu, a popup and a dialog are windows of their own. Glass in there draws a layer that belongs to the page, and nothing tells that window when the layer changes.
+
+- The glass looks again after every change of any state (`Snapshot.registerApplyObserver`), and after every frame of a Glint effect (`EffectFrames`), because effects change no state.
+- When something only moves, Android redraws the first window that shows it and no other. So the glass has the page drawn again too, with all other glass on it. Without that, the page stands still next to an open menu on phones that draw with Vulkan. On phones that draw with OpenGL only the glass on the page does. To see it, open the menu some seconds after the page.
+- It looks for two frames, because the page may be drawn after the window.
+
 ---
 
 # Phase 6 — Compose Multiplatform (Android + iOS)

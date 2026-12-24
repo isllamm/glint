@@ -53,6 +53,9 @@ public class GlassState {
 
     /** Without any glass nobody needs the picture, so none is kept. */
     internal var panes by mutableIntStateOf(0)
+
+    /** The marked element and all glass in front of it: everything that draws the picture. */
+    internal val shownBy = mutableSetOf<DrawModifierNode>()
 }
 
 /** A [GlassState] that lives as long as this place in the composition. */
@@ -99,7 +102,14 @@ internal class BehindGlassNode(
 
     private var layer: GraphicsLayer? = null
 
-    override fun onDetach() = drop()
+    override fun onAttach() {
+        state.shownBy += this
+    }
+
+    override fun onDetach() {
+        state.shownBy -= this
+        drop()
+    }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
         state.place = coordinates
@@ -110,6 +120,8 @@ internal class BehindGlassNode(
         if (newState === state) return
         drop()
         newState.place = state.place
+        state.shownBy -= this
+        newState.shownBy += this
         state = newState
         invalidateDraw()
     }

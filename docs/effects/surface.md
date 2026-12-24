@@ -117,6 +117,11 @@ Box {
 - Put `behindGlass` before `background`, so that the background is part of the picture.
 - One picture can have many panes in front of it. Without any, marking it costs nothing.
 - The glass follows whatever scrolls, plays or moves behind it. It asks for no frames itself.
+- From 0.1.2 on it works in a menu, a popup and a dialog too. Those are windows of their own, so you can also open them
+  from inside the marked element. What moves behind them may show in the glass one frame later. A video can stand still
+  in it, because it changes no state. The dark layer that a dialog puts over the page is not part of the picture. A
+  Material `DropdownMenu` has a color of its own, so give it `containerColor = Color.Transparent` and
+  `shadowElevation = 0.dp`.
 - It stays inside its shape. For a soft shadow, put `shadow` before it.
 
 `LiquidGlassDefaults` has `Spec` for buttons and bars over photos, `Frosted` and `Smoked` for a card with text on it, and

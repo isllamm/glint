@@ -22,6 +22,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +38,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +49,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -54,8 +60,11 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.PopupProperties
 import dev.glint.compose.core.ExperimentalGlintApi
 import dev.glint.compose.surface.LiquidGlassDefaults
 import dev.glint.compose.surface.LiquidGlassSpec
@@ -77,7 +86,7 @@ import kotlin.math.roundToInt
 val GlassPage: DemoPage =
     DemoPage(
         title = "Liquid glass",
-        line = "Glass that bends what is behind it. Drag the drop, and scroll the page under it.",
+        line = "Glass that bends what is behind it. Drag the drop, scroll the page, open the menu and the dialog.",
         group = DemoGroup.Premium,
         thumbnail = { GlassThumbnail() },
     ) {
@@ -119,7 +128,7 @@ private val Covers =
 
 private fun dps(value: Float) = "${value.roundToInt()} dp"
 
-@OptIn(ExperimentalGlintApi::class)
+@OptIn(ExperimentalGlintApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun GlassOverAPage(
     spec: LiquidGlassSpec,
@@ -165,6 +174,10 @@ private fun GlassOverAPage(
             }
             .liquidGlass(glass, CircleShape, spec, enabled),
     )
+    var menuOpen by remember { mutableStateOf(false) }
+    var dialogOpen by remember { mutableStateOf(false) }
+    val isDark = enabled && spec.tint.alpha > 0.3f && spec.tint.luminance() < 0.3f
+    val ink = if (isDark) Color.White else Brand.Ink
     Row(
         Modifier
             .align(Alignment.BottomCenter)
@@ -175,12 +188,56 @@ private fun GlassOverAPage(
         Arrangement.SpaceEvenly,
         Alignment.CenterVertically,
     ) {
-        val isDark = enabled && spec.tint.alpha > 0.3f && spec.tint.luminance() < 0.3f
-        listOf("Home", "Search", "You").forEach {
-            Text(it, color = if (isDark) Color.White else Brand.Ink, style = MaterialTheme.typography.titleSmall)
+        GlassWord("Home", ink) { menuOpen = false }
+        Box {
+            GlassWord("Menu", ink) { menuOpen = !menuOpen }
+            BackHandler(enabled = menuOpen) { menuOpen = false }
+            // The menu and the dialog are windows of their own. This menu stays open while the page is scrolled.
+            DropdownMenu(
+                expanded = menuOpen,
+                onDismissRequest = { menuOpen = false },
+                modifier = Modifier.liquidGlass(glass, RoundedCornerShape(28.dp), spec, enabled),
+                offset = DpOffset(0.dp, (-240).dp),
+                properties = PopupProperties(dismissOnClickOutside = false),
+                shape = RoundedCornerShape(28.dp),
+                containerColor = Color.Transparent,
+                shadowElevation = 0.dp,
+            ) {
+                listOf("Share", "Save", "Report").forEach {
+                    DropdownMenuItem({ Text(it, color = ink) }, onClick = { menuOpen = false })
+                }
+            }
+        }
+        GlassWord("Dialog", ink) {
+            menuOpen = false
+            dialogOpen = true
+        }
+    }
+    if (dialogOpen) {
+        Dialog(onDismissRequest = { dialogOpen = false }) {
+            Column(
+                Modifier.size(280.dp, 180.dp).liquidGlass(glass, RoundedCornerShape(36.dp), spec, enabled),
+                Arrangement.Center,
+                Alignment.CenterHorizontally,
+            ) {
+                Text("Leave this page?", color = ink, style = MaterialTheme.typography.titleLarge)
+                GlassWord("Close", ink) { dialogOpen = false }
+            }
         }
     }
 }
+
+@Composable
+private fun GlassWord(
+    word: String,
+    color: Color,
+    onClick: () -> Unit,
+) = Text(
+    text = word,
+    color = color,
+    style = MaterialTheme.typography.titleSmall,
+    modifier = Modifier.clip(CircleShape).clickable(onClick = onClick).padding(16.dp, 12.dp),
+)
 
 @OptIn(ExperimentalGlintApi::class)
 @Composable

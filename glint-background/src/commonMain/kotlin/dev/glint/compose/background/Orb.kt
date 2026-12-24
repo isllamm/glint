@@ -25,6 +25,7 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.InspectorInfo
+import dev.glint.compose.core.EffectFrames
 import dev.glint.compose.core.ExperimentalGlintApi
 import dev.glint.compose.core.InternalGlintApi
 import dev.glint.compose.core.prefersReducedMotion
@@ -180,6 +181,7 @@ private class OrbNode(
                         last = now
                     }
                     invalidateDraw()
+                    EffectFrames.tell()
                 }
             }
     }

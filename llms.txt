@@ -124,6 +124,8 @@ FoilSpec(pattern: FoilPattern = Rainbow, intensity: Float = 0.8f, scale: Float =
 // FoilDefaults: Spec, Glitter, Prism
 LiquidGlassSpec(blur: Dp = 3.dp, rim: Dp = 18.dp, bend: Dp = 26.dp, fringe: Float = 0.2f, zoom: Float = 1f, shine: Float = 0.8f, tint: Color)
 // LiquidGlassDefaults: Spec, Frosted, Smoked (safest under white text), Lens. The state is a GlassState.
+// From 0.1.2 on also in a Popup, a Dialog and a DropdownMenu(containerColor = Color.Transparent), with the same state.
+// In 0.1.1 that crashes.
 DisintegrateSpec(particleSize: Dp = 1.6.dp, spread: Dp = 72.dp, windAngle: Float = 128f, seed: Int = 0)
 // DisintegrateDefaults: Spec, Ash, Timing (the AnimationSpec it was made for)
 ```

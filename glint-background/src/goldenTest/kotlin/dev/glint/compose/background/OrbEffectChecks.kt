@@ -20,20 +20,23 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import dev.glint.checks.Frame
 import dev.glint.checks.Page
 import dev.glint.checks.checkLoopingEffect
+import dev.glint.compose.core.EffectFrames
 import dev.glint.compose.core.ExperimentalGlintApi
+import dev.glint.compose.core.InternalGlintApi
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalGlintApi::class)
+@OptIn(ExperimentalGlintApi::class, InternalGlintApi::class)
 class OrbEffectChecks {
     private val ball = Modifier.size(96.dp)
     private val everyShaderSetting = listOf(true, false)
@@ -155,6 +158,27 @@ class OrbEffectChecks {
                 level = 0f
                 assertEquals(quiet, page.frames(count = 200).last(), "does not return (shaders: $shaders)")
                 assertFalse(page.wantsFrames, "asks for frames after the voice")
+            }
+        }
+    }
+
+    /** Glass in a menu or a dialog cannot see by itself that the light is still changing. */
+    @Test
+    fun underReducedMotionGlassInAnotherWindowHearsOfTheLight() {
+        var level by mutableFloatStateOf(0f)
+        Page(reduceMotion = true) { Box(ball.orb({ level })) }.use { page ->
+            page.frames(3)
+            EffectFrames.watchers++
+            try {
+                level = 1f
+                page.frames(3)
+                var news = 0
+                val watching = Snapshot.registerApplyObserver { _, _ -> news++ }
+                page.frames(4)
+                watching.dispose()
+                assertTrue(news > 0, "nobody hears that the light goes on changing")
+            } finally {
+                EffectFrames.watchers--
             }
         }
     }

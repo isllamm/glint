@@ -40,6 +40,8 @@ The same tests check this too.
 - **Full-screen shaders cost the most.** Aurora and mesh gradient run for every pixel they cover. On a list, put
   them in the header and not behind every row. Aurora is the heaviest, so a large one is computed with fewer pixels
   and scaled up. Its light is too soft to show the difference.
+- **Glass in a menu or a dialog** has the whole page drawn again whenever a state changes, as long as it is open. While
+  nothing changes it costs nothing.
 - **Keep specs outside of composition.** Use the ready-made ones, or a `val` at the top level, or `remember`.
 - **Measure on a slow phone, in a release build.** Debug builds of Compose are much slower.
 
