@@ -18,7 +18,8 @@ arrive complete rather than needing a rewrite — please don't open a PR without
    shaders. A degraded-looking apology is a bug (DESIGN §0.2).
 6. **Tests** — a spec-equality case, bad values rejected by name, and `checkLoopingEffect` or
    `checkOneShotEffect` from `tools/checks`. Those two draw the effect and check that it moves,
-   never recomposes, stays inside its bounds, obeys reduced motion and asks for no frames at rest.
+   never recomposes, stays inside its bounds, obeys reduced motion and asks for no frames at rest,
+   also in a row that a list only keeps for later.
 7. **A docs entry** in `docs/effects`, and a line in `llms.txt`, which AI coding tools read. CI runs
    `.github/scripts/check-docs.sh`, which finds a name you forgot and a picture that is missing.
 8. **A demo page** in `demo/shared` with a control for every spec field.

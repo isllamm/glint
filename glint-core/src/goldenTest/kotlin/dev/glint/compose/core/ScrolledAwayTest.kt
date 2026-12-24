@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.glint.checks.Page
@@ -111,6 +112,18 @@ class ScrolledAwayTest {
         check(
             content = { effect ->
                 Box(Modifier.offset { IntOffset(if (away) 5000 else 0, 0) }) { Box(effect) }
+            },
+            leave = { away = true },
+            comeBack = { away = false },
+        )
+    }
+
+    @Test
+    fun movedByALayer() {
+        var away by mutableStateOf(false)
+        check(
+            content = { effect ->
+                Box(Modifier.graphicsLayer { translationX = if (away) 5000f else 0f }) { Box { Box(effect) } }
             },
             leave = { away = true },
             comeBack = { away = false },

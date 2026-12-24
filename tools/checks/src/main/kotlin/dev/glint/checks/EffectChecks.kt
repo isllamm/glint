@@ -41,6 +41,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Density
@@ -63,7 +64,8 @@ import java.awt.EventQueue
  *  3. it draws nothing further than [bleed] outside the element
  *  4. under reduced motion it holds still, can still be seen, and asks for no frames
  *  5. when disabled it asks for no frames
- *  6. all of that is also true on Android 12 and older, where shaders do not exist
+ *  6. it asks for none while a list keeps it for later, and moves again when it comes back
+ *  7. all of that is also true on Android 12 and older, where shaders do not exist
  *
  * @param usesShaders also run everything with shaders turned off.
  * @param visibleWhenStill false for effects whose still state is simply the untouched element,
@@ -106,6 +108,15 @@ fun checkLoopingEffect(
         expect(!calm.wantsFrames) { "asks for frames under reduced motion" }
         if (visibleWhenStill) expect(still.last() != offFrames.last()) { "disappears under reduced motion" }
         calm.close()
+
+        var shown by mutableStateOf(true)
+        val row = Page(shaders = shaders) { KeptForLater(shown) { effect(true) } }
+        shown = false
+        row.frames(count = 4)
+        expect(!row.wantsFrames) { "asks for frames while a list keeps it for later" }
+        shown = true
+        expect(row.frames(count = 24, step = 90).distinct().size > 1) { "does not move when it comes back" }
+        row.close()
     }
     check(problems.isEmpty()) { problems.joinToString(prefix = "The effect ", separator = "\nThe effect ") }
 }
@@ -118,6 +129,7 @@ fun checkLoopingEffect(
  *  3. it draws nothing further than [bleed] outside the element
  *  4. it ends by itself within [within] seconds, looks exactly like before, and stops asking for frames
  *  5. under reduced motion it still reaches that same end
+ *  6. it also comes to rest when a list takes it away half-way
  *
  * @param endsAsItStarted false for effects that leave the element changed, such as a dissolve.
  * @param start begins the effect. Use [Page.tap] or change the state your [effect] reads.
@@ -152,14 +164,46 @@ fun checkOneShotEffect(
             val leaked = playing.maxOf { page.pixelsOutside(it, bleed) }
             expect(leaked == 0) { "painted $leaked pixels further than $bleed outside the element" }
 
-            val end = page.frames(count = (within * 1000 / 40).toInt(), step = 40).last()
+            val rest = (within * 1000 / 40).toInt()
+            val end = page.frames(count = rest, step = 40).last()
             expect(!page.wantsFrames) { "still asks for frames after $within seconds" }
             if (endsAsItStarted) expect(end == before) { "does not return to how it looked before" }
             page.close()
+
+            var shown by mutableStateOf(true)
+            val row = Page(shaders = shaders, reduceMotion = reduced) { KeptForLater(shown, content = effect) }
+            row.start()
+            row.frames(count = 3)
+            shown = false
+            row.frames(count = rest, step = 40)
+            expect(!row.wantsFrames) { "still asks for frames after a list took it away half-way" }
+            shown = true
+            val back = row.frames(count = rest, step = 40).last()
+            expect(!row.wantsFrames) { "still asks for frames after its row came back" }
+            if (endsAsItStarted) expect(back == before) { "does not look like before when its row comes back" }
+            row.close()
         }
     }
     check(problems.isEmpty()) { problems.joinToString(prefix = "The effect ", separator = "\nThe effect ") }
 }
+
+/**
+ * Does what a list does with a row that left the screen, or that it prepares ahead: while [shown] is false,
+ * [content] stays composed but has no place on the page.
+ *
+ * When a row comes back, Compose places the row itself again but not everything inside of it. That is why
+ * there is one more element between the two.
+ */
+@Composable
+fun KeptForLater(
+    shown: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+): Unit =
+    Layout({ Box { content() } }, modifier) { measurables, constraints ->
+        val row = measurables.single().measure(constraints)
+        layout(row.width, row.height) { if (shown) row.place(0, 0) }
+    }
 
 /** One drawn frame. Two frames are equal when every pixel is. */
 class Frame(

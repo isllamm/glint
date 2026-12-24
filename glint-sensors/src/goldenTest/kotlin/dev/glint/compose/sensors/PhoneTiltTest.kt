@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.unit.dp
+import dev.glint.checks.KeptForLater
 import dev.glint.checks.Page
 import dev.glint.compose.surface.TiltState
 import dev.glint.compose.surface.rememberTiltState
@@ -122,6 +123,22 @@ class PhoneTiltTest {
             assertFalse(after { runBlocking { scroll.scrollTo(400) } }, "runs although it is scrolled away")
             assertTrue(after { runBlocking { scroll.scrollTo(0) } })
             assertFalse(after { page.present = false }, "runs although the card is gone")
+        }
+    }
+
+    @Test
+    fun theSensorStopsWhileAListKeepsTheRowForLater() {
+        var shown by mutableStateOf(false)
+        Page { KeptForLater(shown) { Card() } }.use { page ->
+            assertFalse(sensorRuns, "runs before anybody can see it")
+            for (turn in 1..2) {
+                shown = true
+                page.frames(count = 3)
+                assertTrue(sensorRuns, "should run on the screen, time $turn")
+                shown = false
+                page.frames(count = 3)
+                assertFalse(sensorRuns, "runs although the row left, time $turn")
+            }
         }
     }
 

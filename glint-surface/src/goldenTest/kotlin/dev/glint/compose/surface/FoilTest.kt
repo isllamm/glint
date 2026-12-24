@@ -71,6 +71,7 @@ class FoilTest {
     fun keepsEveryPromiseOfAnEffect() {
         for (pattern in FoilPattern.entries) {
             checkOneShotEffect(
+                within = 2f,
                 usesShaders = true,
                 start = {
                     press(110f, 60f)

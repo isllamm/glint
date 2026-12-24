@@ -14,7 +14,7 @@ open annotation class dev.glint.compose.core/InternalGlintApi : kotlin/Annotatio
     constructor <init>() // dev.glint.compose.core/InternalGlintApi.<init>|<init>(){}[0]
 }
 
-abstract class dev.glint.compose.core/AnimatedEffectNode : androidx.compose.ui.node/CompositionLocalConsumerModifierNode, androidx.compose.ui.node/LayoutAwareModifierNode, androidx.compose.ui.node/ObserverModifierNode, androidx.compose.ui/Modifier.Node { // dev.glint.compose.core/AnimatedEffectNode|null[0]
+abstract class dev.glint.compose.core/AnimatedEffectNode : androidx.compose.ui.node/CompositionLocalConsumerModifierNode, androidx.compose.ui.node/GlobalPositionAwareModifierNode, androidx.compose.ui.node/LayoutAwareModifierNode, androidx.compose.ui.node/ObserverModifierNode, androidx.compose.ui.node/UnplacedAwareModifierNode, androidx.compose.ui/Modifier.Node { // dev.glint.compose.core/AnimatedEffectNode|null[0]
     constructor <init>() // dev.glint.compose.core/AnimatedEffectNode.<init>|<init>(){}[0]
 
     abstract val effectEnabled // dev.glint.compose.core/AnimatedEffectNode.effectEnabled|{}effectEnabled[0]
@@ -31,8 +31,10 @@ abstract class dev.glint.compose.core/AnimatedEffectNode : androidx.compose.ui.n
     final fun restart() // dev.glint.compose.core/AnimatedEffectNode.restart|restart(){}[0]
     open fun onAttach() // dev.glint.compose.core/AnimatedEffectNode.onAttach|onAttach(){}[0]
     open fun onDetach() // dev.glint.compose.core/AnimatedEffectNode.onDetach|onDetach(){}[0]
+    open fun onGloballyPositioned(androidx.compose.ui.layout/LayoutCoordinates) // dev.glint.compose.core/AnimatedEffectNode.onGloballyPositioned|onGloballyPositioned(androidx.compose.ui.layout.LayoutCoordinates){}[0]
     open fun onObservedReadsChanged() // dev.glint.compose.core/AnimatedEffectNode.onObservedReadsChanged|onObservedReadsChanged(){}[0]
     open fun onPlaced(androidx.compose.ui.layout/LayoutCoordinates) // dev.glint.compose.core/AnimatedEffectNode.onPlaced|onPlaced(androidx.compose.ui.layout.LayoutCoordinates){}[0]
+    open fun onUnplaced() // dev.glint.compose.core/AnimatedEffectNode.onUnplaced|onUnplaced(){}[0]
 }
 
 abstract class dev.glint.compose.core/OneShotEffectNode : dev.glint.compose.core/AnimatedEffectNode { // dev.glint.compose.core/OneShotEffectNode|null[0]
