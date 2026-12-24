@@ -3,23 +3,23 @@
 Written 22 December 2026. It builds on `DESIGN.md` and changes three things in it, listed in
 [section 6](#6-what-this-changes-in-designmd).
 
+**Phases 0 to 3 are done. The work goes on in [from 0.1 to 1.0](from-0-1-to-1-0.md)**, which takes the place of
+phases 4 to 8 below.
+
 **The goal in one line:** a developer opens the README, sees it move, copies one line, and their
 app looks better on Android and iOS the same day.
 
 ## 0. Where the work stands
 
-*Night of 22 to 23 December 2026.*
+*24 December 2026.*
 
 | Phase | State |
 |---|---|
 | 0. Foundation | Done |
 | 1. The effects | All 17 are built and tested. Every page of the demo works on an Android 15 emulator, also in the shrunk release app, with both looks and with animations turned off in the phone settings |
 | 2. The README that sells it | Done. The video for the post is ready too |
-| 3. Open the doors | **Waits for the maintainer.** Making the repo public and publishing need decisions and keys, see [section 7](#7-decisions-only-the-maintainer-can-make) |
-| 4. Launch | After phase 3 |
-| 5. Mobile feel | Started: cards already lean with the phone (`glint-sensors`). Vibration and the check on real phones are open |
-| 6. Try it in the browser | Waits for a yes |
-| 7 and 8 | Later |
+| 3. Open the doors | Done. The repo is public, and 0.1.1 is on Maven Central since 23 December 2026 |
+| 4 to 8 | Go on in [the next plan](from-0-1-to-1-0.md). Cards already lean with the phone (`glint-sensors`) |
 
 ## 1. Where Glint was before this plan
 
