@@ -9,7 +9,7 @@ the battery, and it does not break.
 | Phase | What people get | Work | Version |
 |---|---|---|---|
 | [1. Be found](#phase-1-be-found-and-listen) | They hear about Glint and find it | Small | none |
-| [2. Solid ground](#phase-2-solid-ground) | No crash and no surprise | Medium | 0.1.2, then 0.2 |
+| [2. Solid ground](#phase-2-solid-ground) | No crash and no surprise | Medium | 0.1.2, 0.1.3, then 0.2 |
 | [3. The browser](#phase-3-try-it-in-the-browser) | They play with every effect before they install it | Medium | 0.2 |
 | [4. Light](#phase-4-light-on-the-battery) | The same look for less battery, with numbers | Big | 0.3 |
 | [5. Stronger](#phase-5-make-the-24-effects-stronger) | One look for the whole app, vibration, more control | Big | 0.4 |
@@ -17,8 +17,8 @@ the battery, and it does not break.
 | [7. Trust](#phase-7-trust-then-10) | Names that stay, full docs, real apps | Medium | 1.0 |
 | [8. Grow](#phase-8-grow) | A place to share effects of their own | Never ends | after 1.0 |
 
-**Start here:** publish 0.1.2. In 0.1.1 glass inside a menu or a dialog crashes the app, and the film for the post shows
-glass. The fix is in the code since 24 December, so get it out before many people try it.
+**Start here:** post it, see [phase 1](#phase-1-be-found-and-listen). 0.1.2 is on Maven Central since 24 December 2026,
+so glass inside a menu or a dialog does not crash any more.
 
 ## 1. Where Glint stands
 
@@ -100,9 +100,10 @@ not know have written to us.
 
 ### Phase 2: Solid ground
 
-*Medium. Bug fixes in 0.1.2, the rest in 0.2.*
+*Medium. Bug fixes in 0.1.2 and 0.1.3, the rest in 0.2.*
 
-**Fix first, in 0.1.2.** None of this changes a name, so nobody has to change their code.
+**Fix first.** The three bugs are fixed in 0.1.2. The small flaws and the docs come in 0.1.3. None of this changes a
+name, so nobody has to change their code.
 
 1. **Glass in a menu, popup or dialog** must not crash. *Done.* It shows the right part of the page behind it, and
    follows when that scrolls or moves.
@@ -130,7 +131,7 @@ not know have written to us.
 11. **Test a release like everything else.** `publish.yml` skips the pixel tests and the docs check. The small release
     build of the demo is never built automatically either.
 
-**Done when** 0.1.2 is out, no crash is known, and a new Compose version turns a check red before a user notices.
+**Done when** 0.1.3 is out, no crash is known, and a new Compose version turns a check red before a user notices.
 
 **Compose 1.13 can wait.** It needs Android 7 and a newer Android toolkit, and a library that asks for it forces
 every app to follow. Glint works with it already, so we keep building with 1.11 and only test with the newest.
@@ -303,7 +304,7 @@ The [rules that do not bend](make-glint-the-one-people-share.md#5-rules-that-do-
 | | Today | At 1.0 |
 |---|---|---|
 | Apps that are not ours and use Glint | 0 known | 3 in the stores |
-| Known crashes | 1 | 0 |
+| Known crashes | 0 | 0 |
 | Real phones we tried it on | 0 | 4 |
 | Effects with measured cost | 0 | 24 |
 | Days until somebody gets an answer | nobody asked yet | 2 |

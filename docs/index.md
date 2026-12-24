@@ -10,7 +10,7 @@ Glint is on Maven Central. For an app that shares its code between Android and i
 ```kotlin
 // build.gradle.kts of your shared module
 commonMain.dependencies {
-    implementation("io.github.isllamm:glint:0.1.1")
+    implementation("io.github.isllamm:glint:0.1.2")
 }
 ```
 
@@ -19,7 +19,7 @@ For an app that is only for Android:
 ```kotlin
 // build.gradle.kts of your app
 dependencies {
-    implementation("io.github.isllamm:glint:0.1.1")
+    implementation("io.github.isllamm:glint:0.1.2")
 }
 ```
 

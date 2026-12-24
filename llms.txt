@@ -10,7 +10,7 @@ Glint is on Maven Central, so no extra repository is needed. For an app that is 
 // build.gradle.kts of the shared module
 kotlin {
     compilerOptions { optIn.add("dev.glint.compose.core.ExperimentalGlintApi") }
-    sourceSets.commonMain.dependencies { implementation("io.github.isllamm:glint:0.1.1") }
+    sourceSets.commonMain.dependencies { implementation("io.github.isllamm:glint:0.1.2") }
 }
 ```
 
