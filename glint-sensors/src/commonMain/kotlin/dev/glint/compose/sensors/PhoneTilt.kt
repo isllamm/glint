@@ -22,6 +22,7 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.ObserverModifierNode
+import androidx.compose.ui.node.UnplacedAwareModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.observeReads
 import androidx.compose.ui.platform.InspectorInfo
@@ -98,6 +99,7 @@ private class PhoneTiltNode(
 ) : Modifier.Node(),
     CompositionLocalConsumerModifierNode,
     GlobalPositionAwareModifierNode,
+    UnplacedAwareModifierNode,
     ObserverModifierNode,
     TurnListener {
     private var filter = filterFor(spec)
@@ -117,6 +119,12 @@ private class PhoneTiltNode(
         val visible = !coordinates.boundsInWindow().isEmpty
         if (visible == onScreen) return
         onScreen = visible
+        refresh()
+    }
+
+    // A list may keep a row that left the screen, with a position that never changes again.
+    override fun onUnplaced() {
+        onScreen = false
         refresh()
     }
 

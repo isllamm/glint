@@ -209,6 +209,11 @@ private class TypewriterNode(
         follow()
     }
 
+    override fun onUnplaced() {
+        visible = false
+        follow()
+    }
+
     override fun onDetach() {
         super.onDetach()
         visible = false

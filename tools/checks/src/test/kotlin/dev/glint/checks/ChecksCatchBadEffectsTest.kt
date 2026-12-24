@@ -71,6 +71,17 @@ class ChecksCatchBadEffectsTest {
     }
 
     @Test
+    fun goesOnWhileAListKeepsItForLater() {
+        val found =
+            problems { enabled ->
+                var now by remember { mutableLongStateOf(0L) }
+                if (enabled) LaunchedEffect(Unit) { while (true) withInfiniteAnimationFrameNanos { now = it } }
+                Canvas(box) { drawRect(Color.Red.copy(alpha = now / 1_000_000 % 1000 / 1000f)) }
+            }
+        assertContains(found, "while a list keeps it for later")
+    }
+
+    @Test
     fun paintsOverItsNeighbours() {
         val found = problems { Canvas(box) { drawCircle(Color.Red, radius = size.width, center = Offset.Zero) } }
         assertContains(found, "outside the element")

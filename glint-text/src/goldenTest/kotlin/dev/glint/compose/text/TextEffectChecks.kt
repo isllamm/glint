@@ -25,13 +25,16 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.glint.checks.KeptForLater
 import dev.glint.checks.Page
 import dev.glint.checks.checkLoopingEffect
 import dev.glint.checks.checkOneShotEffect
@@ -114,6 +117,25 @@ class TextEffectChecks {
                 val frames = page.frames(count = 40, step = 60)
                 assertTrue(frames.distinct().size > 4, "$name does not move after scrolling to it")
             }
+        }
+    }
+
+    @Test
+    fun typingWaitsWhileAListKeepsItsRowForLater() {
+        var shown by mutableStateOf(false)
+        var finished = 0
+        Page { KeptForLater(shown) { TypewriterText("Hello", style = style) { finished++ } } }.use { page ->
+            page.frames(count = 200, step = 40)
+            assertEquals(0, finished, "typed before anybody could see it")
+            shown = true
+            page.frames(count = 4)
+            shown = false
+            page.frames(count = 200, step = 40)
+            assertEquals(0, finished, "went on typing after its row left")
+            assertFalse(page.wantsFrames, "asks for frames while it waits")
+            shown = true
+            page.frames(count = 200, step = 40)
+            assertEquals(1, finished, "did not go on when its row came back")
         }
     }
 

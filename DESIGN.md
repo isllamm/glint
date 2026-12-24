@@ -675,7 +675,13 @@ override fun MeasureScope.measure(m: Measurable, c: Constraints): MeasureResult 
 
 ## 5.11 Off-screen suspension
 
-Implement `LayoutAwareModifierNode.onPlaced`; if the node's bounds don't intersect the viewport, cancel the animation job and resume on re-entry. A screen with 30 shimmering placeholders, 6 visible, should run 6 animations. `EffectSpec.pauseWhenOffscreen: Boolean = true`. Nobody does this and it's a real battery win — on mobile, where battery is the whole game, it's arguably a headline feature rather than an optimization.
+`AnimatedEffectNode` looks at the bounds of the node in the window. When they are empty it cancels the animation job, and it resumes on re-entry. A screen with 30 shimmering placeholders, 6 visible, should run 6 animations. `EffectSpec.pauseWhenOffscreen: Boolean = true`. Nobody does this and it's a real battery win — on mobile, where battery is the whole game, it's arguably a headline feature rather than an optimization.
+
+No single callback is enough:
+
+- `LayoutAwareModifierNode.onPlaced` reports every move, but only for a node that has a place.
+- `UnplacedAwareModifierNode.onUnplaced` is the only news about a row that a lazy list takes away. The list keeps it attached for later, and its bounds never change again. A row that is prepared ahead was never placed, so an effect waits for its first place.
+- `GlobalPositionAwareModifierNode.onGloballyPositioned` tells when such a row is back. The row is placed again then, but `onPlaced` does not reach an effect that stands before a layout modifier inside of it.
 
 ## 5.12 The performance contract (README)
 

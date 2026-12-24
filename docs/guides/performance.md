@@ -28,7 +28,8 @@ no frames when it is
 
 - turned off with `enabled = false`,
 - finished,
-- scrolled out of view or in a window that is in the background,
+- scrolled out of view, or in a row that a list prepares or keeps for later,
+- in a window that is in the background,
 - held still by Reduce Motion.
 
 The same tests check this too.
@@ -37,8 +38,8 @@ The same tests check this too.
 
 - **Use one strong effect per screen.** It looks better and it is cheaper.
 - **Full-screen shaders cost the most.** Aurora and mesh gradient run for every pixel they cover. On a list, put
-  them in the header and not behind every row. Aurora is the heaviest, so on Android a large one is computed with
-  fewer pixels and scaled up. Its light is too soft to show the difference.
+  them in the header and not behind every row. Aurora is the heaviest, so a large one is computed with fewer pixels
+  and scaled up. Its light is too soft to show the difference.
 - **Keep specs outside of composition.** Use the ready-made ones, or a `val` at the top level, or `remember`.
 - **Measure on a slow phone, in a release build.** Debug builds of Compose are much slower.
 

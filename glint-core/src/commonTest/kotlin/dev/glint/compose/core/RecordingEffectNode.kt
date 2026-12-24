@@ -56,3 +56,44 @@ internal data class RecordingEffectElement(
 
     override fun update(node: RecordingEffectNode) = Unit
 }
+
+/** One row of a list. The row counts and not the node, because a list hands one node from row to row. */
+internal class CountedRow(
+    val index: Int,
+) {
+    var frames: Int = 0
+}
+
+/**
+ * An effect that never stops by itself and counts its frames for [row].
+ *
+ * @param alone true when it takes care of its own updates. Compose reports its place less often then.
+ * @param clock the clock of the group that it is in, if it is in one.
+ */
+@OptIn(ExperimentalGlintApi::class)
+internal data class CountFramesElement(
+    private val row: CountedRow,
+    private val alone: Boolean = false,
+    private val clock: SharedEffectClock? = null,
+) : ModifierNodeElement<CountFramesNode>() {
+    override fun create() = CountFramesNode(row, shouldAutoInvalidate = !alone, clock)
+
+    override fun update(node: CountFramesNode) {
+        node.row = row
+    }
+}
+
+@OptIn(ExperimentalGlintApi::class)
+internal class CountFramesNode(
+    var row: CountedRow,
+    override val shouldAutoInvalidate: Boolean,
+    override val clock: SharedEffectClock?,
+) : AnimatedEffectNode() {
+    override val effectEnabled: Boolean get() = true
+
+    override fun onFrame(frameTimeNanos: Long) {
+        row.frames++
+    }
+
+    override fun onStaticState() = Unit
+}

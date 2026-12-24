@@ -17,6 +17,10 @@ package dev.glint.compose.core
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -25,6 +29,7 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.dp
+import dev.glint.checks.KeptForLater
 import dev.glint.checks.Page
 import dev.glint.checks.checkOneShotEffect
 import kotlin.test.Test
@@ -72,6 +77,42 @@ class OneShotEffectNodeTest {
             flash.start()
             page.frames(count = 2)
             assertTrue(flash.node.strength > late)
+        }
+    }
+
+    /** `LaunchedEffect(Unit) { state.fire() }` runs before anything has a place on the page. */
+    @Test
+    fun startedTooEarlyItWaitsForItsPlace() {
+        var shown by mutableStateOf(false)
+        Page {
+            KeptForLater(shown) { Box(Modifier.size(80.dp).then(flash)) }
+            LaunchedEffect(Unit) { flash.start() }
+        }.use { page ->
+            page.frames(count = 60)
+            assertEquals(0f, flash.node.strength, "played although nobody could see it")
+            assertFalse(page.wantsFrames, "asks for frames while it waits")
+            shown = true
+            page.frames(count = 3)
+            assertTrue(flash.node.strength > 0.8f, "should play from its beginning, but was at ${flash.node.strength}")
+            page.frames(count = 60)
+            assertEquals(0f, flash.node.strength)
+        }
+    }
+
+    @Test
+    fun aRunEndsWhenItsRowLeavesTheScreen() {
+        var shown by mutableStateOf(true)
+        Page { KeptForLater(shown) { Box(Modifier.size(80.dp).then(flash)) } }.use { page ->
+            flash.start()
+            page.frames(count = 3)
+            assertTrue(flash.node.strength > 0f)
+            shown = false
+            page.frames(count = 2)
+            assertEquals(0f, flash.node.strength, "still in the middle of its run")
+            assertFalse(page.wantsFrames)
+            shown = true
+            page.frames(count = 3)
+            assertEquals(0f, flash.node.strength, "should not play again by itself")
         }
     }
 

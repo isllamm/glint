@@ -1,4 +1,4 @@
-public abstract class dev/glint/compose/core/AnimatedEffectNode : androidx/compose/ui/Modifier$Node, androidx/compose/ui/node/CompositionLocalConsumerModifierNode, androidx/compose/ui/node/LayoutAwareModifierNode, androidx/compose/ui/node/ObserverModifierNode {
+public abstract class dev/glint/compose/core/AnimatedEffectNode : androidx/compose/ui/Modifier$Node, androidx/compose/ui/node/CompositionLocalConsumerModifierNode, androidx/compose/ui/node/GlobalPositionAwareModifierNode, androidx/compose/ui/node/LayoutAwareModifierNode, androidx/compose/ui/node/ObserverModifierNode, androidx/compose/ui/node/UnplacedAwareModifierNode {
 	public static final field $stable I
 	public fun <init> ()V
 	protected fun getClock ()Ldev/glint/compose/core/SharedEffectClock;
@@ -8,10 +8,12 @@ public abstract class dev/glint/compose/core/AnimatedEffectNode : androidx/compo
 	public fun onAttach ()V
 	public fun onDetach ()V
 	protected abstract fun onFrame (J)V
+	public fun onGloballyPositioned (Landroidx/compose/ui/layout/LayoutCoordinates;)V
 	public fun onObservedReadsChanged ()V
 	public fun onPlaced (Landroidx/compose/ui/layout/LayoutCoordinates;)V
 	public fun onRemeasured-ozmzZPI (J)V
 	protected abstract fun onStaticState ()V
+	public fun onUnplaced ()V
 	protected final fun restart ()V
 }
 
