@@ -56,7 +56,8 @@ public fun Modifier.breathing(
 }
 
 /**
- * Rhythmic fade in and out. Good for "live" or "recording" indicators.
+ * Rhythmic fade in and out. Good for "live" or "recording" indicators. The element is fully visible while
+ * [enabled] is false, and under reduced motion.
  *
  * @param minAlpha the faintest point of the fade, in `0f..1f`.
  */
@@ -142,7 +143,7 @@ private class AmbientNode(
     private var enabled: Boolean,
 ) : AnimatedEffectNode(),
     LayoutModifierNode {
-    private var wave: Float = 0f // -1f..1f, plain var by design
+    private var wave: Float = 0f // -1f..1f, plain var by design. The highest point of a pulse is fully visible.
 
     override val effectEnabled: Boolean get() = enabled
 
@@ -152,7 +153,8 @@ private class AmbientNode(
     }
 
     override fun onStaticState() {
-        wave = 0f // mid-cycle: full opacity, natural scale, no offset
+        // At rest the element looks as if this were not there. For a pulse that is the top of the wave, not its middle.
+        wave = if (kind == AmbientKind.Pulse) 1f else 0f
         invalidatePlacement()
     }
 
