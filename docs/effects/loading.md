@@ -79,4 +79,5 @@ layouts.
 | `Modifier.pulse()` | The simplest way to say "still working" |
 | `Modifier.floating()` | Lifting a card or an illustration off the page |
 
-They change only the layer of the element, so the content inside is not even redrawn.
+They change only the layer of the element, so the content inside is not even redrawn. Switched off, and with Reduce
+Motion, the element looks as if they were not there.
